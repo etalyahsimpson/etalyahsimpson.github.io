@@ -8,7 +8,7 @@ import { TechnologyBadge } from "@/components/ui/technology-badge";
 export const metadata: Metadata = buildRouteMetadata({
   title: "Work Experience",
   description:
-    "My professional experience: Full-Stack / AI Engineer at 9series Inc, Machine Learning Engineer at Altana AI, Full-Stack Developer at InductEV and Hertz, with exact titles, dates, and arrangements.",
+    "My professional experience: two Handshake AI roles (repository-level AI evaluation and AI training), Full-Stack / AI Engineer at 9series Inc, Machine Learning Engineer at Altana AI, Full-Stack Developer at InductEV and Hertz, with exact titles, dates, and arrangements.",
   path: "/experience/",
   image: "/previews/etalyah-experience.png",
 });
@@ -18,8 +18,8 @@ export default function ExperiencePage() {
     <>
       <PageHero
         eyebrow="Experience"
-        title="Four roles, exact titles, honest scope"
-        description="A chronology of my professional work across AI engineering, machine learning, and full-stack development. Expand any role for the responsibilities and technologies it actually involved."
+        title="Six roles, exact titles, honest scope"
+        description="A chronology of my professional work across AI engineering, machine learning, and full-stack development: two contract roles at Handshake AI and my positions at 9series, Altana AI, InductEV, and Hertz. Expand any role for the responsibilities and technologies it actually involved."
         breadcrumbs={[{ label: "Experience" }]}
       />
 

@@ -3,6 +3,7 @@ import { Hero } from "@/components/home/hero";
 import { AboutSection } from "@/components/home/about-section";
 import { SkillsSection } from "@/components/home/skills-section";
 import { ProjectsSection } from "@/components/home/projects-section";
+import { ResearchSection } from "@/components/home/research-section";
 import { ExperienceSection } from "@/components/home/experience-section";
 import { RoadmapSection } from "@/components/home/roadmap-section";
 import { EducationSection } from "@/components/home/education-section";
@@ -12,7 +13,7 @@ import { profile } from "@/content/profile";
 import { EXTERNAL_LINKS, SITE } from "@/content/site";
 
 export const metadata: Metadata = buildRouteMetadata({
-  title: "Etalyah Simpson · Software Engineering, Agentic Coding & AI Evaluation",
+  title: "Etalyah Simpson · Software & AI Engineering, Agentic Coding & AI Evaluation",
   description: SITE.description,
   path: "/",
   image: "/previews/etalyah-home.png",
@@ -27,7 +28,7 @@ function PersonJsonLd() {
     name: profile.name,
     url: SITE.url,
     email: `mailto:${profile.email}`,
-    jobTitle: "Full-Stack / AI Engineer",
+    jobTitle: "Software & AI Engineer",
     description: SITE.description,
     address: {
       "@type": "PostalAddress",
@@ -35,12 +36,18 @@ function PersonJsonLd() {
       addressRegion: "PA",
       addressCountry: "US",
     },
-    sameAs: [EXTERNAL_LINKS.githubProfile, EXTERNAL_LINKS.linkedinProfile],
+    sameAs: [
+      EXTERNAL_LINKS.githubProfile,
+      EXTERNAL_LINKS.linkedinProfile,
+      EXTERNAL_LINKS.orcidProfile,
+    ],
     knowsAbout: [
-      "Agentic coding",
       "Software engineering",
+      "Software assurance",
+      "Agentic coding",
       "AI evaluation",
       "Machine learning",
+      "Specification-based verification",
       "Full-stack development",
     ],
   };
@@ -60,6 +67,7 @@ export default function HomePage() {
       <AboutSection />
       <SkillsSection />
       <ProjectsSection />
+      <ResearchSection />
       <ExperienceSection />
       <RoadmapSection />
       <EducationSection />

@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { GitHubIcon } from "@/components/layout/es-mark";
 import { EXTERNAL_LINKS } from "@/content/site";
 
-/** Homepage featured projects: the three verified public repositories. */
+/** Homepage featured projects: five public software repositories. */
 export function ProjectsSection() {
   return (
     <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-24 bg-section">
@@ -12,8 +12,8 @@ export function ProjectsSection() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
             eyebrow="Selected engineering projects"
-            title="Three inspectable systems, built end to end"
-            description="Each project below is a public GitHub repository I built, with source, tests, and CI. Case studies live on this site; repositories stay one click away."
+            title="Five inspectable software projects"
+            description="Each project below is a public GitHub repository with source, tests, and CI evidence: four published repositories and one in progress. Case studies live on this site; repositories stay one click away."
             id="projects-heading"
           />
           <a

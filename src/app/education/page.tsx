@@ -7,7 +7,7 @@ import { education } from "@/content/education";
 export const metadata: Metadata = buildRouteMetadata({
   title: "Education",
   description:
-    "My education: PhD student in Machine Learning and AI at Carnegie Mellon University (ongoing, research focus deep learning), MS in Software Engineering from Drexel University, BS from Temple University, AS from Community College of Philadelphia.",
+    "My education: PhD student in Machine Learning and AI at Carnegie Mellon University (Mar 2026 - Ongoing, research focus deep learning), MS in Software Engineering from Drexel University (Jan 2022 - Mar 2024), BS from Temple University (Aug 2019 - May 2021), AS from Community College of Philadelphia (Aug 2017 - May 2019).",
   path: "/education/",
   image: "/previews/etalyah-portfolio.png",
 });

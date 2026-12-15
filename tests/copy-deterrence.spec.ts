@@ -17,6 +17,9 @@ const ALL_ROUTES = [
   "/experience/",
   "/projects/",
   "/projects/policyguard-ai/",
+  "/projects/ripplegate/",
+  "/projects/nourishrelay/",
+  "/publications/",
   "/roadmap/",
   "/education/",
   "/certifications/",
@@ -59,7 +62,7 @@ test("pointer text selection on protected content yields no copied text", async 
 });
 
 test("project case-study descriptions are protected on project routes", async ({ page }) => {
-  for (const slug of ["policyguard-ai", "vendorlens-ai", "becbarrier"]) {
+  for (const slug of ["policyguard-ai", "vendorlens-ai", "becbarrier", "ripplegate", "nourishrelay"]) {
     await page.goto(`/projects/${slug}/`, { waitUntil: "networkidle" });
     const paragraph = page.locator("#problem-heading ~ div p, section p").first();
     const computed = await paragraph.evaluate((node) => getComputedStyle(node).userSelect);

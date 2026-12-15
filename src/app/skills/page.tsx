@@ -8,7 +8,7 @@ import { TechnologyBadge } from "@/components/ui/technology-badge";
 export const metadata: Metadata = buildRouteMetadata({
   title: "Expertise & Skills",
   description:
-    "My engineering skills grouped by purpose: languages, frontend, backend and APIs, AI and machine learning, AI evaluation, agentic development, testing, infrastructure, and CRM integrations.",
+    "My engineering skills grouped by purpose: software engineering and assurance, languages, frontend, backend and APIs, AI and machine learning, AI evaluation, agentic coding, testing, security engineering, infrastructure, and CRM integrations.",
   path: "/skills/",
   image: "/previews/etalyah-portfolio.png",
 });

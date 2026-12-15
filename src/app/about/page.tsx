@@ -14,7 +14,7 @@ import { TechnologyBadge } from "@/components/ui/technology-badge";
 export const metadata: Metadata = buildRouteMetadata({
   title: "About",
   description:
-    "I'm a full-stack and AI engineer in Philadelphia, PA with 4+ years of experience across product engineering, machine learning systems, and evidence-based AI evaluation, and I'm now pursuing a PhD in Machine Learning and AI at Carnegie Mellon University.",
+    "I'm a software and AI engineer in Philadelphia, PA with 4+ years of experience across full-stack applications, machine learning systems, and repository-level AI evaluation, and I'm now pursuing a PhD in Machine Learning and AI at Carnegie Mellon University.",
   path: "/about/",
   image: "/previews/etalyah-portfolio.png",
   type: "profile",
@@ -25,7 +25,7 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About"
-        title="Full-stack engineering, ML systems, and evaluation you can verify"
+        title="Software and AI engineering, and evidence you can verify"
         description="I combine product engineering with machine learning and treat AI evaluation as a first-class engineering discipline: reproducible tests, honest metrics, and evidence before claims."
         breadcrumbs={[{ label: "About" }]}
       />
@@ -84,6 +84,20 @@ export default function AboutPage() {
                     >
                       <GmailIcon className="h-3.5 w-3.5" />
                       Gmail
+                    </a>
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="font-semibold text-ink-muted">Research</dt>
+                  <dd className="text-right">
+                    <a
+                      href={EXTERNAL_LINKS.orcidProfile}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-primary-strong underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
+                    >
+                      ORCID profile
+                      <span className="sr-only"> (opens in new tab)</span>
                     </a>
                   </dd>
                 </div>

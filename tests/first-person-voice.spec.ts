@@ -30,6 +30,9 @@ const ALL_ROUTES = [
   "/projects/policyguard-ai/",
   "/projects/vendorlens-ai/",
   "/projects/becbarrier/",
+  "/projects/ripplegate/",
+  "/projects/nourishrelay/",
+  "/publications/",
   "/roadmap/",
   "/education/",
   "/certifications/",
@@ -143,22 +146,35 @@ test("homepage hero uses first-person CTAs", async ({ page }) => {
 test("homepage and about section speak in first person", async ({ page }) => {
   await page.goto("/");
   const home = await page.locator("body").innerText();
-  expect(home).toContain("I build"); // hero value statement
-  expect(home).toContain("I am a full-stack and AI engineer"); // About paragraph
+  expect(home).toContain("I work across full-stack software development"); // hero value statement
+  expect(home).toContain("I am a software and AI engineer"); // About paragraph
   expect(home).toContain("Reach me by email");
 
   await page.goto("/about/");
   const about = await page.locator("body").innerText();
-  expect(about).toContain("I am a full-stack and AI engineer");
+  expect(about).toContain("I am a software and AI engineer");
   expect(about).toContain("What I bring to a team");
 });
 
-test("project case studies read as my case studies", async ({ page }) => {
-  for (const slug of ["policyguard-ai", "vendorlens-ai", "becbarrier"]) {
+test("project case studies read as my case studies with truthful contribution language", async ({ page }) => {
+  const expectedBySlug: Record<string, string[]> = {
+    "policyguard-ai": ["I directed the AI-assisted development", "I inspected the public repository"],
+    "vendorlens-ai": ["I developed a complete local-first pipeline", "I inspected the public repository"],
+    becbarrier: ["I engineered the workflow", "I inspected the public repository"],
+    ripplegate: ["My API compatibility and release assurance project", "I inspected the public repository"],
+    nourishrelay: ["I am pursuing an engineering project", "I inspected the public repository"],
+  };
+  for (const [slug, expected] of Object.entries(expectedBySlug)) {
     await page.goto(`/projects/${slug}/`, { waitUntil: "networkidle" });
     const body = await page.locator("body").innerText();
-    expect(body, `${slug} case study must be first person`).toContain("I built");
-    expect(body, `${slug} verification note must be first person`).toContain("I inspected the public repository");
+    for (const phrase of expected) {
+      expect(body, `${slug} case study must contain "${phrase}"`).toContain(phrase);
+    }
+    // The PolicyGuard record must NOT claim personal code authorship.
+    if (slug === "policyguard-ai") {
+      expect(body).not.toContain("I built");
+      expect(body).not.toContain("I wired");
+    }
   }
 });
 
@@ -168,13 +184,16 @@ test("experience page keeps exact employers and dates in first person", async ({
   // role the way a visitor would before reading the text.
   const roles = page.locator("details.role-details > summary");
   const roleCount = await roles.count();
-  expect(roleCount).toBe(4);
+  expect(roleCount).toBe(6);
   for (let i = 0; i < roleCount; i += 1) {
     await roles.nth(i).click();
   }
   const body = await page.locator("body").innerText();
-  expect(body).toContain("I build full-stack AI applications");
-  expect(body).toContain("I built, trained, and served");
+  expect(body).toContain("I work on repository-level AI coding benchmarks");
+  expect(body).toContain("I evaluated AI-generated code");
+  expect(body).toContain("I work on full-stack AI applications");
+  expect(body).toContain("I developed and evaluated machine learning models");
+  expect(body).toContain("Handshake AI");
   expect(body).toContain("9series Inc");
   expect(body).toContain("Altana AI");
   expect(body).toContain("InductEV");
@@ -197,11 +216,25 @@ test("education and certifications speak in first person", async ({ page }) => {
   expect(edu).toContain("My academic path");
   expect(edu).toContain("My doctoral program is ongoing");
   expect(edu).toContain("Carnegie Mellon University");
+  expect(edu).toMatch(/mar 2026/i); // rendered uppercase by the date band styling
 
   await page.goto("/certifications/");
   const certs = await page.locator("body").innerText();
   expect(certs).toContain("I earned");
   expect(certs).toContain("I list certification names");
+});
+
+test("publications page speaks in first person and links the report", async ({ page }) => {
+  await page.goto("/publications/", { waitUntil: "networkidle" });
+  const body = await page.locator("body").innerText();
+  expect(body).toContain("My technical writing documents engineering work");
+  expect(body).toContain("I directed the development and technical assessment");
+  expect(body).toContain("My contribution was project-level conceptualization");
+  const pdf = page.locator('a[href$=".pdf"]');
+  expect(await pdf.count()).toBeGreaterThan(0);
+  expect(await pdf.first().getAttribute("target")).toBe("_blank");
+  const orcid = page.locator('a[href*="orcid.org"]');
+  expect(await orcid.count()).toBeGreaterThan(0);
 });
 
 test("LinkedIn transition notice stays present, first person, and correctly linked", async ({ page }) => {

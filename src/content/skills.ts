@@ -15,6 +15,23 @@ export interface SkillGroup {
 
 export const skillGroups: SkillGroup[] = [
   {
+    id: "software-engineering-assurance",
+    title: "Software Engineering & Assurance",
+    context:
+      "How I specify, verify and review engineering work with reproducible evidence.",
+    skills: [
+      "System architecture",
+      "Requirements engineering",
+      "Repository analysis",
+      "Specification-based verification",
+      "Deterministic evaluation",
+      "Pull-request review",
+      "Change-scope control",
+      "Reproducibility",
+    ],
+    homecard: false,
+  },
+  {
     id: "languages",
     title: "Languages",
     context:
@@ -52,6 +69,8 @@ export const skillGroups: SkillGroup[] = [
       "SOAP",
       "WebSockets",
       "JWT/OAuth2",
+      "OpenAPI",
+      "Backward compatibility",
     ],
     homecard: true,
   },
@@ -79,8 +98,10 @@ export const skillGroups: SkillGroup[] = [
     id: "ai-evaluation",
     title: "AI Evaluation",
     context:
-      "How I score accuracy, groundedness, and agent safety with reproducible regression evidence.",
+      "How I score accuracy, groundedness, and agent safety with reproducible regression evidence. LLM and coding agent evaluation are specializations within this group.",
     skills: [
+      "Coding benchmark development",
+      "Technical rubrics",
       "Promptfoo",
       "DeepEval",
       "Ragas",
@@ -95,7 +116,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: "agentic",
-    title: "Agentic Development",
+    title: "Agentic Coding",
     context:
       "How I specify, review, and gate AI-generated code with test-based acceptance criteria.",
     skills: [
@@ -111,7 +132,30 @@ export const skillGroups: SkillGroup[] = [
     id: "testing",
     title: "Testing",
     context: "Unit, integration, and end-to-end coverage I treat as a release gate, not an afterthought.",
-    skills: ["pytest", "Jest", "React Testing Library", "Playwright", "Postman"],
+    skills: [
+      "Automated test design",
+      "Regression and schema validation",
+      "pytest",
+      "Jest",
+      "React Testing Library",
+      "Playwright",
+      "Postman",
+    ],
+    homecard: false,
+  },
+  {
+    id: "security",
+    title: "Security Engineering",
+    context: "Control-level security practices I apply across application and data boundaries.",
+    skills: [
+      "Tenant-scoped RBAC",
+      "CSRF protection",
+      "MIME/.eml parsing",
+      "AES-256-GCM",
+      "HMAC",
+      "Audit trails",
+      "Idempotency",
+    ],
     homecard: false,
   },
   {

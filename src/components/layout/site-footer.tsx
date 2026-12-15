@@ -20,8 +20,8 @@ export function SiteFooter() {
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">
-              I'm a full-stack and AI engineer building applications, model-backed services, and
-              evidence-based AI evaluation workflows.
+              I'm a software and AI engineer working across full-stack applications, model-backed
+              services, agentic coding, and repository-level AI evaluation.
             </p>
             <p className="mt-4 text-xs font-medium uppercase tracking-[0.12em] text-ink-muted/80">
               {profile.location}
@@ -118,6 +118,27 @@ export function SiteFooter() {
                 LinkedIn
               </a>
             </div>
+            <p className="mt-3 text-sm">
+              <a
+                href={EXTERNAL_LINKS.orcidProfile}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary-strong underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
+              >
+                ORCID research profile
+                <span className="sr-only"> (opens in new tab)</span>
+              </a>
+              <span className="text-ink-muted"> · </span>
+              <a
+                href={EXTERNAL_LINKS.publicationSite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary-strong underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
+              >
+                Technical report publication
+                <span className="sr-only"> (opens in new tab)</span>
+              </a>
+            </p>
           </div>
         </div>
 

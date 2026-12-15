@@ -65,17 +65,6 @@ function footer(leftText) {
   <text x="${W - 36}" y="${H - 38}" font-family="${FONT}" font-size="19" fill="${C.primary}" text-anchor="end">etalyahsimpson.github.io</text>`;
 }
 
-async function rounded(input, w, h, r) {
-  const mask = Buffer.from(
-    `<svg width="${w}" height="${h}"><rect width="${w}" height="${h}" rx="${r}" ry="${r}" fill="#fff"/></svg>`,
-  );
-  return sharp(input)
-    .resize(w, h, { fit: "cover", position: "top" })
-    .composite([{ input: mask, blend: "dest-in" }])
-    .png()
-    .toBuffer();
-}
-
 async function roundedContain(input, w, h, r) {
   const mask = Buffer.from(
     `<svg width="${w}" height="${h}"><rect width="${w}" height="${h}" rx="${r}" ry="${r}" fill="#fff"/></svg>`,
@@ -91,34 +80,22 @@ function frameRect(x, y, w, h, r) {
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="${C.border}" stroke-width="2"/>`;
 }
 
-async function projectCard({ name, banner, screenshot, out }) {
-  const maxBannerW = 1128;
-  const maxBannerH = 240;
-  const bannerMeta = await sharp(banner).metadata();
-  const scale = Math.min(maxBannerW / bannerMeta.width, maxBannerH / bannerMeta.height);
-  const bw = Math.round(bannerMeta.width * scale);
-  const bh = Math.round(bannerMeta.height * scale);
-  const bx = Math.round((W - bw) / 2);
-
-  const footerZone = 84;
-  const sy = 36 + bh + 16;
-  const sh = H - sy - footerZone;
-  const sw = 1128;
-  const sx = 36;
+async function projectCard({ name, thumbnail, out }) {
+  const frameX = 36;
+  const frameY = 34;
+  const frameW = W - 72;
+  const frameH = H - 34 - 84 - 16;
 
   const base = baseSvg(`
-    ${frameRect(bx - 2, 34, bw + 4, bh + 4, 16)}
-    ${frameRect(sx - 2, sy - 2, sw + 4, sh + 4, 16)}
+    ${frameRect(frameX - 2, frameY - 2, frameW + 4, frameH + 4, 16)}
     ${footer(`Etalyah Simpson · ${name} case study`)}`);
 
-  const bannerBuf = await roundedContain(banner, bw, bh, 14);
-  const shotBuf = await rounded(screenshot, sw, sh, 14);
+  // Approved project branding artwork, contain-fitted whole (no cropping of
+  // essential title content) on the card background.
+  const artBuf = await roundedContain(thumbnail, frameW, frameH, 14);
 
   await sharp(Buffer.from(base))
-    .composite([
-      { input: bannerBuf, left: bx, top: 36 },
-      { input: shotBuf, left: sx, top: sy },
-    ])
+    .composite([{ input: artBuf, left: frameX, top: frameY }])
     .png({ compressionLevel: 9 })
     .toFile(path.join(OUT, out));
   console.log(`generated ${out}`);
@@ -141,11 +118,11 @@ async function homeCard() {
   const body = `
   <text x="36" y="118" font-family="${FONT}" font-size="21" font-weight="bold" letter-spacing="6" fill="${C.primary}">ENGINEERING PORTFOLIO</text>
   <text x="34" y="228" font-family="${FONT}" font-size="82" font-weight="bold" fill="${C.text}">Etalyah <tspan fill="${C.primary}">Simpson</tspan></text>
-  <text x="36" y="286" font-family="${FONT}" font-size="27" font-weight="bold" fill="${C.primaryStrong}">Agentic Coding · Software Engineering · AI Evaluation</text>
+  <text x="36" y="286" font-family="${FONT}" font-size="27" font-weight="bold" fill="${C.primaryStrong}">Software &amp; AI Engineering | Agentic Coding | AI Evaluation</text>
   <text x="36" y="336" font-family="${FONT}" font-size="21" fill="${C.muted}">Philadelphia, PA · 4+ years professional experience · PhD student, Machine Learning / AI</text>
-  <text x="36" y="398" font-family="${FONT}" font-size="20" fill="${C.muted}">Full-stack applications, model-backed services, and evidence-based AI evaluation workflows.</text>
+  <text x="36" y="398" font-family="${FONT}" font-size="20" fill="${C.muted}">Full-stack software development, model-backed services, and repository-level AI evaluation.</text>
   ${pillSvg}
-  ${footer("Etalyah Simpson · Software Engineering, Agentic Coding & AI Evaluation")}`;
+  ${footer("Etalyah Simpson · Software & AI Engineering, Agentic Coding & AI Evaluation")}`;
 
   await sharp(Buffer.from(baseSvg(body))).png({ compressionLevel: 9 }).toFile(path.join(OUT, "etalyah-home.png"));
   console.log("generated etalyah-home.png");
@@ -153,25 +130,27 @@ async function homeCard() {
 
 async function experienceCard() {
   const roles = [
+    { company: "Handshake AI", title: "Software Engineer: Repository-Level AI Evaluation", period: "Dec 2026 - Present" },
+    { company: "Handshake AI", title: "AI Trainer & Software Engineering Evaluation", period: "Oct 2026 - Nov 2026" },
     { company: "9series Inc", title: "Full-Stack / AI Engineer", period: "Mar 2026 - Present" },
-    { company: "Altana AI", title: "Machine Learning Engineer", period: "2025 - 2026" },
-    { company: "InductEV", title: "Full-Stack Developer", period: "2024 - 2025" },
-    { company: "Hertz", title: "Full-Stack Developer, CRM System", period: "2022 - 2024" },
+    { company: "Altana AI", title: "Machine Learning Engineer", period: "May 2024 - Feb 2026" },
+    { company: "InductEV", title: "Full-Stack Developer", period: "Jan 2024 - Mar 2024" },
+    { company: "Hertz", title: "Full-Stack Developer, CRM System", period: "Jan 2022 - Nov 2023" },
   ];
   const rows = roles
     .map((role, i) => {
-      const y = 196 + i * 74;
+      const y = 176 + i * 62;
       return `
   <circle cx="46" cy="${y - 8}" r="5" fill="${C.primary}"/>
-  <text x="70" y="${y}" font-family="${FONT}" font-size="25" font-weight="bold" fill="${C.text}">${escapeXml(role.company)}</text>
-  <text x="70" y="${y + 30}" font-family="${FONT}" font-size="20" fill="${C.muted}">${escapeXml(role.title)}</text>
-  <text x="${W - 36}" y="${y}" font-family="${FONT}" font-size="19" fill="${C.primaryStrong}" text-anchor="end">${escapeXml(role.period)}</text>`;
+  <text x="70" y="${y}" font-family="${FONT}" font-size="22" font-weight="bold" fill="${C.text}">${escapeXml(role.company)}</text>
+  <text x="70" y="${y + 26}" font-family="${FONT}" font-size="18" fill="${C.muted}">${escapeXml(role.title)}</text>
+  <text x="${W - 36}" y="${y}" font-family="${FONT}" font-size="18" fill="${C.primaryStrong}" text-anchor="end">${escapeXml(role.period)}</text>`;
     })
     .join("");
 
   const body = `
-  <text x="36" y="104" font-family="${FONT}" font-size="21" font-weight="bold" letter-spacing="6" fill="${C.primary}">CAREER</text>
-  <text x="34" y="154" font-family="${FONT}" font-size="40" font-weight="bold" fill="${C.text}">Professional experience</text>
+  <text x="36" y="96" font-family="${FONT}" font-size="21" font-weight="bold" letter-spacing="6" fill="${C.primary}">CAREER</text>
+  <text x="34" y="142" font-family="${FONT}" font-size="40" font-weight="bold" fill="${C.text}">Professional experience</text>
   ${rows}
   ${footer("Etalyah Simpson · Work experience")}`;
 
@@ -181,13 +160,15 @@ async function experienceCard() {
 
 async function expertiseCard() {
   const groups = [
+    "Software Engineering & Assurance",
     "Languages",
     "Frontend",
     "Backend & APIs",
     "AI & Machine Learning",
     "AI Evaluation",
-    "Agentic Development",
+    "Agentic Coding",
     "Testing",
+    "Security Engineering",
     "Infrastructure & Data",
     "CRM & Integrations",
   ];
@@ -225,21 +206,28 @@ const P = (p) => path.join(ROOT, "public", p);
 
 await projectCard({
   name: "PolicyGuard AI",
-  banner: P("projects/policyguard-ai/policyguard-banner.svg"),
-  screenshot: P("projects/policyguard-ai/policyguard-overview.png"),
+  thumbnail: P("projects/policyguard-ai/portfolio-thumbnail.png"),
   out: "policyguard-ai.png",
 });
 await projectCard({
   name: "VendorLens AI",
-  banner: P("projects/vendorlens-ai/vendorlens-banner.svg"),
-  screenshot: P("projects/vendorlens-ai/vendorslens-overview.png"),
+  thumbnail: P("projects/vendorlens-ai/portfolio-thumbnail.png"),
   out: "vendorlens-ai.png",
 });
 await projectCard({
   name: "BECBarrier",
-  banner: P("projects/becbarrier/becbarrier-hero.svg"),
-  screenshot: P("projects/becbarrier/becbarrier-overview.png"),
+  thumbnail: P("projects/becbarrier/portfolio-thumbnail.png"),
   out: "becbarrier.png",
+});
+await projectCard({
+  name: "RippleGate",
+  thumbnail: P("projects/ripplegate/portfolio-thumbnail.png"),
+  out: "ripplegate.png",
+});
+await projectCard({
+  name: "NourishRelay",
+  thumbnail: P("projects/nourishrelay/portfolio-thumbnail.png"),
+  out: "nourishrelay.png",
 });
 await homeCard();
 await experienceCard();

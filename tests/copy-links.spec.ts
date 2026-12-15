@@ -20,6 +20,8 @@ const PROJECTS = [
   { slug: "policyguard-ai", title: "PolicyGuard AI" },
   { slug: "vendorlens-ai", title: "VendorLens AI" },
   { slug: "becbarrier", title: "BECBarrier" },
+  { slug: "ripplegate", title: "RippleGate" },
+  { slug: "nourishrelay", title: "NourishRelay" },
 ];
 
 for (const project of PROJECTS) {

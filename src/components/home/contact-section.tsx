@@ -59,7 +59,7 @@ export function ContactSection() {
               {LINKEDIN_TRANSITION_NOTICE}
             </p>
             <p className="mt-6 text-sm text-ink-muted">
-              Source code for every project I've built is public on{" "}
+              Source code for my public projects is on{" "}
               <a
                 href={EXTERNAL_LINKS.githubProfile}
                 target="_blank"
@@ -69,7 +69,17 @@ export function ContactSection() {
                 <GitHubIcon className="h-3.5 w-3.5" />
                 GitHub
               </a>{" "}
-              for professional evidence and review.
+              for professional evidence and review, and my independent technical
+              report has its own{" "}
+              <a
+                href={EXTERNAL_LINKS.publicationSite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary-strong underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
+              >
+                publication site
+              </a>
+              .
             </p>
           </div>
         </div>

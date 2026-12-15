@@ -1,7 +1,7 @@
 /**
  * Long-form future engineering initiatives. These are PLANNED concepts only:
- * larger initiatives at the planning stage, separate from the three inspectable
- * repositories. No repository links, no fake deadlines, no shipped claims.
+ * larger initiatives at the planning stage, separate from the five public
+ * software repositories. No repository links, no fake deadlines, no shipped claims.
  * The ~18-week detail is an owner-provided prospective planning horizon.
  */
 

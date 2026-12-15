@@ -114,6 +114,9 @@ const REQUIRED_ROUTES = [
   "projects/policyguard-ai/index.html",
   "projects/vendorlens-ai/index.html",
   "projects/becbarrier/index.html",
+  "projects/ripplegate/index.html",
+  "projects/nourishrelay/index.html",
+  "publications/index.html",
   "roadmap/index.html",
   "education/index.html",
   "certifications/index.html",
@@ -127,8 +130,10 @@ for (const route of REQUIRED_ROUTES) {
 }
 if (!(await exists(path.join(OUT, ".nojekyll")))) fail("out/.nojekyll missing");
 
-// Six owner-supplied authentic project visuals must be present and non-empty
-// in the export: one branded banner plus one software overview per project.
+// Ten authentic project visuals must be present and non-empty in the
+// export: one branded banner plus one software overview per project (the
+// NourishRelay banner is an approved padded derivative of its promotional
+// artwork; its overview is a repository-provided interface view).
 const AUTHENTIC_PROJECT_ASSETS = [
   "projects/policyguard-ai/policyguard-banner.svg",
   "projects/policyguard-ai/policyguard-overview.png",
@@ -136,6 +141,10 @@ const AUTHENTIC_PROJECT_ASSETS = [
   "projects/vendorlens-ai/vendorslens-overview.png",
   "projects/becbarrier/becbarrier-hero.svg",
   "projects/becbarrier/becbarrier-overview.png",
+  "projects/ripplegate/ripplegate-banner.svg",
+  "projects/ripplegate/ripplegate-overview.png",
+  "projects/nourishrelay/nourishrelay-banner.png",
+  "projects/nourishrelay/nourishrelay-overview.png",
 ];
 for (const asset of AUTHENTIC_PROJECT_ASSETS) {
   const p = path.join(OUT, asset);
@@ -151,6 +160,8 @@ const PROJECT_VISUAL_REFERENCE = {
   "projects/policyguard-ai/index.html": ["policyguard-banner.svg", "policyguard-overview.png"],
   "projects/vendorlens-ai/index.html": ["vendorlens-banner.svg", "vendorslens-overview.png"],
   "projects/becbarrier/index.html": ["becbarrier-hero.svg", "becbarrier-overview.png"],
+  "projects/ripplegate/index.html": ["ripplegate-banner.svg", "ripplegate-overview.png"],
+  "projects/nourishrelay/index.html": ["nourishrelay-banner.png", "nourishrelay-overview.png"],
 };
 for (const [route, assets] of Object.entries(PROJECT_VISUAL_REFERENCE)) {
   const p = path.join(OUT, route);
@@ -168,6 +179,8 @@ const PREVIEWS = [
   "previews/policyguard-ai.png",
   "previews/vendorlens-ai.png",
   "previews/becbarrier.png",
+  "previews/ripplegate.png",
+  "previews/nourishrelay.png",
 ];
 for (const preview of PREVIEWS) {
   const p = path.join(OUT, preview);
@@ -282,8 +295,8 @@ for (const htmlFile of htmlFiles) {
 // ---------------------------------------------------------------- metadata checks
 const EXPECTED = {
   "index.html": {
-    title: "Etalyah Simpson · Software Engineering, Agentic Coding & AI Evaluation",
-    description: "I'm Etalyah Simpson, a full-stack and AI engineer",
+    title: "Etalyah Simpson · Software & AI Engineering, Agentic Coding & AI Evaluation",
+    description: "I'm Etalyah Simpson, a software and AI engineer",
     canonical: `${ORIGIN}/`,
     ogImage: `${ORIGIN}/previews/etalyah-home.png`,
   },
@@ -304,6 +317,23 @@ const EXPECTED = {
     description: "BECBarrier",
     canonical: `${ORIGIN}/projects/becbarrier/`,
     ogImage: `${ORIGIN}/previews/becbarrier.png`,
+  },
+  "projects/ripplegate/index.html": {
+    title: "RippleGate",
+    description: "RippleGate",
+    canonical: `${ORIGIN}/projects/ripplegate/`,
+    ogImage: `${ORIGIN}/previews/ripplegate.png`,
+  },
+  "projects/nourishrelay/index.html": {
+    title: "NourishRelay",
+    description: "NourishRelay",
+    canonical: `${ORIGIN}/projects/nourishrelay/`,
+    ogImage: `${ORIGIN}/previews/nourishrelay.png`,
+  },
+  "publications/index.html": {
+    title: "Publications",
+    description: "independent technical report",
+    canonical: `${ORIGIN}/publications/`,
   },
   "experience/index.html": {
     title: "Work Experience",
@@ -377,6 +407,21 @@ for (const htmlFile of htmlFiles) {
   const html = await fs.readFile(htmlFile, "utf8");
   if (/class=["'][^"']*(carousel|slideshow|swiper|slider)[^"']*["']/i.test(html)) {
     fail(`carousel/slideshow marker present in ${rel(htmlFile)}`);
+  }
+}
+
+// Approved external publication PDF link: the ONLY .pdf destination permitted
+// anywhere in the export is the versioned release asset of the independent
+// technical report. A CV download or any other PDF link remains forbidden.
+const APPROVED_PUBLICATION_PDF =
+  "https://github.com/etalyahsimpson/ai-software-verification-and-assurance/releases/download/v1.4/Software_Verification_and_Assurance_v1.4.pdf";
+for (const htmlFile of htmlFiles) {
+  const html = await fs.readFile(htmlFile, "utf8");
+  for (const match of html.matchAll(/href=["']([^"']+\.pdf["']?)/gi)) {
+    const href = match[1].replace(/["']$/, "");
+    if (href !== APPROVED_PUBLICATION_PDF) {
+      fail(`unapproved PDF link in ${rel(htmlFile)}: ${href}`);
+    }
   }
 }
 

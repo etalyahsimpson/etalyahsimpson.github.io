@@ -10,7 +10,7 @@ import { GitHubIcon } from "@/components/layout/es-mark";
 export const metadata: Metadata = buildRouteMetadata({
   title: "Projects",
   description:
-    "My selected engineering projects: PolicyGuard AI (AI response evaluation workbench), VendorLens AI (supplier entity resolution), and BECBarrier (BEC investigation and payment-change safeguarding), each with a public repository and case study.",
+    "My public engineering projects: PolicyGuard AI (AI response evaluation workbench), VendorLens AI (supplier entity resolution), BECBarrier (BEC investigation and payment-change safeguarding), RippleGate (API compatibility and release verification), and NourishRelay (food recovery logistics, in progress), each with a repository and case study.",
   path: "/projects/",
   image: "/previews/etalyah-home.png",
 });
@@ -21,7 +21,7 @@ export default function ProjectsPage() {
       <PageHero
         eyebrow="Projects"
         title="Engineering work you can inspect"
-        description="Three systems I built independently, each a public GitHub repository with source, tests, and CI, plus a case study on this site explaining the problem, the architecture, and the verified results."
+        description="Five public software projects, four published repositories and one in progress, each with source, tests, and documented evidence on GitHub, plus a case study on this site explaining the problem, the architecture, and the verified results."
         breadcrumbs={[{ label: "Projects" }]}
       >
         <div className="mt-6">
@@ -50,8 +50,20 @@ export default function ProjectsPage() {
           <p className="mt-3 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-muted">
             I verified every technology badge on this site against the implementation in the
             linked repository before publishing. Metrics come from each repository's committed
-            case study and CI runs. All three projects run locally from their repositories and
-            have no public deployment, commercial users, or customer data.
+            case study and CI runs. Four projects are published repositories that run locally
+            from their repositories; NourishRelay is an in-progress implementation I present
+            with its repository's own status. None of them has a public deployment, commercial
+            users, or customer data. My independent technical report lives separately on the{" "}
+            <a
+              href={EXTERNAL_LINKS.publicationSite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary-strong underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
+            >
+              publication site
+              <span className="sr-only"> (opens in new tab)</span>
+            </a>
+            .
           </p>
         </div>
       </Container>

@@ -64,7 +64,10 @@ export default async function ProjectPage({
             items={[{ label: "Projects", href: "/projects/" }, { label: project.title }]}
           />
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <StatusPill label={project.statusLabel} tone="published" />
+            <StatusPill
+              label={project.statusLabel}
+              tone={project.status === "in-progress" ? "progress" : "published"}
+            />
             <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ink-muted">
               {project.industry}
             </p>
@@ -119,6 +122,31 @@ export default async function ProjectPage({
             {project.title} branded banner supplied with the project.
           </figcaption>
         </figure>
+
+        {/* Approved project branding artwork: illustrative, never an application screenshot */}
+        {project.thumbnail ? (
+          <figure className="mt-6">
+            <div className="overflow-hidden rounded-[1.35rem] border border-line bg-surface-soft p-3 shadow-card">
+              <div className="overflow-hidden rounded-2xl">
+                <Image
+                  src={project.thumbnail.src}
+                  alt={project.thumbnail.alt}
+                  width={project.thumbnail.width}
+                  height={project.thumbnail.height}
+                  loading="lazy"
+                  draggable={false}
+                  sizes="(min-width: 1180px) 1116px, 92vw"
+                  style={{ aspectRatio: `${project.thumbnail.width} / ${project.thumbnail.height}` }}
+                  className="w-full object-cover"
+                />
+              </div>
+            </div>
+            <figcaption className="mt-3 text-center text-[0.8125rem] text-ink-muted">
+              {project.title} project branding artwork: an approved illustrative presentation asset,
+              not an application screenshot or certification.
+            </figcaption>
+          </figure>
+        ) : null}
 
         {/* Authentic software overview: the real running application */}
         <section aria-labelledby="overview-heading" className="mt-12">

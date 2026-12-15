@@ -7,13 +7,16 @@ import { test, expect, type Page } from "@playwright/test";
 
 const ROUTES: { path: string; heading: RegExp }[] = [
   { path: "/", heading: /Etalyah/i },
-  { path: "/about/", heading: /Full-stack engineering/i },
+  { path: "/about/", heading: /Software and AI engineering/i },
   { path: "/skills/", heading: /Skills grouped by engineering purpose/i },
-  { path: "/experience/", heading: /Four roles/i },
+  { path: "/experience/", heading: /Six roles/i },
   { path: "/projects/", heading: /Engineering work you can inspect/i },
   { path: "/projects/policyguard-ai/", heading: /PolicyGuard AI/i },
   { path: "/projects/vendorlens-ai/", heading: /VendorLens AI/i },
   { path: "/projects/becbarrier/", heading: /BECBarrier/i },
+  { path: "/projects/ripplegate/", heading: /RippleGate/i },
+  { path: "/projects/nourishrelay/", heading: /NourishRelay/i },
+  { path: "/publications/", heading: /Independent engineering publications/i },
   { path: "/roadmap/", heading: /Long-form initiatives/i },
   { path: "/education/", heading: /Formal education/i },
   { path: "/certifications/", heading: /Cloud architecture/i },
@@ -65,11 +68,16 @@ test("no console errors across the site", async ({ page }) => {
 });
 
 test("project deep links open directly and refresh safely", async ({ page }) => {
-  for (const slug of ["policyguard-ai", "vendorlens-ai", "becbarrier"]) {
+  const titles: Record<string, string> = {
+    "policyguard-ai": "PolicyGuard AI",
+    "vendorlens-ai": "VendorLens AI",
+    becbarrier: "BECBarrier",
+    ripplegate: "RippleGate",
+    nourishrelay: "NourishRelay",
+  };
+  for (const [slug, title] of Object.entries(titles)) {
     await page.goto(`/projects/${slug}/`);
-    await expect(page.locator("h1")).toContainText(
-      slug === "policyguard-ai" ? "PolicyGuard AI" : slug === "vendorlens-ai" ? "VendorLens AI" : "BECBarrier",
-    );
+    await expect(page.locator("h1")).toContainText(title);
     await page.reload();
     await expect(page.locator("h1")).toBeVisible();
     expect(page.url()).toContain(`/projects/${slug}/`);

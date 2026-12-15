@@ -92,6 +92,36 @@ export default function ContactPage() {
                   <span className="sr-only">(opens in new tab)</span>
                 </a>
               </li>
+              <li>
+                <a
+                  href={EXTERNAL_LINKS.publicationSite}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-11 items-center justify-between gap-3 rounded-2xl border border-line bg-page/70 px-4 py-3 text-[0.9375rem] font-semibold text-ink transition-colors hover:border-primary/40 hover:text-primary-strong"
+                >
+                  Independent technical report
+                  <span className="sr-only">(opens in new tab)</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M6 3h7v7M13 3L7 9" />
+                    <path d="M11 9v4H3V5h4" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={EXTERNAL_LINKS.orcidProfile}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-11 items-center justify-between gap-3 rounded-2xl border border-line bg-page/70 px-4 py-3 text-[0.9375rem] font-semibold text-ink transition-colors hover:border-primary/40 hover:text-primary-strong"
+                >
+                  ORCID research profile
+                  <span className="sr-only">(opens in new tab)</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M6 3h7v7M13 3L7 9" />
+                    <path d="M11 9v4H3V5h4" />
+                  </svg>
+                </a>
+              </li>
               {projects.map((project) => (
                 <li key={project.slug}>
                   <a

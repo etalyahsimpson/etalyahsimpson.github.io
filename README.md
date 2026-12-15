@@ -1,7 +1,8 @@
 # Etalyah Simpson · Engineering Portfolio
 
-The public portfolio website of **Etalyah Simpson**, a full-stack and AI engineer in
-Philadelphia, PA working across agentic coding, software engineering, and AI evaluation.
+The public portfolio website of **Etalyah Simpson**, a software and AI engineer in
+Philadelphia, PA working across software and AI engineering, agentic coding, and
+AI evaluation.
 
 - **Production site:** <https://etalyahsimpson.github.io/>
 - **GitHub profile:** <https://github.com/etalyahsimpson>
@@ -9,25 +10,32 @@ Philadelphia, PA working across agentic coding, software engineering, and AI eva
 
 ## What this repository contains
 
-A static Next.js (App Router) portfolio with real deep-linkable routes for three featured
-engineering projects, each linking to its public repository:
+A static Next.js (App Router) portfolio with real deep-linkable routes for five
+public engineering projects (four published repositories and one in progress), a
+publications index, and an independent technical report cross-link:
 
 | Route | Content |
 | --- | --- |
-| `/` | Hero with the owner's approved portrait, About, expertise, projects, experience, roadmap, education, contact |
-| `/about/` | Positioning and quick facts |
+| `/` | Hero with the owner's approved portrait, About, expertise, projects, research, experience, roadmap, education, contact |
+| `/about/` | Positioning, quick facts, and ORCID research link |
 | `/skills/` | Skills grouped by engineering purpose |
-| `/experience/` | Work experience with expandable role details |
+| `/experience/` | Six role records across five employers with expandable details |
 | `/projects/` | Project overview and repository discovery |
 | `/projects/policyguard-ai/` | PolicyGuard AI case study (AI response evaluation workbench) |
 | `/projects/vendorlens-ai/` | VendorLens AI case study (supplier entity resolution) |
 | `/projects/becbarrier/` | BECBarrier case study (BEC investigation and payment-change safeguarding) |
+| `/projects/ripplegate/` | RippleGate case study (API compatibility and release verification) |
+| `/projects/nourishrelay/` | NourishRelay case study (food recovery logistics, in progress) |
+| `/publications/` | Independent technical report publication index |
 | `/roadmap/` | Planned long-form initiatives |
-| `/education/` | Degrees and ongoing PhD status |
+| `/education/` | Degrees and ongoing PhD status with month/year dates |
 | `/certifications/` | Certifications with years |
 | `/contact/` | Contact via Gmail compose and the current LinkedIn profile |
 
 The complete route map with verification steps lives in [`docs/ROUTE_MAP.md`](docs/ROUTE_MAP.md).
+The technical report itself is published separately at
+<https://etalyahsimpson.github.io/ai-software-verification-and-assurance/>; this
+portfolio links to that site and never hosts a copy of the PDF.
 
 ## Stack
 

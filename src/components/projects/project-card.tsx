@@ -88,7 +88,10 @@ export function ProjectCard({
                 className="w-full object-cover object-top"
               />
               <div className="absolute left-2.5 top-2.5">
-                <StatusPill label={project.statusLabel} tone="published" />
+                <StatusPill
+                  label={project.statusLabel}
+                  tone={project.status === "in-progress" ? "progress" : "published"}
+                />
               </div>
             </div>
           </div>

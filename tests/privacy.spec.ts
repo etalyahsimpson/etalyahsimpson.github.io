@@ -20,6 +20,9 @@ const ALL_ROUTES = [
   "/projects/policyguard-ai/",
   "/projects/vendorlens-ai/",
   "/projects/becbarrier/",
+  "/projects/ripplegate/",
+  "/projects/nourishrelay/",
+  "/publications/",
   "/roadmap/",
   "/education/",
   "/certifications/",
@@ -27,6 +30,11 @@ const ALL_ROUTES = [
 ];
 
 const CURRENT_LINKEDIN = "https://www.linkedin.com/in/etaly-queen/";
+// The ONLY .pdf link permitted anywhere on the site is the versioned release
+// asset of the approved independent technical report. A CV download, a
+// local report PDF, or any other document link remains forbidden.
+const APPROVED_PUBLICATION_PDF =
+  "https://github.com/etalyahsimpson/ai-software-verification-and-assurance/releases/download/v1.4/Software_Verification_and_Assurance_v1.4.pdf";
 
 const PHONE_LIKE = /(?:\+\s*1[\s.-]?)?\(?\b[2-9]\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/;
 
@@ -56,9 +64,18 @@ for (const route of ALL_ROUTES) {
     }
 
     const cvControls = await page
-      .locator('a[href*="cv" i], a[href*="resume" i], a[href$=".docx" i], a[href$=".pdf" i], a[href*="drive.google" i], a[href*="docs.google" i]')
+      .locator('a[href*="cv" i], a[href*="resume" i], a[href$=".docx" i], a[href*="drive.google" i], a[href*="docs.google" i]')
       .count();
     expect(cvControls, `CV access control on ${route}`).toBe(0);
+
+    // Every .pdf anchor must be exactly the approved external publication
+    // release asset; a CV download or local PDF link stays forbidden.
+    const pdfLinks = page.locator('a[href$=".pdf" i]');
+    const pdfCount = await pdfLinks.count();
+    for (let i = 0; i < pdfCount; i += 1) {
+      const href = await pdfLinks.nth(i).getAttribute("href");
+      expect(href, `PDF destination on ${route} at index ${i}`).toBe(APPROVED_PUBLICATION_PDF);
+    }
 
     const iframes = await page.locator("iframe").count();
     expect(iframes, `embedded viewer on ${route}`).toBe(0);

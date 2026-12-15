@@ -7,9 +7,9 @@ export const SITE = {
   title: "Etalyah Simpson",
   origin: "https://etalyahsimpson.github.io",
   url: "https://etalyahsimpson.github.io/",
-  tagline: "Agentic Coding · Software Engineering · AI Evaluation",
+  tagline: "Software & AI Engineering | Agentic Coding | AI Evaluation",
   description:
-    "I'm Etalyah Simpson, a full-stack and AI engineer in Philadelphia, PA with 4+ years of experience building customer-facing applications, model-backed services, and evidence-based AI evaluation workflows.",
+    "I'm Etalyah Simpson, a software and AI engineer in Philadelphia, PA with 4+ years of experience across full-stack applications, model-backed services, agentic coding, and repository-level AI evaluation.",
   owner: "Etalyah Simpson",
   year: new Date().getFullYear(),
 } as const;
@@ -27,6 +27,14 @@ export const EXTERNAL_LINKS = {
     "https://mail.google.com/mail/?view=cm&fs=1&to=etalyahsimpson.tech%40gmail.com",
   /** Owner-confirmed CURRENT LinkedIn profile (the sole LinkedIn destination). */
   linkedinProfile: "https://www.linkedin.com/in/etaly-queen/",
+  /** Owner-confirmed ORCID researcher profile (public research identifier). */
+  orcidProfile: "https://orcid.org/0009-0003-8406-6364",
+  /** Independent technical report: dedicated publication site. */
+  publicationSite:
+    "https://etalyahsimpson.github.io/ai-software-verification-and-assurance/",
+  /** Independent technical report: versioned release PDF (exact released bytes). */
+  publicationPdf:
+    "https://github.com/etalyahsimpson/ai-software-verification-and-assurance/releases/download/v1.4/Software_Verification_and_Assurance_v1.4.pdf",
 } as const;
 
 /**
@@ -42,6 +50,7 @@ export const NAV_ITEMS = [
   { label: "Expertise", href: "/skills/" },
   { label: "Experience", href: "/experience/" },
   { label: "Projects", href: "/projects/" },
+  { label: "Publications", href: "/publications/" },
   { label: "Roadmap", href: "/roadmap/" },
   { label: "Contact", href: "/contact/" },
 ] as const;
@@ -56,6 +65,9 @@ export const SITE_ROUTES = [
   "/projects/policyguard-ai/",
   "/projects/vendorlens-ai/",
   "/projects/becbarrier/",
+  "/projects/ripplegate/",
+  "/projects/nourishrelay/",
+  "/publications/",
   "/roadmap/",
   "/education/",
   "/certifications/",

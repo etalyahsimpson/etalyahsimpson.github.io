@@ -11,7 +11,8 @@
  *  4. Every referenced local asset exists in public/.
  *  5. Every route in the site route map has a matching app-router page.
  *  6. Project registry slugs are unique and their brand/preview/screenshot
- *     assets exist.
+ *     assets exist, with approved promotional thumbnails tracked separately
+ *     from authentic application screenshots.
  *  7. Portrait registry files exist (two approved photographs plus the
  *     derived square avatar) and no other personal photos are present.
  *
@@ -25,7 +26,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
-const report = { emDash: [], phoneLike: [], forbiddenContact: [], cvArtifacts: [], missingAssets: [], routes: [], slugs: [], portraits: [], extraPeoplePhotos: [], projectVisuals: [], passed: false };
+const report = { emDash: [], phoneLike: [], forbiddenContact: [], cvArtifacts: [], missingAssets: [], routes: [], slugs: [], portraits: [], extraPeoplePhotos: [], projectVisuals: [], thumbnails: [], passed: false };
 const failures = [];
 
 // Sandbox-only working directories exist in the development workspace but are
@@ -168,7 +169,7 @@ async function pageExistsForRoute(route) {
   }
 }
 
-const ROUTES = ["/", "/about/", "/skills/", "/experience/", "/projects/", "/roadmap/", "/education/", "/certifications/", "/contact/", "/projects/policyguard-ai/", "/projects/vendorlens-ai/", "/projects/becbarrier/"];
+const ROUTES = ["/", "/about/", "/skills/", "/experience/", "/projects/", "/roadmap/", "/education/", "/certifications/", "/contact/", "/publications/", "/projects/policyguard-ai/", "/projects/vendorlens-ai/", "/projects/becbarrier/", "/projects/ripplegate/", "/projects/nourishrelay/"];
 for (const route of ROUTES) {
   const exists = await pageExistsForRoute(route);
   report.routes.push({ route, page: exists });
@@ -177,12 +178,25 @@ for (const route of ROUTES) {
 
 // ---------------------------------------------------------------- slugs
 // Authentic per-project visual contract: each featured project must carry its
-// owner-supplied branded banner and software overview screenshot under
-// public/projects/<slug>/, plus its social preview image.
+// branded banner and software overview under public/projects/<slug>/, plus
+// its social preview image.
 const AUTHENTIC_VISUALS = {
   "policyguard-ai": ["/projects/policyguard-ai/policyguard-banner.svg", "/projects/policyguard-ai/policyguard-overview.png"],
   "vendorlens-ai": ["/projects/vendorlens-ai/vendorlens-banner.svg", "/projects/vendorlens-ai/vendorslens-overview.png"],
   "becbarrier": ["/projects/becbarrier/becbarrier-hero.svg", "/projects/becbarrier/becbarrier-overview.png"],
+  "ripplegate": ["/projects/ripplegate/ripplegate-banner.svg", "/projects/ripplegate/ripplegate-overview.png"],
+  "nourishrelay": ["/projects/nourishrelay/nourishrelay-banner.png", "/projects/nourishrelay/nourishrelay-overview.png"],
+};
+
+// Owner-approved illustrative branding artwork (promotional covers) tracked
+// separately from the authentic application screenshots above. Presence is
+// required; content claims are governed by projects.ts labeling.
+const PROMOTIONAL_THUMBNAILS = {
+  "policyguard-ai": "/projects/policyguard-ai/portfolio-thumbnail.png",
+  "vendorlens-ai": "/projects/vendorlens-ai/portfolio-thumbnail.png",
+  "becbarrier": "/projects/becbarrier/portfolio-thumbnail.png",
+  "ripplegate": "/projects/ripplegate/portfolio-thumbnail.png",
+  "nourishrelay": "/projects/nourishrelay/portfolio-thumbnail.png",
 };
 
 const projectsTs = await fs.readFile(path.join(ROOT, "src", "content", "projects.ts"), "utf8");
@@ -198,7 +212,10 @@ for (const slug of slugs) {
   for (const asset of visuals) {
     if (!publicFiles.has(asset)) failures.push(`project ${slug} missing authentic visual ${asset}`);
   }
+  const thumb = PROMOTIONAL_THUMBNAILS[slug];
+  if (!thumb || !publicFiles.has(thumb)) failures.push(`project ${slug} missing approved promotional thumbnail ${thumb}`);
   report.projectVisuals.push({ slug, visuals: visuals.map((v) => ({ path: v, present: publicFiles.has(v) })) });
+  report.thumbnails.push({ slug, path: thumb, present: Boolean(thumb) && publicFiles.has(thumb) });
   // every screenshot referenced by the registry must exist
   for (const match of projectsTs.matchAll(/src:\s*"(\/projects\/[a-z0-9-]+\/[a-z0-9._-]+)"/g)) {
     if (match[1].includes(`/${slug}/`) && !publicFiles.has(match[1])) {
@@ -238,5 +255,5 @@ if (!report.passed) {
 console.log(`verify-content: PASSED`);
 console.log(`  em dash: none | phone-like: none | forbidden contact: none (only the approved LinkedIn profile) | CV artifacts: none`);
 console.log(`  assets referenced: ${assetRefs.size}, all present`);
-console.log(`  authentic project visuals: ${Object.values(AUTHENTIC_VISUALS).flat().length} verified`);
+console.log(`  authentic project visuals: ${Object.values(AUTHENTIC_VISUALS).flat().length} verified | promotional thumbnails: ${Object.keys(PROMOTIONAL_THUMBNAILS).length} verified`);
 console.log(`  routes: ${ROUTES.length} verified | project slugs: ${slugs.join(", ")} | portraits: ${portraitFiles.length} (as authorized)`);

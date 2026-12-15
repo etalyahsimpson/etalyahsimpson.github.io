@@ -1,6 +1,9 @@
 /**
  * Work experience registry. Role titles, employers, arrangements, and dates
  * follow the corrected CV exactly. No title inflation, no date adjustments.
+ * The two Handshake AI entries are separate role records under the same
+ * employer: the first contract (Oct-Nov 2026) ended before the current
+ * repository-level benchmark assignment began in December 2026.
  */
 
 export interface ExperienceRole {
@@ -18,6 +21,59 @@ export interface ExperienceRole {
 
 export const experience: ExperienceRole[] = [
   {
+    company: "Handshake AI",
+    location: "Remote",
+    title: "Software Engineer: Repository-Level AI Evaluation & Benchmark Development",
+    startDate: "Dec 2026",
+    endDate: "Present",
+    arrangement: "Contract",
+    current: true,
+    summary:
+      "I work on repository-level AI coding benchmarks, realistic software requirements and evaluation of code changes against maintainer expectations.",
+    highlights: [
+      "Develop repository-level coding benchmarks for open-source software changes, applying realistic requirements and maintainer expectations.",
+      "Analyze existing codebases, dependencies and API contracts to identify compatibility risks and appropriate change boundaries.",
+      "Define implementation-independent specifications and automated tests for functional behavior, regression risks and edge cases.",
+      "Assess AI-generated changes for pull-request merge readiness, maintainability, repository conventions and scope compliance.",
+      "Use Git-based workflows, quality checks and technical rubrics to evaluate engineering quality beyond test outcomes.",
+    ],
+    tags: [
+      "Software Engineering",
+      "AI Evaluation",
+      "Benchmarking",
+      "Repository Analysis",
+      "Code Review",
+      "Automated Testing",
+      "API Compatibility",
+      "Git",
+    ],
+  },
+  {
+    company: "Handshake AI",
+    location: "Remote",
+    title: "AI Trainer & Software Engineering Evaluation Specialist",
+    startDate: "Oct 2026",
+    endDate: "Nov 2026",
+    arrangement: "Contract",
+    current: false,
+    summary:
+      "I evaluated AI-generated code and multi-step coding agent workflows, identifying implementation defects and giving structured technical feedback.",
+    highlights: [
+      "Evaluated AI-generated code for functional correctness, maintainability, security and adherence to technical requirements.",
+      "Assessed AI coding agents on realistic tasks, identifying implementation errors, edge cases and deviations from expected outcomes.",
+      "Evaluated multi-step agent workflows for reasoning quality, instruction adherence, tool-use accuracy and task completion.",
+      "Applied Python, API development, testing and Git-based workflows to provide structured, evidence-based technical feedback.",
+    ],
+    tags: [
+      "AI Evaluation",
+      "LLM Evaluation",
+      "Python",
+      "Software Testing",
+      "API Development",
+      "Git",
+    ],
+  },
+  {
     company: "9series Inc",
     location: "Seattle, WA",
     title: "Full-Stack / AI Engineer",
@@ -26,13 +82,13 @@ export const experience: ExperienceRole[] = [
     arrangement: "Part-Time · Remote",
     current: true,
     summary:
-      "I build full-stack AI applications with model-backed features, RAG pipelines, tool-using agents, and evaluation-driven release quality.",
+      "I work on full-stack AI applications, retrieval pipelines, tool-using agents and evaluation-driven software release quality.",
     highlights: [
-      "Build full-stack AI applications with Next.js, FastAPI, PostgreSQL, and Redis, exposing model-backed features through REST APIs with Pydantic request validation.",
-      "Design retrieval-augmented generation pipelines with LangChain and Pinecone, grounding OpenAI and Anthropic API responses in company documents.",
-      "Develop tool-using agents connected to internal systems through Model Context Protocol (MCP) servers, with permission checks and request logging.",
-      "Run agentic coding workflows with Claude Code, Cursor, GitHub Copilot, and OpenAI Codex: precise task specifications, reviewed diffs, and test-based acceptance criteria before merging.",
-      "Evaluate model and agent quality with Promptfoo, OpenAI Evals, and LangSmith as a regression suite in the release pipeline, and review outputs in Argilla with structured, evidence-based feedback.",
+      "Build full-stack AI applications with Next.js, FastAPI, PostgreSQL and Redis, exposing model-backed features through validated REST APIs.",
+      "Design RAG pipelines using LangChain, Pinecone and OpenAI/Anthropic APIs; develop tool-using agents and MCP integrations with permission checks and logging.",
+      "Use Claude Code, Cursor, GitHub Copilot and OpenAI Codex to specify changes, review diffs and define test-based acceptance criteria.",
+      "Evaluate accuracy, groundedness and instruction adherence with Promptfoo, OpenAI Evals, LangSmith and Inspect in regression workflows.",
+      "Collect human feedback in Argilla, classify hallucinations and incomplete or inconsistent outputs, and document corrective recommendations.",
     ],
     tags: [
       "Next.js",
@@ -54,14 +110,13 @@ export const experience: ExperienceRole[] = [
     arrangement: "Hybrid",
     current: false,
     summary:
-      "I built, trained, and served classical and neural models for NLP and entity understanding, with rigorous experiment tracking and evaluation.",
+      "I developed and evaluated machine learning models, NLP workflows and model-backed services, with experiment tracking and reproducibility.",
     highlights: [
-      "Built and trained classical and neural models with Python, scikit-learn, and PyTorch on structured and text datasets, using Pandas and NumPy for feature engineering and data cleaning.",
-      "Fine-tuned Hugging Face Transformers models for NLP tasks such as text classification and named-entity recognition, and used OpenAI and Anthropic APIs for LLM-based extraction and summarization.",
-      "Built semantic search and early RAG prototypes with sentence embeddings, FAISS vector indexes, and LangChain pipelines.",
-      "Tracked experiments, parameters, and model versions with MLflow and Weights & Biases so results could be reproduced and compared across runs.",
-      "Evaluated models with precision, recall, F1, and confusion matrices; scored RAG outputs with Ragas and DeepEval; and documented gaps between expected and actual behavior for development teams.",
-      "Packaged models behind FastAPI services in Docker containers, deployed them on AWS, and used GitHub Copilot for routine coding, reviewing all generated code before merging.",
+      "Developed classical and neural models using Python, scikit-learn and PyTorch; prepared features and training data with Pandas, NumPy and Label Studio.",
+      "Fine-tuned Hugging Face Transformers for text classification and named-entity recognition; integrated OpenAI and Anthropic APIs for extraction and summarization.",
+      "Built semantic search and RAG prototypes with sentence embeddings, FAISS and LangChain.",
+      "Tracked experiments with MLflow and Weights & Biases; evaluated precision, recall, F1, confusion matrices and RAG quality using Ragas and DeepEval.",
+      "Packaged models as Dockerized FastAPI services on AWS and reviewed AI-assisted code before merging.",
     ],
     tags: [
       "Python",
@@ -83,13 +138,13 @@ export const experience: ExperienceRole[] = [
     arrangement: "Contract",
     current: false,
     summary:
-      "I delivered customer-facing web features, real-time order tracking, and background job processing for EV fleet charging systems.",
+      "I developed customer-facing applications, validated APIs, real-time features and background-processing workflows.",
     highlights: [
-      "Built customer-facing web features with React, Next.js, TypeScript, and Tailwind CSS, using TanStack Query for server data and React Hook Form with Zod for validated forms.",
-      "Developed REST APIs with FastAPI and Node.js/Express, validated requests with Pydantic, and implemented JWT/OAuth2 authentication and authorization.",
-      "Delivered real-time features such as live order tracking and notifications with WebSockets, and background jobs for scheduled reports, bulk imports, and email delivery with Celery and Redis.",
-      "Modeled data and wrote SQL queries in PostgreSQL, used MongoDB for flexible records, and managed schema changes.",
-      "Wrote tests with pytest, Jest, and Playwright, documented and tested APIs in Postman, and took part in pull-request reviews on Git/GitHub.",
+      "Developed React/Next.js applications using TypeScript, Tailwind CSS, TanStack Query, React Hook Form and Zod.",
+      "Built FastAPI and Node.js/Express REST APIs with Pydantic validation, JWT/OAuth2 authentication and authorization.",
+      "Delivered WebSocket live tracking and notifications, plus Celery/Redis background jobs for reports, imports and email.",
+      "Modeled PostgreSQL schemas and SQL queries, integrated MongoDB, and deployed Dockerized services to AWS/Linux using Bash automation.",
+      "Implemented pytest, Jest and Playwright tests, exercised APIs in Postman and participated in GitHub pull-request reviews.",
     ],
     tags: [
       "React",
@@ -111,14 +166,13 @@ export const experience: ExperienceRole[] = [
     arrangement: "Hybrid",
     current: false,
     summary:
-      "I supported and extended the company's Salesforce Marketing Cloud CRM platform, its integrations, and its customer-facing surfaces.",
+      "I supported Salesforce Marketing Cloud CRM development, enterprise integrations and customer-facing functionality under senior-engineer review.",
     highlights: [
-      "Supported the development and maintenance of the company's customer relationship management platform, working with senior developers to build new features and keep existing ones running.",
-      "Built and updated email templates, landing pages, and customer-facing components in Salesforce Marketing Cloud using HTML, CSS, JavaScript, and AMPscript.",
-      "Wrote and tested Apex classes (Salesforce platform) and Java components to the specifications set by senior engineers, and documented the work.",
-      "Wrote SQL and SOQL queries to pull, check, and clean customer data from several sources, and flagged data-load errors and mismatches to the team.",
-      "Helped build and test REST and SOAP API integrations between the CRM and other company systems, including connections to web properties, and handled first-line troubleshooting of integration errors.",
-      "Used AWS services such as S3 and Lambda to support small microservices and data-processing tasks, and took part in code reviews, user acceptance testing, and functional documentation.",
+      "Supported CRM development under senior-engineer review, implementing scoped features and maintaining existing functionality.",
+      "Built Salesforce Marketing Cloud components, email templates and landing pages using HTML, CSS, JavaScript and AMPscript.",
+      "Developed and tested Apex and Java components; reconciled customer data using SQL and SOQL to identify inconsistencies.",
+      "Supported REST/SOAP integrations, AWS S3/Lambda processing and defect triage; documented failures and escalated complex issues.",
+      "Participated in Git-based code reviews, performance checks and business user acceptance testing (UAT), recording results and technical updates.",
     ],
     tags: [
       "Salesforce Marketing Cloud",

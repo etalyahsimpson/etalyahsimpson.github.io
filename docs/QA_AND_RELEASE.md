@@ -11,8 +11,10 @@
      (`linkedin.com/in/etaly-queen/`);
    - no CV/résumé artifacts (docx/pdf/pages) anywhere in the tree;
    - every referenced asset exists in `public/`;
-   - every route has a matching `page.tsx`;
-   - project slugs unique with brand/preview assets present;
+   - every route (including `/publications/` and the two new project routes)
+     has a matching `page.tsx`;
+   - project slugs unique with brand/preview assets present, with approved
+     promotional thumbnails tracked separately from authentic screenshots;
    - only the two approved portraits under `public/images/`.
 4. Secret scan in CI - committed files must not contain token patterns.
 5. `npm run build:static` - user-site base-path resolution (empty for
@@ -20,14 +22,18 @@
 6. `npm run verify:export` (`scripts/verify-export.mjs`) - post-build gates:
    - every local URL in every generated HTML file resolves to a real file
      (traversal-protected, query/fragment-stripped, directory-index aware);
-   - required routes, `404.html`, `sitemap.xml`, `.nojekyll`, non-empty previews,
-     and both portraits exist;
+   - required routes (including `/publications/`, `/projects/ripplegate/`,
+     `/projects/nourishrelay/`), `404.html`, `sitemap.xml`, `.nojekyll`,
+     non-empty previews, and both portraits exist;
+   - every project case study references its authentic banner and overview,
+     and all ten authentic project visuals are present and non-empty;
    - no asset URL is prefixed with the repository name;
    - initial-HTML metadata (title, description, canonical, og:*, twitter:*)
      matches the expected per-route values; project routes use project-specific
      images;
    - no em dash, phone-like string, forbidden contact scheme, CV control, or
-     carousel marker in any exported document;
+     carousel marker in any exported document; the only permitted `.pdf` link
+     is the approved external publication release asset;
    - machine-readable report at `scripts/verify-export-report.json`.
 7. `npm run test:e2e:static` - Playwright against `out/` served by
    `scripts/serve-static.mjs` (plain static server, no SPA fallback):
@@ -37,7 +43,11 @@
    - homepage navigation updates the address bar; Back/Forward works;
    - `Copy Project Link` copies the canonical HTTPS URL;
    - repository anchors point to the correct repos with safe rel/target;
-   - privacy assertions on every route (no phone/tel/WhatsApp/CV, email-only);
+   - privacy assertions on every route (no phone/tel/WhatsApp/CV, email-only,
+     and every `.pdf` anchor equals the approved publication release URL);
+   - first-person voice with truthful contribution language (PolicyGuard AI
+     is described as directed AI-assisted development, never "I built"),
+     six-role experience record, publication page copy;
    - no horizontal overflow at 320/360/390/768/1024/1280/1440 px;
    - both portraits visible across mobile and desktop widths;
    - mobile menu opens, closes on Escape, restores focus;
@@ -53,6 +63,10 @@
    every route fetched unauthenticated (HTTP 200), initial HTML metadata parsed,
    every preview and portrait image fetched with an image content type, external
    repository links reachable, responsive spot checks, privacy re-assertions.
+   The independent publication site
+   `https://etalyahsimpson.github.io/ai-software-verification-and-assurance/`
+   is a separate GitHub Pages project site and must remain reachable after the
+   user-site deployment.
 
 ## Manual verification notes
 
