@@ -2,7 +2,7 @@
 
 The public portfolio website of **Etalyah Simpson**, a software and AI engineer in
 Philadelphia, PA working across software and AI engineering, agentic coding, and
-AI evaluation.
+software security.
 
 - **Production site:** <https://etalyahsimpson.github.io/>
 - **GitHub profile:** <https://github.com/etalyahsimpson>

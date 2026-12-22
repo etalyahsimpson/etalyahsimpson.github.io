@@ -250,7 +250,7 @@ test("homepage and publications index ORCID links resolve to the research profil
 test("headline, nine expertise cards, and prior content remain intact", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   await expect(page.locator("h1")).toContainText("Etalyah");
-  await expect(page.getByText("Software & AI Engineering | Agentic Coding | AI Evaluation").first()).toBeVisible();
+  await expect(page.getByText("Software & AI Engineering | Agentic Coding | Software Security").first()).toBeVisible();
 
   const cards = await page.locator("#expertise .grid > div").count();
   expect(cards).toBe(9);

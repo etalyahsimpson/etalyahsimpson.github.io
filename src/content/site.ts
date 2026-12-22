@@ -7,7 +7,7 @@ export const SITE = {
   title: "Etalyah Simpson",
   origin: "https://etalyahsimpson.github.io",
   url: "https://etalyahsimpson.github.io/",
-  tagline: "Software & AI Engineering | Agentic Coding | AI Evaluation",
+  tagline: "Software & AI Engineering | Agentic Coding | Software Security",
   description:
     "I'm Etalyah Simpson, a software and AI engineer in Philadelphia, PA with 4+ years of experience across full-stack applications, model-backed services, agentic coding, repository-level AI evaluation, secure application design, and evidence-based engineering.",
   owner: "Etalyah Simpson",

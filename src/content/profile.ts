@@ -29,7 +29,7 @@ export interface Profile {
 export const profile: Profile = {
   name: "Etalyah Simpson",
   firstName: "Etalyah",
-  identityLine: "Software & AI Engineering | Agentic Coding | AI Evaluation",
+  identityLine: "Software & AI Engineering | Agentic Coding | Software Security",
   location: "Philadelphia, PA",
   email: "etalyahsimpson.tech@gmail.com",
   yearsBadge: "4+ years professional experience",

@@ -30,7 +30,7 @@ const manrope = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.origin),
   title: {
-    default: "Etalyah Simpson · Software & AI Engineering, Agentic Coding & AI Evaluation",
+    default: "Etalyah Simpson · Software & AI Engineering, Agentic Coding & Software Security",
     template: "%s · Etalyah Simpson",
   },
   description: SITE.description,

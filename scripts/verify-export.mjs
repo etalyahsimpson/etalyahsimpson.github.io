@@ -319,7 +319,7 @@ for (const htmlFile of htmlFiles) {
 // ---------------------------------------------------------------- metadata checks
 const EXPECTED = {
   "index.html": {
-    title: "Etalyah Simpson · Software & AI Engineering, Agentic Coding & AI Evaluation",
+    title: "Etalyah Simpson · Software & AI Engineering, Agentic Coding & Software Security",
     description: "I'm Etalyah Simpson, a software and AI engineer",
     canonical: `${ORIGIN}/`,
     ogImage: `${ORIGIN}/previews/etalyah-home.png`,

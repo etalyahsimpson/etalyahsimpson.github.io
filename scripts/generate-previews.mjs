@@ -122,11 +122,11 @@ async function homeCard() {
   const body = `
   <text x="36" y="118" font-family="${FONT}" font-size="21" font-weight="bold" letter-spacing="6" fill="${C.primary}">ENGINEERING PORTFOLIO</text>
   <text x="34" y="228" font-family="${FONT}" font-size="82" font-weight="bold" fill="${C.text}">Etalyah <tspan fill="${C.primary}">Simpson</tspan></text>
-  <text x="36" y="286" font-family="${FONT}" font-size="27" font-weight="bold" fill="${C.primaryStrong}">Software &amp; AI Engineering | Agentic Coding | AI Evaluation</text>
+  <text x="36" y="286" font-family="${FONT}" font-size="27" font-weight="bold" fill="${C.primaryStrong}">Software &amp; AI Engineering | Agentic Coding | Software Security</text>
   <text x="36" y="336" font-family="${FONT}" font-size="21" fill="${C.muted}">Philadelphia, PA · 4+ years professional experience · PhD student, Machine Learning / AI</text>
   <text x="36" y="398" font-family="${FONT}" font-size="20" fill="${C.muted}">Full-stack software development, model-backed services, and repository-level AI evaluation.</text>
   ${pillSvg}
-  ${footer("Etalyah Simpson · Software & AI Engineering, Agentic Coding & AI Evaluation")}`;
+  ${footer("Etalyah Simpson · Software & AI Engineering, Agentic Coding & Software Security")}`;
 
   await sharp(Buffer.from(baseSvg(body))).png({ compressionLevel: 9 }).toFile(path.join(OUT, "etalyah-home.png"));
   console.log("generated etalyah-home.png");

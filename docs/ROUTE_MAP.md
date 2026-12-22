@@ -5,7 +5,7 @@ from the user-site root `https://etalyahsimpson.github.io/`.
 
 | Route | Page title | OG image | Notes |
 | --- | --- | --- | --- |
-| `/` | Etalyah Simpson · Software & AI Engineering, Agentic Coding & AI Evaluation | `/previews/etalyah-home.png` | Hero (official portrait), About (smiling portrait), expertise, projects, research, experience, roadmap, education, contact |
+| `/` | Etalyah Simpson · Software & AI Engineering, Agentic Coding & Software Security | `/previews/etalyah-home.png` | Hero (official portrait), About (smiling portrait), expertise, projects, research, experience, roadmap, education, contact |
 | `/about/` | About | `/previews/etalyah-portfolio.png` | Reuses the approved smiling portrait; ORCID quick-facts link |
 | `/skills/` | Expertise & Skills | `/previews/etalyah-portfolio.png` | Skills grouped by purpose |
 | `/experience/` | Work Experience | `/previews/etalyah-experience.png` | Six role records across five employers, expandable details |
