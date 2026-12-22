@@ -47,14 +47,13 @@ export function PageHero({ eyebrow, title, description, breadcrumbs, children }:
     <div className="relative overflow-hidden border-b border-line bg-section">
       <div
         aria-hidden="true"
-        className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-primary-soft [mask-image:radial-gradient(closest-side,black,transparent)]"
+        className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-primary opacity-[0.07] [mask-image:radial-gradient(closest-side,black,transparent)]"
       />
       <Container className="copy-deter relative py-10 sm:py-14">
         {breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
         <p className="eyebrow mt-4">{eyebrow}</p>
-        <h1 className="mt-2.5 max-w-3xl text-balance text-[clamp(2rem,4.2vw,3.4rem)] font-extrabold leading-[1.08] tracking-[-0.025em] text-ink">
-          {title}
-        </h1>
+        <span aria-hidden="true" className="gold-rule mt-3 block w-14" />
+        <h1 className="page-title mt-3 max-w-3xl text-balance text-ink">{title}</h1>
         {description ? (
           <p className="mt-4 max-w-2xl text-[1.0625rem] leading-[1.75] text-ink-muted">
             {description}

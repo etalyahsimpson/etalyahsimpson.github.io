@@ -387,7 +387,7 @@ export function PdfReader({ src, fallbackHref, fallbackLabel = "Open the PDF dir
             <div className="flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
-                className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-strong"
+                className="metallic inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary transition-[background-color,color,filter] hover:bg-primary-strong"
                 onClick={() => {
                   setStatus("loading");
                   setErrorMessage(null);

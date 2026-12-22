@@ -36,7 +36,10 @@ export default function AboutPage() {
             <div className="relative mx-auto max-w-[360px]">
               <div
                 aria-hidden="true"
-                className="absolute -left-4 -top-4 h-20 w-20 rounded-2xl border-2 border-primary/15"
+                /* gold corner bracket: top and left edges only, so it reads
+                   as a deliberate accent; inset 8px on phones (16px gutters)
+                   so it never touches the screen edge, 16px from tablet up */
+                className="absolute -left-2 -top-4 h-16 w-16 rounded-tl-[1.1rem] border-l-2 border-t-2 border-primary/40 sm:-left-4"
               />
               <div className="relative rounded-[1.4rem] border border-line bg-surface p-2.5 shadow-card">
                 <div className="overflow-hidden rounded-[1.05rem]">

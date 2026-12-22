@@ -34,9 +34,15 @@
    - no em dash, phone-like string, forbidden contact scheme, CV control, or
      carousel marker in any exported document; the only permitted `.pdf` link
      is the approved external publication release asset;
+   - no standalone "Contribution and AI assistance", "AI assistance
+     disclosure", or "Research integrity" section (and no `contribution-*`
+     anchor) in any exported page, while publication status and methodology
+     text remain;
    - machine-readable report at `scripts/verify-export-report.json`.
 7. `npm run test:e2e:static` - Playwright against `out/` served by
-   `scripts/serve-static.mjs` (plain static server, no SPA fallback):
+   `scripts/serve-static.mjs` (plain static server, no SPA fallback). Requires
+   the chromium build pinned by the lockfile (`npx playwright install
+   --with-deps chromium`, as the workflow runs it):
    - every route returns 200 and renders its heading on a fresh context;
    - every image loads; no console errors anywhere;
    - project deep links open directly and survive refresh;
@@ -48,6 +54,19 @@
    - first-person voice with truthful contribution language (PolicyGuard AI
      is described as directed AI-assisted development, never "I built"),
      six-role experience record, publication page copy;
+   - theme contract (`tests/theme.spec.ts`): midnight-navy dark default on
+     every route, pre-paint bootstrap, warm linen light mode, persistence,
+     keyboard-operable toggle, WCAG AA body contrast in both themes;
+   - design-system contract (`tests/design-system.spec.ts`): the hero name is
+     the display serif, uppercase, one colour and the largest text on the
+     page; the title is gold sans and the competency lines smaller; every hero
+     line stays on one line and inside its column at 320-1440 px; page titles
+     use the display serif on all 16 routes; the removed disclosure sections
+     stay absent while methodology and status text remain; the five focus
+     areas render in order; token contrast is at least 4.5:1 in both themes;
+   - research contract (`tests/publications-research.spec.ts`): both works
+     listed, the BECBarrier reader loads the real 97-page manuscript, navigates
+     to page 97, zooms, and the research and ORCID links resolve;
    - no horizontal overflow at 320/360/390/768/1024/1280/1440 px;
    - both portraits visible across mobile and desktop widths;
    - mobile menu opens, closes on Escape, restores focus;

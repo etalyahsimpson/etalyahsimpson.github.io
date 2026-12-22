@@ -107,6 +107,43 @@ development, not personal code authorship. The ORCID iD is the public research
 identifier (not a contact channel) and no Google Scholar profile or indexing
 is claimed.
 
+## Presentation of contribution and AI-assistance records
+
+The contribution records (`contribution`) and the working-paper disclosures
+(`disclosure`) stay in `src/content/publications.ts` unchanged, verbatim from
+their sources. The site no longer renders them as standalone "Contribution and
+AI assistance", "AI assistance disclosure", or "Research integrity" sections on
+any page, and the repetitive AI-assistance commentary in the entry paragraphs
+and the PolicyGuard verification note was replaced with a statement of what was
+actually inspected and decided. What remains on every publication surface is
+the substantive record: methodology (including STRIDE threat modeling), the
+evidence inventory and its limits, the publication status wording (working
+paper, review candidate, no DOI, pending release approval), and the required
+research attribution in the citation and resource links. The original research
+PDFs, the research repositories, and their own contribution and disclosure
+files were not modified. `scripts/verify-export.mjs` and
+`tests/design-system.spec.ts` enforce the absence of the removed sections on
+the export and on every rendered route.
+
+## Design identity
+
+- The navy-and-gold palette is derived from the owner's LinkedIn banner
+  (`Etalyah_Simpson_LinkedIn_Banner_Final.png`, supplied by the owner): the
+  banner's background and accent colours were measured programmatically and
+  mapped to the midnight-navy surfaces, the champagne-gold `--primary`, and the
+  warm-ivory `--text` tokens in `src/app/globals.css`. The banner image itself
+  is not published on the site; the identity is implemented in markup and CSS.
+- The light theme is a coordinated derivation of the same palette (warm linen
+  and ivory surfaces, dark-bronze accent) chosen so that every text token keeps
+  WCAG AA contrast; it introduces no new brand colour.
+- Fonts: Playfair Display (SIL Open Font License, licence text kept at
+  `src/fonts/Playfair-Display-OFL.txt`) and Manrope, both bundled locally as
+  Latin subsets and never requested from a third party at runtime.
+- The 1200x630 social previews in `public/previews/` were regenerated from
+  `scripts/generate-previews.mjs` with the same palette and hero hierarchy; the
+  approved project cover artwork and publication banner inside them are
+  unchanged.
+
 ## Privacy contract
 
 - Gmail (pre-addressed compose view, `https://mail.google.com/mail/?view=cm&fs=1&to=...`)
@@ -138,10 +175,10 @@ is claimed.
   repositories with complete implementations and CI.
 - Breaking the BEC Fraud Chain is marked **Working Paper · Review Candidate**:
   a publicly readable v1.0 review-candidate manuscript, not a formally released,
-  peer-reviewed, or certified publication. Its page carries the full
-  disclosure and distribution notice, and the six-run/36-job/478-step/99-extract
-  evidence inventory is presented as counts of historical records, never as
-  pass-rate or fraud-prevention measurements.
+  peer-reviewed, or certified publication. Its page carries the working-paper
+  disclosure and distribution notice in the manuscript record, and the
+  six-run/36-job/478-step/99-extract evidence inventory is presented as counts of
+  historical records, never as pass-rate or fraud-prevention measurements.
 - NourishRelay is marked **In Progress**, matching its repository README; its
   case study distinguishes committed implementation from planned work and labels
   its interface views as repository-provided screenshots with synthetic data.

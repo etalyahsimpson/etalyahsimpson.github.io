@@ -43,7 +43,7 @@ export default function ContactPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Email me in Gmail (opens in new tab)"
-                  className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-primary px-6 py-3.5 text-[0.9375rem] font-bold text-on-primary shadow-[0_4px_14px_var(--glow-strong)] transition-colors hover:bg-primary-strong"
+                  className="metallic inline-flex min-h-12 items-center gap-2.5 rounded-full bg-primary px-6 py-3.5 text-[0.9375rem] font-bold text-on-primary shadow-[0_4px_14px_var(--glow-strong)] transition-[background-color,color,filter] hover:bg-primary-strong"
                 >
                   <GmailIcon className="h-[1.15em] w-[1.15em]" />
                   Email me
@@ -61,7 +61,7 @@ export default function ContactPage() {
                 <a
                   href={`mailto:${profile.email}`}
                   aria-label="Email in another app"
-                  className="text-sm font-semibold text-primary-strong underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
+                  className="inline-flex min-h-12 items-center text-sm font-semibold text-primary-strong underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
                 >
                   Email in another app
                 </a>

@@ -2,9 +2,9 @@
 
 /*
  * Etalyah Simpson portfolio design system.
- * Signature: charcoal-plum DARK default with refined purple accents, and a
- * user-selectable mid-gray LIGHT mode (never white-dominant). All values are
- * documented in docs/DESIGN_SYSTEM.md.
+ * Signature: midnight-navy DARK default with restrained champagne-gold
+ * accents, and a user-selectable warm linen LIGHT mode (never
+ * white-dominant). All values are documented in docs/DESIGN_SYSTEM.md.
  *
  * Theme contract:
  *  - <html data-theme="dark"> is the server-rendered default for every
@@ -20,42 +20,46 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Surfaces */
-  --page: #17131f; /* deep plum-slate canvas */
-  --section: #1e1928; /* alternating section background */
-  --surface: #262033; /* card body */
-  --surface-raised: #30283e; /* elevated/interactable layer */
-  --surface-soft: #211b2c; /* quiet panel/skill group */
+  /* Surfaces: midnight navy canvas rising to an elevated navy layer */
+  --page: #080f1e; /* midnight navy canvas */
+  --section: #0c1728; /* alternating deep-navy section background */
+  --surface: #101d31; /* card body */
+  --surface-raised: #142238; /* elevated surface / interactable layer */
+  --surface-soft: #0e1929; /* quiet panel / skill group */
 
-  /* Purple identity */
-  --primary: #b48be8;
-  --primary-strong: #cbacf7;
-  --primary-soft: #3d2a54;
+  /* Champagne-gold identity */
+  --primary: #ddb675;
+  --primary-strong: #e8cc96;
+  --primary-soft: #2a2116; /* dark bronze tint for pills and panels */
 
   /* Text and lines */
-  --text: #f3eff9;
-  --text-muted: #c8bfd4;
-  --border: #50425f;
+  --text: #f5efe3; /* warm ivory */
+  --text-muted: #b8c1cf;
+  --border: #22324b; /* steel-navy hairline */
 
-  /* Content on primary fills: dark ink reads on the light lavender */
-  --on-primary: #241833;
+  /* Content on primary fills: deep-navy ink reads on champagne gold */
+  --on-primary: #0c1728;
 
   /* State */
-  --focus: #e4c6ff;
+  --focus: #f0d9a8;
   --success: #74d3af;
 
-  /* Elevation: deeper, purple-tinted shadows on dark surfaces */
-  --shadow-card: 0 1px 2px rgba(5, 2, 10, 0.5), 0 10px 28px rgba(5, 2, 10, 0.36);
-  --shadow-card-hover: 0 2px 6px rgba(5, 2, 10, 0.55), 0 18px 44px rgba(5, 2, 10, 0.48);
-  --shadow-pop: 0 4px 10px rgba(5, 2, 10, 0.6), 0 24px 56px rgba(5, 2, 10, 0.58);
+  /* Elevation: soft, deep navy shadows */
+  --shadow-card: 0 1px 2px rgba(2, 6, 16, 0.5), 0 10px 28px rgba(2, 6, 16, 0.34);
+  --shadow-card-hover: 0 2px 6px rgba(2, 6, 16, 0.55), 0 18px 44px rgba(2, 6, 16, 0.46);
+  --shadow-pop: 0 4px 10px rgba(2, 6, 16, 0.6), 0 24px 56px rgba(2, 6, 16, 0.56);
 
-  /* Ambient decoration */
-  --glow-soft: rgba(180, 139, 232, 0.16);
-  --glow-strong: rgba(180, 139, 232, 0.26);
+  /* Ambient decoration: a restrained champagne haze, never a glow */
+  --glow-soft: rgba(221, 182, 117, 0.1);
+  --glow-strong: rgba(221, 182, 117, 0.18);
+
+  /* Restrained metallic sheen for primary fills */
+  --primary-sheen: linear-gradient(180deg, #e9cc98 0%, #ddb675 46%, #cfa463 100%);
 
   /* Type */
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono",
     monospace;
 }
@@ -63,37 +67,40 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  /* Surfaces: intermediate cool gray, deliberately not white */
-  --page: #c8c5d0;
-  --section: #d0cdd7;
-  --surface: #dad7e1;
-  --surface-raised: #e4e1e9;
-  --surface-soft: #d3cdde;
+  /* Surfaces: warm linen and ivory, deliberately not white */
+  --page: #e7e0d1;
+  --section: #ede7d9;
+  --surface: #f5efe3; /* warm ivory */
+  --surface-raised: #faf6ec;
+  --surface-soft: #f0eadd;
 
-  /* Purple identity */
-  --primary: #693a96;
-  --primary-strong: #502775;
-  --primary-soft: #c7b8d9;
+  /* Bronze identity: dark enough for text accents on every light surface
+   * (>= 5.2:1 even over the hero's champagne haze) */
+  --primary: #6e4d14;
+  --primary-strong: #5f4512;
+  --primary-soft: #ead9b5; /* champagne tint */
 
   /* Text and lines */
-  --text: #292332;
-  --text-muted: #51485f;
-  --border: #aaa2b8;
+  --text: #0c1728; /* deep-navy ink */
+  --text-muted: #4a5768;
+  --border: #c9bda5; /* warm taupe hairline */
 
   --on-primary: #ffffff;
 
   /* State */
-  --focus: #542589;
+  --focus: #5f4512;
   --success: #236b4e;
 
   /* Elevation */
-  --shadow-card: 0 1px 2px rgba(41, 35, 50, 0.08), 0 8px 24px rgba(41, 35, 50, 0.1);
-  --shadow-card-hover: 0 2px 4px rgba(41, 35, 50, 0.1), 0 14px 34px rgba(41, 35, 50, 0.16);
-  --shadow-pop: 0 4px 8px rgba(41, 35, 50, 0.12), 0 20px 48px rgba(41, 35, 50, 0.2);
+  --shadow-card: 0 1px 2px rgba(44, 36, 20, 0.08), 0 8px 24px rgba(44, 36, 20, 0.1);
+  --shadow-card-hover: 0 2px 4px rgba(44, 36, 20, 0.1), 0 14px 34px rgba(44, 36, 20, 0.16);
+  --shadow-pop: 0 4px 8px rgba(44, 36, 20, 0.12), 0 20px 48px rgba(44, 36, 20, 0.2);
 
   /* Ambient decoration */
-  --glow-soft: rgba(105, 58, 150, 0.12);
-  --glow-strong: rgba(105, 58, 150, 0.2);
+  --glow-soft: rgba(120, 86, 26, 0.1);
+  --glow-strong: rgba(120, 86, 26, 0.16);
+
+  --primary-sheen: linear-gradient(180deg, #7c5a1e 0%, #6e4d14 46%, #604210 100%);
 }
 
 @theme inline {
@@ -113,6 +120,7 @@
   --color-success: var(--success);
 
   --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
   --font-mono: var(--font-mono);
 
   --shadow-card: var(--shadow-card);
@@ -187,6 +195,80 @@ body {
   color: var(--primary-strong);
 }
 
+/* ---------------------------------------------------------------------
+ * Display type scale (components layer: utilities may still override).
+ *
+ * Fluid sizes use clamp() and were chosen from the real glyph widths of
+ * the bundled faces so that each hero line fits on one line from 320 px
+ * upward (Playfair Display 700: "Etalyah" is 4.67 em; Manrope 800:
+ * "Software & AI Engineering" is 14.46 em, "Agentic Coding • Software
+ * Security" is 20.34 em, before letter spacing).
+ * ------------------------------------------------------------------- */
+@layer components {
+  /* Primary heading: the name, the largest element on the page */
+  .hero-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3.25rem, 9vw, 6.75rem);
+    line-height: 0.96;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  /* Secondary heading: professional title in champagne gold */
+  .hero-title {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: clamp(0.95rem, 4.5vw, 1.5rem);
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Third-level competencies: readable, clearly smaller than the title */
+  .hero-competencies {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: clamp(0.7rem, 1.55vw, 0.9rem);
+    line-height: 1.6;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Page titles across the site share the display serif */
+  .page-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.005em;
+  }
+
+  /* Hairline that fades at both ends: the metallic accent under headings */
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--primary) 45%,
+      var(--primary) 55%,
+      transparent 100%
+    );
+  }
+
+  /* Restrained metallic fill for primary buttons and highlights */
+  .metallic {
+    background-image: var(--primary-sheen);
+  }
+  .metallic:hover {
+    filter: brightness(1.05);
+  }
+  .metallic:active {
+    filter: brightness(0.96);
+  }
+}
+
 /* Decorative dotted texture used behind hero + callout panels */
 .dot-grid {
   background-image: radial-gradient(var(--border) 1.1px, transparent 1.1px);
@@ -203,34 +285,16 @@ body {
   border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
 }
 
-/* Ambient brand glow used sparingly behind hero and banner panels */
+/* Ambient champagne haze used sparingly behind the hero and banner panels */
 .ambient-glow {
   background: radial-gradient(closest-side, var(--glow-soft), transparent 72%);
 }
 
 /* ---------------------------------------------------------------------
- * Technology badges: icon + label pills with a restrained purple halo,
- * border lift, and a SINGLE subtle nudge on fine-pointer hover.
+ * Technology badges: icon + label pills with a quiet gold border lift on
+ * hover. No halo, no motion.
  * ------------------------------------------------------------------- */
-@keyframes techBadgeNudge {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0);
-  }
-  26% {
-    transform: translate3d(-1px, 0, 0) rotate(-1.1deg);
-  }
-  57% {
-    transform: translate3d(1.5px, -0.5px, 0) rotate(1.1deg);
-  }
-  82% {
-    transform: translate3d(-0.5px, 0, 0) rotate(-0.4deg);
-  }
-}
-
 .technology-badge {
-  position: relative;
-  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 0.42rem;
@@ -244,53 +308,19 @@ body {
   letter-spacing: 0.01em;
   line-height: 1;
   text-decoration: none;
-  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
-}
-
-.technology-badge::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -6px;
-  border-radius: inherit;
-  background: radial-gradient(circle, var(--glow-strong), transparent 72%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 180ms ease;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
 }
 
 .technology-badge:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
-  box-shadow: 0 0 16px var(--glow-strong);
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) {
   .technology-badge:hover {
-    border-color: var(--primary);
-    box-shadow: 0 0 14px var(--glow-strong);
-    animation: techBadgeNudge 260ms ease-out 1;
-  }
-  .technology-badge:hover::before {
-    opacity: 1;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
-  .technology-badge:hover {
-    border-color: var(--primary);
-    box-shadow: 0 0 14px var(--glow-strong);
-  }
-  .technology-badge:hover::before {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .technology-badge,
-  .technology-badge::before {
-    transition: none !important;
-    animation: none !important;
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    background: var(--surface);
+    color: var(--primary-strong);
   }
 }
 

@@ -16,7 +16,7 @@ interface ButtonBaseProps {
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-primary text-on-primary hover:bg-primary-strong shadow-[0_1px_2px_rgba(5,2,10,0.2)] hover:shadow-[0_4px_14px_var(--glow-strong)]",
+    "metallic bg-primary text-on-primary hover:bg-primary-strong shadow-[0_1px_2px_rgba(2,6,16,0.25)] hover:shadow-[0_4px_14px_var(--glow-strong)]",
   outline:
     "border border-line bg-surface text-ink hover:border-primary/45 hover:text-primary-strong hover:shadow-card",
   soft: "bg-primary-soft text-primary-strong hover:bg-primary-soft/70 border border-primary/15",
@@ -30,7 +30,7 @@ const sizeClasses: Record<Size, string> = {
 };
 
 const baseClasses =
-  "inline-flex items-center justify-center font-semibold rounded-full transition-[background-color,border-color,box-shadow,color,transform] duration-200 hover:-translate-y-px active:translate-y-0 whitespace-nowrap";
+  "inline-flex items-center justify-center font-semibold rounded-full transition-[background-color,border-color,box-shadow,color,transform,filter] duration-200 hover:-translate-y-px active:translate-y-0 whitespace-nowrap";
 
 interface ButtonAsLinkProps extends ButtonBaseProps {
   href: string;

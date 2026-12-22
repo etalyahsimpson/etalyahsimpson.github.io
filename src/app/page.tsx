@@ -13,7 +13,7 @@ import { profile } from "@/content/profile";
 import { EXTERNAL_LINKS, SITE } from "@/content/site";
 
 export const metadata: Metadata = buildRouteMetadata({
-  title: "Etalyah Simpson · Software & AI Engineering, Agentic Coding & Software Security",
+  title: "Etalyah Simpson · Software & AI Engineering | Agentic Coding, AI Evaluation, Software Security",
   description: SITE.description,
   path: "/",
   image: "/previews/etalyah-home.png",

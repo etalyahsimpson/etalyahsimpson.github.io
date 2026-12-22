@@ -8,12 +8,12 @@ export function Chip({
   className,
 }: {
   children: ReactNode;
-  tone?: "default" | "purple" | "success" | "muted";
+  tone?: "default" | "gold" | "success" | "muted";
   className?: string;
 }) {
   const tones = {
     default: "bg-surface border-line text-ink-muted",
-    purple: "bg-primary-soft border-primary/20 text-primary-strong",
+    gold: "bg-primary-soft border-primary/20 text-primary-strong",
     success: "bg-success/8 border-success/25 text-success",
     muted: "bg-surface-muted border-transparent text-ink-muted",
   } as const;

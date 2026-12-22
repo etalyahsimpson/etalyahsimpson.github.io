@@ -5,9 +5,7 @@ export default function NotFound() {
   return (
     <Container className="flex flex-col items-center py-24 text-center sm:py-32">
       <p className="eyebrow">404</p>
-      <h1 className="mt-3 text-[clamp(2rem,4.5vw,3.2rem)] font-extrabold tracking-[-0.025em] text-ink">
-        This page does not exist
-      </h1>
+      <h1 className="page-title mt-3 text-ink">This page does not exist</h1>
       <p className="mt-4 max-w-md text-[1.0325rem] leading-relaxed text-ink-muted">
         The address you followed is not part of this portfolio. Everything published here is one
         click away from the homepage or the projects overview.
@@ -15,7 +13,7 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary transition-colors hover:bg-primary-strong"
+          className="metallic inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary transition-[background-color,color,filter] hover:bg-primary-strong"
         >
           Back to homepage
         </Link>

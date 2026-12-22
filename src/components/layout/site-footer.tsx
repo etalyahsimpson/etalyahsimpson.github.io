@@ -15,8 +15,8 @@ export function SiteFooter() {
           <div>
             <div className="flex items-center gap-2.5">
               <PortraitMark className="h-8 w-8" />
-              <span className="text-[0.9375rem] font-extrabold text-ink">
-                Etalyah <span className="text-primary">Simpson</span>
+              <span className="text-[0.9375rem] font-extrabold uppercase tracking-[0.04em] text-ink">
+                Etalyah Simpson
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">

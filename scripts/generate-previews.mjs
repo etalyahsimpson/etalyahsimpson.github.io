@@ -1,12 +1,18 @@
 #!/usr/bin/env node
 /**
  * Social preview image generator (1200 x 630, dark theme to match the
- * site's default appearance).
+ * site's default appearance: midnight-navy canvas, champagne-gold accents,
+ * warm ivory text).
  *
  * Project cards are composed from each project's approved cover artwork
  * (the same asset served on the site). The home, experience, and expertise
- * cards are original typographic designs. No em dashes are used in any
+ * cards are original typographic designs. The home card mirrors the hero:
+ * the name in the display serif as one ivory block, the professional title
+ * in gold sans, then the competency lines. No em dashes are used in any
  * rendered copy.
+ *
+ * Fonts resolve through fontconfig: the bundled faces are named first and
+ * fall back to the metric-compatible Liberation faces when not installed.
  *
  * Usage: node scripts/generate-previews.mjs   (run from the repo root)
  */
@@ -20,17 +26,21 @@ const OUT = path.join(ROOT, "public", "previews");
 
 const W = 1200;
 const H = 630;
-const FONT = "Liberation Sans, DejaVu Sans, Arial, sans-serif";
+const SANS = "Manrope, Liberation Sans, DejaVu Sans, Arial, sans-serif";
+const SERIF = "Playfair Display, Liberation Serif, DejaVu Serif, Georgia, serif";
 
 const C = {
-  page: "#17131F",
-  page2: "#211B2C",
-  text: "#F3EFF9",
-  muted: "#C8BFD4",
-  primary: "#B48BE8",
-  primaryStrong: "#CBACF7",
-  soft: "#3D2A54",
-  border: "rgba(180,139,232,0.30)",
+  page: "#080F1E",
+  page2: "#0C1728",
+  text: "#F5EFE3",
+  muted: "#B8C1CF",
+  primary: "#DDB675",
+  primaryStrong: "#E8CC96",
+  soft: "#2A2116",
+  pillFill: "rgba(42,33,22,0.88)",
+  glow: "rgba(221,182,117,0.14)",
+  dots: "rgba(184,193,207,0.10)",
+  border: "rgba(221,182,117,0.30)",
 };
 
 const escapeXml = (s) =>
@@ -44,11 +54,11 @@ function baseSvg(body) {
       <stop offset="1" stop-color="${C.page2}"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.82" cy="0.12" r="0.65">
-      <stop offset="0" stop-color="rgba(180,139,232,0.22)"/>
-      <stop offset="1" stop-color="rgba(180,139,232,0)"/>
+      <stop offset="0" stop-color="${C.glow}"/>
+      <stop offset="1" stop-color="rgba(221,182,117,0)"/>
     </radialGradient>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.1" fill="rgba(200,191,212,0.10)"/>
+      <circle cx="2" cy="2" r="1.1" fill="${C.dots}"/>
     </pattern>
   </defs>
   <rect width="${W}" height="${H}" fill="url(#bg)"/>
@@ -61,8 +71,8 @@ function baseSvg(body) {
 function footer(leftText) {
   return `
   <line x1="36" y1="${H - 68}" x2="${W - 36}" y2="${H - 68}" stroke="${C.border}" stroke-width="1"/>
-  <text x="36" y="${H - 38}" font-family="${FONT}" font-size="19" font-weight="bold" fill="${C.text}">${escapeXml(leftText)}</text>
-  <text x="${W - 36}" y="${H - 38}" font-family="${FONT}" font-size="19" fill="${C.primary}" text-anchor="end">etalyahsimpson.github.io</text>`;
+  <text x="36" y="${H - 38}" font-family="${SANS}" font-size="19" font-weight="bold" fill="${C.text}">${escapeXml(leftText)}</text>
+  <text x="${W - 36}" y="${H - 38}" font-family="${SANS}" font-size="19" fill="${C.primary}" text-anchor="end">etalyahsimpson.github.io</text>`;
 }
 
 async function roundedContain(input, w, h, r) {
@@ -70,7 +80,7 @@ async function roundedContain(input, w, h, r) {
     `<svg width="${w}" height="${h}"><rect width="${w}" height="${h}" rx="${r}" ry="${r}" fill="#fff"/></svg>`,
   );
   return sharp(input)
-    .resize(w, h, { fit: "contain", background: { r: 23, g: 20, b: 32, alpha: 1 } })
+    .resize(w, h, { fit: "contain", background: { r: 8, g: 15, b: 32, alpha: 1 } })
     .composite([{ input: mask, blend: "dest-in" }])
     .png()
     .toBuffer();
@@ -108,25 +118,29 @@ async function projectCard({ name, thumbnail, out }) {
 async function homeCard() {
   const pills = ["Next.js", "TypeScript", "FastAPI", "Python", "PyTorch", "PostgreSQL"];
   let x = 36;
-  const pillY = 452;
+  const pillY = 428;
   const pillSvg = pills
     .map((label) => {
       const w = 26 + label.length * 12;
-      const rect = `<rect x="${x}" y="${pillY}" width="${w}" height="46" rx="23" fill="rgba(61,42,84,0.85)" stroke="${C.border}"/>`;
-      const text = `<text x="${x + w / 2}" y="${pillY + 29}" font-family="${FONT}" font-size="19" font-weight="bold" fill="${C.primaryStrong}" text-anchor="middle">${escapeXml(label)}</text>`;
+      const rect = `<rect x="${x}" y="${pillY}" width="${w}" height="46" rx="23" fill="${C.pillFill}" stroke="${C.border}"/>`;
+      const text = `<text x="${x + w / 2}" y="${pillY + 29}" font-family="${SANS}" font-size="19" font-weight="bold" fill="${C.primaryStrong}" text-anchor="middle">${escapeXml(label)}</text>`;
       x += w + 14;
       return rect + text;
     })
     .join("\n  ");
 
+  // Mirrors the hero: serif name in one ivory block, gold sans title flanked
+  // by a gold rule, competency lines with gold bullets, then the introduction.
   const body = `
-  <text x="36" y="118" font-family="${FONT}" font-size="21" font-weight="bold" letter-spacing="6" fill="${C.primary}">ENGINEERING PORTFOLIO</text>
-  <text x="34" y="228" font-family="${FONT}" font-size="82" font-weight="bold" fill="${C.text}">Etalyah <tspan fill="${C.primary}">Simpson</tspan></text>
-  <text x="36" y="286" font-family="${FONT}" font-size="27" font-weight="bold" fill="${C.primaryStrong}">Software &amp; AI Engineering | Agentic Coding | Software Security</text>
-  <text x="36" y="336" font-family="${FONT}" font-size="21" fill="${C.muted}">Philadelphia, PA · 4+ years professional experience · PhD student, Machine Learning / AI</text>
-  <text x="36" y="398" font-family="${FONT}" font-size="20" fill="${C.muted}">Full-stack software development, model-backed services, and repository-level AI evaluation.</text>
+  <text x="36" y="104" font-family="${SANS}" font-size="21" font-weight="bold" letter-spacing="6" fill="${C.primary}">ENGINEERING PORTFOLIO</text>
+  <text x="34" y="204" font-family="${SERIF}" font-size="96" font-weight="700" letter-spacing="1" fill="${C.text}">ETALYAH SIMPSON</text>
+  <line x1="36" y1="241" x2="84" y2="241" stroke="${C.primary}" stroke-width="2"/>
+  <text x="100" y="251" font-family="${SANS}" font-size="30" font-weight="bold" letter-spacing="3.6" fill="${C.primary}">SOFTWARE &amp; AI ENGINEERING</text>
+  <text x="36" y="300" font-family="${SANS}" font-size="20" font-weight="bold" letter-spacing="2.4" fill="${C.text}">AGENTIC CODING <tspan fill="${C.primary}">•</tspan> SOFTWARE SECURITY</text>
+  <text x="36" y="332" font-family="${SANS}" font-size="20" font-weight="bold" letter-spacing="2.4" fill="${C.text}">AI EVALUATION <tspan fill="${C.primary}">•</tspan> FULL-STACK</text>
+  <text x="36" y="384" font-family="${SANS}" font-size="21" fill="${C.muted}">Philadelphia, PA · 4+ years professional experience · PhD student, Machine Learning / AI</text>
   ${pillSvg}
-  ${footer("Etalyah Simpson · Software & AI Engineering, Agentic Coding & Software Security")}`;
+  ${footer("Etalyah Simpson · Software & AI Engineering")}`;
 
   await sharp(Buffer.from(baseSvg(body))).png({ compressionLevel: 9 }).toFile(path.join(OUT, "etalyah-home.png"));
   console.log("generated etalyah-home.png");
@@ -146,15 +160,15 @@ async function experienceCard() {
       const y = 176 + i * 62;
       return `
   <circle cx="46" cy="${y - 8}" r="5" fill="${C.primary}"/>
-  <text x="70" y="${y}" font-family="${FONT}" font-size="22" font-weight="bold" fill="${C.text}">${escapeXml(role.company)}</text>
-  <text x="70" y="${y + 26}" font-family="${FONT}" font-size="18" fill="${C.muted}">${escapeXml(role.title)}</text>
-  <text x="${W - 36}" y="${y}" font-family="${FONT}" font-size="18" fill="${C.primaryStrong}" text-anchor="end">${escapeXml(role.period)}</text>`;
+  <text x="70" y="${y}" font-family="${SANS}" font-size="22" font-weight="bold" fill="${C.text}">${escapeXml(role.company)}</text>
+  <text x="70" y="${y + 26}" font-family="${SANS}" font-size="18" fill="${C.muted}">${escapeXml(role.title)}</text>
+  <text x="${W - 36}" y="${y}" font-family="${SANS}" font-size="18" fill="${C.primaryStrong}" text-anchor="end">${escapeXml(role.period)}</text>`;
     })
     .join("");
 
   const body = `
-  <text x="36" y="96" font-family="${FONT}" font-size="21" font-weight="bold" letter-spacing="6" fill="${C.primary}">CAREER</text>
-  <text x="34" y="142" font-family="${FONT}" font-size="40" font-weight="bold" fill="${C.text}">Professional experience</text>
+  <text x="36" y="96" font-family="${SANS}" font-size="21" font-weight="bold" letter-spacing="6" fill="${C.primary}">CAREER</text>
+  <text x="34" y="142" font-family="${SANS}" font-size="40" font-weight="bold" fill="${C.text}">Professional experience</text>
   ${rows}
   ${footer("Etalyah Simpson · Work experience")}`;
 
@@ -185,8 +199,8 @@ async function expertiseCard() {
       const rects = row
         .map((label) => {
           const w = 30 + label.length * 11.5;
-          const rect = `<rect x="${x}" y="${y}" width="${w}" height="50" rx="25" fill="rgba(61,42,84,0.85)" stroke="${C.border}"/>`;
-          const text = `<text x="${x + w / 2}" y="${y + 32}" font-family="${FONT}" font-size="20" font-weight="bold" fill="${C.primaryStrong}" text-anchor="middle">${escapeXml(label)}</text>`;
+          const rect = `<rect x="${x}" y="${y}" width="${w}" height="50" rx="25" fill="${C.pillFill}" stroke="${C.border}"/>`;
+          const text = `<text x="${x + w / 2}" y="${y + 32}" font-family="${SANS}" font-size="20" font-weight="bold" fill="${C.primaryStrong}" text-anchor="middle">${escapeXml(label)}</text>`;
           x += w + 16;
           return rect + text;
         })
@@ -197,8 +211,8 @@ async function expertiseCard() {
     .join("\n  ");
 
   const body = `
-  <text x="36" y="112" font-family="${FONT}" font-size="21" font-weight="bold" letter-spacing="6" fill="${C.primary}">EXPERTISE</text>
-  <text x="34" y="164" font-family="${FONT}" font-size="44" font-weight="bold" fill="${C.text}">Skills grouped by engineering purpose</text>
+  <text x="36" y="112" font-family="${SANS}" font-size="21" font-weight="bold" letter-spacing="6" fill="${C.primary}">EXPERTISE</text>
+  <text x="34" y="164" font-family="${SANS}" font-size="44" font-weight="bold" fill="${C.text}">Skills grouped by engineering purpose</text>
   ${pillSvg}
   ${footer("Etalyah Simpson · Expertise & skills")}`;
 

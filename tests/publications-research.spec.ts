@@ -250,7 +250,14 @@ test("homepage and publications index ORCID links resolve to the research profil
 test("headline, nine expertise cards, and prior content remain intact", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   await expect(page.locator("h1")).toContainText("Etalyah");
-  await expect(page.getByText("Software & AI Engineering | Agentic Coding | Software Security").first()).toBeVisible();
+  // The hero presents the title and all four competencies of the banner identity.
+  const hero = page.locator("#top");
+  await expect(hero.getByText("Software & AI Engineering", { exact: true })).toBeVisible();
+  for (const competency of ["Agentic Coding", "Software Security", "AI Evaluation", "Full-Stack"]) {
+    await expect(hero.getByText(competency, { exact: true })).toBeVisible();
+  }
+  // The old pipe-separated identity line is no longer the headline device.
+  await expect(page.getByText("Software & AI Engineering | Agentic Coding | Software Security")).toHaveCount(0);
 
   const cards = await page.locator("#expertise .grid > div").count();
   expect(cards).toBe(9);

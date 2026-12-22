@@ -15,11 +15,12 @@ All page content flows from one typed content registry under `src/content/`:
 | Module | Purpose |
 | --- | --- |
 | `site.ts` | Canonical origin, navigation, route list, approved contact links (Gmail compose, current LinkedIn) and the LinkedIn transition notice |
-| `profile.ts` | Identity, hero copy, About narrative (Gmail compose is the direct contact; current LinkedIn profile is the approved professional link) |
+| `profile.ts` | Identity, hero copy (name, title, competency lines, introduction), focus areas, About narrative (Gmail compose is the direct contact; current LinkedIn profile is the approved professional link) |
 | `profile-media.ts` | The two approved portrait assets and their roles |
 | `experience.ts` | Roles with exact titles, dates, arrangements, scope |
 | `skills.ts` | Skill groups by engineering purpose |
 | `projects.ts` | The single canonical project registry (cards, routes, metadata, evidence) |
+| `publications.ts` | Research publications registry: records, evidence, status, citation, resources, and the contribution record kept as the attribution trail |
 | `roadmap.ts` | Planned long-form initiatives |
 | `education.ts`, `certifications.ts` | Credentials |
 
@@ -32,7 +33,12 @@ release URL audit can never drift apart.
 
 - Server components everywhere except the mobile navigation toggle and the Copy
   Project Link control, both of which are small client components.
-- `next/font/local` bundles the Manrope variable font; no third-party font requests.
+- `next/font/local` bundles the Manrope and Playfair Display variable fonts
+  (subset to Latin, as woff2); no third-party font requests. Both are wired in
+  `src/app/layout.tsx` as CSS variables (`--font-manrope`, `--font-playfair`)
+  that `src/app/globals.css` maps to the `--font-sans` and `--font-display`
+  tokens; the hero and page titles use the display serif through the
+  `@layer components` classes documented in `docs/DESIGN_SYSTEM.md`.
 - Images use `next/image` with `unoptimized` (GitHub Pages cannot run the image
   optimizer). Portraits ship as WebP with explicit dimensions, aspect ratios, and
   `object-position` values documented in the design system.

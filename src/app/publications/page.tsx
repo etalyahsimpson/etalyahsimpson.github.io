@@ -31,7 +31,7 @@ export default function PublicationsPage() {
       <PageHero
         eyebrow="Research & Publications"
         title="Independent engineering publications"
-        description="My technical writing documents engineering work with its evidence and its limits: deterministic verification semantics, governed transaction workflows, reproducible procedures, and explicit contribution and AI-assistance disclosures."
+        description="My technical writing documents engineering work with its evidence and its limits: deterministic verification semantics, governed transaction workflows, reproducible procedures, and clearly stated publication status."
         breadcrumbs={[{ label: "Publications" }]}
       >
         <div className="mt-6">
@@ -159,15 +159,9 @@ export default function PublicationsPage() {
                 </div>
               </section>
 
-              <section aria-labelledby={`contribution-${pub.slug}`} className="mt-8">
-                <h3 id={`contribution-${pub.slug}`} className="eyebrow">
-                  Contribution and AI assistance
-                </h3>
-                <p className="mt-4 max-w-4xl text-[0.9375rem] leading-relaxed text-ink-muted">
-                  {pub.contribution}
-                </p>
-              </section>
-
+              {/* Contribution records and AI-assistance disclosures stay in the
+                  manuscripts and research repositories; the index does not
+                  repeat them as separate sections. */}
               <section aria-labelledby={`citation-${pub.slug}`} className="mt-8">
                 <h3 id={`citation-${pub.slug}`} className="eyebrow">
                   Citation

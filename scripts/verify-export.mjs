@@ -12,6 +12,8 @@
  *   - rejects tel:/sms:/WhatsApp/messenger contact schemes and phone-like
  *     strings (privacy contract);
  *   - rejects em dashes in authored document text;
+ *   - rejects standalone contribution / AI-assistance disclosure sections
+ *     (those records live in the manuscripts, not as repeated page blocks);
  *   - verifies required routes, out/.nojekyll, and non-empty preview images;
  *   - rejects any asset URL prefixed with the repository name.
  *
@@ -252,6 +254,12 @@ for (const htmlFile of htmlFiles) {
   if (PHONE_LIKE.test(textOnly)) fail(`phone-like string in ${routeRel}`);
   if (/tel:|sms:|wa\.me|api\.whatsapp\.com|whatsapp:/i.test(html)) fail(`forbidden contact scheme in ${routeRel}`);
   if (/View CV|Open Résumé|Download Résumé|Download CV|download-cv|resume\.pdf|cv\.pdf/i.test(html)) fail(`CV access control present in ${routeRel}`);
+  // Standalone disclosure sections were removed from the rendered interface:
+  // the contribution records stay in the content registry, the manuscripts
+  // and the research repositories, never as repeated page sections.
+  if (/Contribution and AI assistance|AI assistance disclosure|Research integrity|id="contribution-heading"/.test(textOnly)) {
+    fail(`standalone contribution or AI-assistance disclosure section present in ${routeRel}`);
+  }
 
   // collect local URLs. Only src/href/poster are URL-bearing attributes;
   // meta content="..." values (card types, dimensions, titles) are NOT URLs.
@@ -319,7 +327,7 @@ for (const htmlFile of htmlFiles) {
 // ---------------------------------------------------------------- metadata checks
 const EXPECTED = {
   "index.html": {
-    title: "Etalyah Simpson · Software & AI Engineering, Agentic Coding & Software Security",
+    title: "Etalyah Simpson · Software & AI Engineering | Agentic Coding, AI Evaluation, Software Security",
     description: "I'm Etalyah Simpson, a software and AI engineer",
     canonical: `${ORIGIN}/`,
     ogImage: `${ORIGIN}/previews/etalyah-home.png`,

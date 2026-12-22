@@ -146,7 +146,8 @@ test("homepage hero uses first-person CTAs", async ({ page }) => {
 test("homepage and about section speak in first person", async ({ page }) => {
   await page.goto("/");
   const home = await page.locator("body").innerText();
-  expect(home).toContain("I work across full-stack software development"); // hero value statement
+  // hero value statement (owner-supplied wording)
+  expect(home).toContain("I am a software and AI engineer with over four years of professional experience in full-stack development");
   expect(home).toContain("I am a software and AI engineer"); // About paragraph
   expect(home).toContain("Reach me by email");
 

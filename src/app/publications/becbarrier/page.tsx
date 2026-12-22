@@ -116,7 +116,7 @@ export default function BecbarrierPublicationPage() {
         </figure>
 
         {/* Title and subtitle */}
-        <h1 className="mt-10 text-balance text-[clamp(2rem,4.4vw,3.2rem)] font-extrabold leading-[1.08] tracking-[-0.025em] text-ink">
+        <h1 className="page-title mt-10 text-balance text-[clamp(1.9rem,4vw,2.9rem)] text-ink">
           {pub.title}
         </h1>
         <p className="mt-3 text-[1.125rem] font-semibold leading-relaxed text-primary-strong">
@@ -290,28 +290,9 @@ export default function BecbarrierPublicationPage() {
           </div>
         </section>
 
-        {/* Contribution and AI-assistance disclosure */}
-        <section aria-labelledby="contribution-heading" className="mt-12">
-          <SectionHeading
-            eyebrow="Research integrity"
-            title="Contribution and AI assistance"
-            description="Human-directed, AI-assisted development and research, disclosed in full."
-            id="contribution-heading"
-          />
-          <div className="mt-8 rounded-[1.35rem] border border-line bg-surface p-6 shadow-card sm:p-8">
-            <p className="text-[0.9375rem] leading-relaxed text-ink-muted">{pub.contribution}</p>
-            <p className="mt-4 text-[0.8125rem] leading-relaxed text-ink-muted">
-              Accuracy statement: this page distinguishes historical verification evidence,
-              source-level inspection, independent engineering research, human-directed
-              AI-assisted development, and actual production deployment with real-world outcomes.
-              No external human peer review, institutional endorsement, independent reproduction,
-              production fraud reduction, security certification, assigned DOI, or unverified
-              indexing is claimed, and rights clearance for public reuse remains outstanding.
-            </p>
-          </div>
-        </section>
-
-        {/* Citation and research resources */}
+        {/* Citation and research resources. Contribution records and the
+            AI-assistance disclosures live in the manuscript and its research
+            repository; they are not duplicated as a separate page section. */}
         <section aria-labelledby="citation-heading" className="mt-12">
           <SectionHeading
             eyebrow="Citation"

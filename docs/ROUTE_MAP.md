@@ -5,7 +5,7 @@ from the user-site root `https://etalyahsimpson.github.io/`.
 
 | Route | Page title | OG image | Notes |
 | --- | --- | --- | --- |
-| `/` | Etalyah Simpson · Software & AI Engineering, Agentic Coding & Software Security | `/previews/etalyah-home.png` | Hero (official portrait), About (smiling portrait), expertise, projects, research, experience, roadmap, education, contact |
+| `/` | Etalyah Simpson · Software & AI Engineering \| Agentic Coding, AI Evaluation, Software Security | `/previews/etalyah-home.png` | Hero (serif name, gold professional title, competency lines, official portrait), About (smiling portrait), expertise, projects, research, experience, roadmap, education, contact |
 | `/about/` | About | `/previews/etalyah-portfolio.png` | Reuses the approved smiling portrait; ORCID quick-facts link |
 | `/skills/` | Expertise & Skills | `/previews/etalyah-portfolio.png` | Skills grouped by purpose |
 | `/experience/` | Work Experience | `/previews/etalyah-experience.png` | Six role records across five employers, expandable details |
@@ -15,8 +15,8 @@ from the user-site root `https://etalyahsimpson.github.io/`.
 | `/projects/becbarrier/` | BECBarrier: ... | `/previews/becbarrier.png` | Case study |
 | `/projects/ripplegate/` | RippleGate: ... | `/previews/ripplegate.png` | Case study |
 | `/projects/nourishrelay/` | NourishRelay: ... | `/previews/nourishrelay.png` | Case study, In Progress status |
-| `/publications/` | Publications | `/previews/etalyah-portfolio.png` | Publication index: two research works (BECBarrier working paper first, then the independent technical report), status-aware cards, evidence, contribution, citation, resources, ORCID |
-| `/publications/becbarrier/` | Breaking the BEC Fraud Chain: ... | `/previews/becbarrier-publication.png` | Dedicated reading page: approved banner, manuscript record, read-only 97-page PDF.js viewer, research repository and software repository links, evidence and methodology, citation and research resources, return to Publications |
+| `/publications/` | Publications | `/previews/etalyah-portfolio.png` | Publication index: two research works (BECBarrier working paper first, then the independent technical report), status-aware cards, evidence, publication status, citation, resources, ORCID |
+| `/publications/becbarrier/` | Breaking the BEC Fraud Chain: ... | `/previews/becbarrier-publication.png` | Dedicated reading page: approved banner, manuscript record and working-paper status, read-only 97-page PDF.js viewer, research repository and software repository links, evidence and methodology, citation and research resources, return to Publications |
 | `/roadmap/` | Roadmap: Planned Initiatives | `/previews/etalyah-portfolio.png` | Three Planned initiatives, no repository links |
 | `/education/` | Education | `/previews/etalyah-portfolio.png` | Ongoing PhD shown correctly; exact month/year dates |
 | `/certifications/` | Certifications | `/previews/etalyah-portfolio.png` | Names and years only |

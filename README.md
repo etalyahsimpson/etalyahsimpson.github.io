@@ -1,8 +1,8 @@
 # Etalyah Simpson · Engineering Portfolio
 
 The public portfolio website of **Etalyah Simpson**, a software and AI engineer in
-Philadelphia, PA working across software and AI engineering, agentic coding, and
-software security.
+Philadelphia, PA working across software and AI engineering, full-stack
+development, agentic coding, AI evaluation, and software security.
 
 - **Production site:** <https://etalyahsimpson.github.io/>
 - **GitHub profile:** <https://github.com/etalyahsimpson>
@@ -27,7 +27,7 @@ manuscript, and an independent technical report cross-link:
 | `/projects/becbarrier/` | BECBarrier case study (BEC investigation and payment-change safeguarding) with its research publication companion |
 | `/projects/ripplegate/` | RippleGate case study (API compatibility and release verification) |
 | `/projects/nourishrelay/` | NourishRelay case study (food recovery logistics, in progress) |
-| `/publications/` | Research publication index: Breaking the BEC Fraud Chain (v1.0 working paper) and the independent technical report, each with evidence, contribution, citation, and resources |
+| `/publications/` | Research publication index: Breaking the BEC Fraud Chain (v1.0 working paper) and the independent technical report, each with evidence, publication status, citation, and resources |
 | `/publications/becbarrier/` | Dedicated reading page: approved publication banner, manuscript record, and a read-only 97-page PDF viewer for the exact public review-candidate manuscript |
 | `/roadmap/` | Planned long-form initiatives |
 | `/education/` | Degrees and ongoing PhD status with month/year dates |
@@ -46,7 +46,7 @@ that PDF is hosted here either.
 
 - **Next.js 16 (App Router) with static export** served by GitHub Pages from the user-site root
 - **React 19**, **TypeScript 5 (strict)**, **Tailwind CSS 4**
-- **Manrope** variable font bundled locally (no runtime font requests)
+- **Playfair Display** and **Manrope** variable fonts bundled locally (no runtime font requests)
 - **PDF.js (pdfjs-dist)** bundled locally in `public/pdfjs/` for the read-only
   manuscript viewer on `/publications/becbarrier/`
 - **Playwright** end-to-end tests against the exported static output
@@ -77,13 +77,16 @@ pass before the artifact is published.
 
 ## Design system
 
-Dark-first: every first visit renders a deep charcoal-plum palette (`#17131F`
-canvas, layered dark surfaces, refined lavender-purple accents). A visible,
-keyboard-accessible toggle switches to a deliberate intermediate-gray light mode
-(`#C8C5D0` canvas, `#DAD7E1` cards; never white-dominant); the choice persists
-across routes and reloads through a pre-paint bootstrap that prevents theme
-flashes. Tokens, typography, and component behavior are documented in
-[`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
+Dark-first: every first visit renders a midnight-navy palette (`#080F1E`
+canvas, layered deep-navy surfaces, champagne-gold accents) that mirrors the
+owner's LinkedIn banner. The homepage hero sets the name in the bundled
+Playfair Display serif as the largest element on the page, followed by the
+professional title in gold sans and the competency lines. A visible,
+keyboard-accessible toggle switches to a coordinated warm linen light mode
+(`#E7E0D1` canvas, `#F5EFE3` ivory cards, dark-bronze accents; never
+white-dominant); the choice persists across routes and reloads through a
+pre-paint bootstrap that prevents theme flashes. Tokens, typography, and
+component behavior are documented in [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
 
 ## Content provenance and privacy
 
@@ -105,10 +108,10 @@ src/app/            App Router pages (one folder per route), sitemap, robots, ic
 src/components/     Header/footer, homepage sections, project cards, UI primitives, PDF reader
 src/content/        Typed content registry (single source of truth for all pages)
 src/lib/            URL helpers and metadata factory
-src/fonts/          Bundled Manrope variable font (woff2)
+src/fonts/          Bundled Playfair Display and Manrope variable fonts (woff2) plus the Playfair OFL licence
 public/             Portraits (approved), project screenshots, brand art, publication banner, PDF.js runtime, previews
 scripts/            build-static.sh, serve-static.mjs, verify-content.mjs, verify-export.mjs, generate-previews.mjs
-tests/              Playwright suites (routes, privacy, contact presentation, copy links, copy deterrence, responsive, metadata, project covers, publications research)
+tests/              Playwright suites (routes, privacy, contact presentation, copy links, copy deterrence, responsive, metadata, project covers, publications research, first-person voice, theme, design system)
 docs/               Architecture, design system, provenance, route map, QA docs
 ```
 

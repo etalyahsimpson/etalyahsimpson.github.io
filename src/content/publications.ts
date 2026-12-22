@@ -59,6 +59,11 @@ export interface Publication {
   abstract: string;
   entry: string[];
   evidenceSummary: string[];
+  /**
+   * Original contribution record, kept verbatim as the attribution trail.
+   * The rendered pages do not repeat it as a standalone disclosure section;
+   * the manuscript and research repository carry the full disclosures.
+   */
   contribution: string;
   citation: string;
   primaryActions: PublicationLink[];
@@ -107,7 +112,7 @@ export const becbarrierPublication: Publication = {
   entry: [
     "I directed the research and technical assessment of an independent engineering case study examining how Business Email Compromise and fraudulent supplier payment-change requests can be contained through governed application design. The 97-page technical report documents the BECBarrier architecture, trust and authority separation, deterministic email analysis boundaries, transactional integrity mechanisms, and the historical engineering verification evidence, together with its negative findings and assurance gaps.",
     "The report's historical documentary evidence covers six revision-associated continuous-integration runs (four failed, two succeeded), 36 jobs, 478 step records, and 99 selected result extracts. These are evidence inventory statistics, not pass-rate, production-security, or fraud-prevention performance measurements. No new software execution, independent reproduction, or model evaluation is claimed.",
-    "My contribution was project-level conceptualization, research direction, and publication decisions. The work transparently documents a human-directed, AI-assisted methodology. The manuscript is shared as a v1.0 review candidate: it retains its review-draft labelling, and the final publication version remains pending explicit release approval.",
+    "My contribution was project-level conceptualization, research direction, and publication decisions. The manuscript is shared as a v1.0 review candidate: it retains its review-draft labelling, and the final publication version remains pending explicit release approval.",
   ],
 
   evidenceSummary: [
@@ -191,7 +196,7 @@ export const publication: Publication = {
   entry: [
     "I directed the development and technical assessment of a bounded engineering case study investigating how explicit specifications and deterministic verification can support assurance in AI-enabled software systems. The report documents the PolicyGuard AI architecture, formal evaluation semantics, structured verification contracts, REST and MCP interfaces, and repeatable evidence procedures.",
     "The documented results comprise eleven verification predicates, 163 passing Jest tests across 14 historical CI suites, 51 successful offline regression assertions and 13 passing browser tests. I also personally conducted documented local runs with 49/49 passing core tests and 43/43 successful native schema validations. These are separate evidence categories. The schema validations verify input acceptance and preservation, not evaluator accuracy. The report discusses structural conformance, semantic correctness, operational authorization and the boundaries of what the evidence establishes.",
-    "My contribution was project-level conceptualization, project administration, supervision and local validation. The publication transparently documents autonomous AI-assisted software implementation, technical analysis, drafting and review. It is an independent engineering technical report, not an externally peer-reviewed paper or security certification.",
+    "My contribution was project-level conceptualization, project administration, supervision and local validation. It is an independent engineering technical report, not an externally peer-reviewed paper or security certification.",
   ],
 
   evidenceSummary: [

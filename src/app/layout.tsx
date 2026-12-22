@@ -6,7 +6,7 @@ import { SITE } from "@/content/site";
 import "./globals.css";
 
 /**
- * Manrope variable font, bundled locally. No runtime third-party font
+ * Manrope variable sans, bundled locally. No runtime third-party font
  * requests: the exported site is fully self-contained.
  */
 const manrope = localFont({
@@ -27,10 +27,24 @@ const manrope = localFont({
   ],
 });
 
+/**
+ * Playfair Display variable serif (OFL), subset to Latin and bundled
+ * locally the same way: the display face for the hero name and page
+ * titles. Georgia keeps the serif reading order during font swap.
+ */
+const playfair = localFont({
+  src: "../fonts/playfair-display-latin-wght-normal.woff2",
+  weight: "400 900",
+  style: "normal",
+  display: "swap",
+  variable: "--font-playfair",
+  fallback: ["Georgia", "Times New Roman", "serif"],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.origin),
   title: {
-    default: "Etalyah Simpson · Software & AI Engineering, Agentic Coding & Software Security",
+    default: "Etalyah Simpson · Software & AI Engineering | Agentic Coding, AI Evaluation, Software Security",
     template: "%s · Etalyah Simpson",
   },
   description: SITE.description,
@@ -45,8 +59,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#17131F" },
-    { media: "(prefers-color-scheme: light)", color: "#C8C5D0" },
+    { media: "(prefers-color-scheme: dark)", color: "#080F1E" },
+    { media: "(prefers-color-scheme: light)", color: "#E7E0D1" },
   ],
 };
 
@@ -69,7 +83,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark" className={manrope.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme="dark"
+      className={`${manrope.variable} ${playfair.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
       </head>

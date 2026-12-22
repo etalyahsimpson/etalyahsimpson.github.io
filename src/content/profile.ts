@@ -14,7 +14,13 @@
 export interface Profile {
   name: string;
   firstName: string;
+  lastName: string;
+  /** One-line identity used for listings and previews. */
   identityLine: string;
+  /** Hero secondary heading (professional title). */
+  heroTitle: string;
+  /** Hero third-level competencies, one inner array per rendered line. */
+  heroCompetencies: string[][];
   location: string;
   email: string;
   yearsBadge: string;
@@ -29,7 +35,13 @@ export interface Profile {
 export const profile: Profile = {
   name: "Etalyah Simpson",
   firstName: "Etalyah",
-  identityLine: "Software & AI Engineering | Agentic Coding | Software Security",
+  lastName: "Simpson",
+  identityLine: "Software & AI Engineering | Agentic Coding | Software Security | AI Evaluation | Full-Stack",
+  heroTitle: "Software & AI Engineering",
+  heroCompetencies: [
+    ["Agentic Coding", "Software Security"],
+    ["AI Evaluation", "Full-Stack"],
+  ],
   location: "Philadelphia, PA",
   email: "etalyahsimpson.tech@gmail.com",
   yearsBadge: "4+ years professional experience",
@@ -37,7 +49,7 @@ export const profile: Profile = {
   portfolioUrl: "https://etalyahsimpson.github.io/",
 
   heroValue:
-    "I work across full-stack software development, model-backed services and repository-level AI evaluation, with a focus on agentic coding, automated verification, secure application design and evidence-based engineering.",
+    "I am a software and AI engineer with over four years of professional experience in full-stack development, machine learning, enterprise integrations, and AI evaluation. My work focuses on building reliable, secure software systems through agentic coding, backend architecture, automated verification, and evidence-based engineering.",
 
   aboutParagraphs: [
     "I am a software and AI engineer with over four years of professional experience in full-stack applications, machine learning, model-backed services and enterprise integrations.",
@@ -59,14 +71,24 @@ export const profile: Profile = {
         "Full-stack applications, validated APIs, model-backed services, secure data flows, governed transaction workflows and reproducible testing.",
     },
     {
+      title: "Full-Stack Development",
+      description:
+        "Typed React and Next.js interfaces, FastAPI and Node.js services with validated contracts, PostgreSQL and Redis data stores, and automated tests treated as a release gate.",
+    },
+    {
       title: "Agentic Coding",
       description:
         "Repository analysis, precise task specifications, review of AI-generated diffs, tool integrations and test-based acceptance criteria.",
     },
     {
-      title: "AI Evaluation",
+      title: "Software Security",
       description:
-        "LLM, RAG and coding agent evaluation, benchmark development, technical rubrics, failure analysis and deterministic verification.",
+        "Secure API design, tenant-scoped access controls, approval workflow design, audit trails and transactional integrity. A complementary capability within my software engineering work, not a separate cybersecurity specialization.",
+    },
+    {
+      title: "AI Evaluation & Software Assurance",
+      description:
+        "LLM, RAG and coding agent evaluation, benchmark development, technical rubrics, failure analysis, specification-based verification and deterministic evaluation.",
     },
   ],
 };

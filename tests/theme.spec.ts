@@ -6,7 +6,7 @@ import { test, expect } from "@playwright/test";
  *    including direct visits to project pages;
  *  - the static HTML itself ships data-theme="dark" plus an inline pre-paint
  *    bootstrap so a stored preference is applied before first paint (no flash);
- *  - the header toggle switches to an intermediate-gray light mode (never a
+ *  - the header toggle switches to a warm linen light mode (never a
  *    white page), persists across reloads and routes, and is keyboard operable;
  *  - body text keeps WCAG AA contrast against the page background in both
  *    themes;
@@ -14,8 +14,8 @@ import { test, expect } from "@playwright/test";
  *    appear.
  */
 
-const DARK_PAGE_BG = "rgb(23, 19, 31)"; // #17131F
-const LIGHT_PAGE_BG = "rgb(200, 197, 208)"; // #C8C5D0 intermediate gray
+const DARK_PAGE_BG = "rgb(8, 15, 30)"; // #080F1E midnight navy
+const LIGHT_PAGE_BG = "rgb(231, 224, 209)"; // #E7E0D1 warm linen
 
 test("first visit defaults to dark on home and deep project routes", async ({ page }) => {
   for (const route of ["/", "/projects/policyguard-ai/", "/contact/"]) {
@@ -46,7 +46,7 @@ test("stored light preference is active by DOMContentLoaded (no flash window)", 
   expect(bg).toBe(LIGHT_PAGE_BG);
 });
 
-test("toggle switches dark to intermediate-gray light and back", async ({ page }) => {
+test("toggle switches dark to warm linen light and back", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   await expect(page.getByRole("button", { name: "Switch to light theme" })).toBeVisible();
   await page.getByRole("button", { name: "Switch to light theme" }).click();

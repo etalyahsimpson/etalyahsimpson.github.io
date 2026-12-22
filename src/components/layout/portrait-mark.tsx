@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils";
  * tab icon, home-screen icon, and header mark all show the same face.
  *
  * Styling follows the site's portrait treatment at small scale: a subtle
- * purple keyline, generous corner radius, and object-fit: cover. It is a
- * static placement with no animation; keyboard focus is handled by the
+ * champagne-gold keyline, generous corner radius, and object-fit: cover. It
+ * is a static placement with no animation; keyboard focus is handled by the
  * global :focus-visible ring on the surrounding link.
  */
 export function PortraitMark({ className }: { className?: string }) {

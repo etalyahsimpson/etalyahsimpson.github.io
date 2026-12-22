@@ -34,10 +34,9 @@ export function TechIcon({
  * cards, and project tech stacks. Decorative by default: a span, not a
  * false button. Pass `href` only for genuine link targets.
  *
- * Hover behavior (fine pointers, motion allowed): a restrained purple halo
- * brightens behind the pill, the border lifts, and the badge plays a single
- * 260ms nudge animation once. Keyboard focus gets the glow and focus ring
- * without the shake. Reduced-motion users get static color cues only.
+ * Hover behavior (fine pointers): the border and label lift toward the
+ * champagne-gold accent. There is no halo and no motion; keyboard focus gets
+ * the focus ring only.
  */
 export function TechnologyBadge({
   name,

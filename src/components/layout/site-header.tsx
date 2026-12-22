@@ -59,7 +59,7 @@ export function SiteHeader() {
       className={cn(
         "sticky top-0 z-50 transition-[background-color,border-color,box-shadow] duration-200",
         scrolled || open
-          ? "border-b border-line bg-surface/92 shadow-[0_1px_12px_rgba(5,2,10,0.18)] backdrop-blur-md"
+          ? "border-b border-line bg-surface/92 shadow-[0_1px_12px_rgba(2,6,16,0.28)] backdrop-blur-md"
           : "border-b border-transparent bg-page/80 backdrop-blur-sm",
       )}
     >
@@ -70,8 +70,8 @@ export function SiteHeader() {
           aria-label="Etalyah Simpson, home"
         >
           <PortraitMark />
-          <span className="hidden text-[0.9375rem] sm:block">
-            Etalyah <span className="text-primary">Simpson</span>
+          <span className="hidden text-[0.9375rem] uppercase tracking-[0.04em] sm:block">
+            Etalyah Simpson
           </span>
         </Link>
 
@@ -106,7 +106,7 @@ export function SiteHeader() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Email me in Gmail (opens in new tab)"
-            className="hidden h-11 items-center gap-2 rounded-full bg-primary px-4.5 text-[0.8375rem] font-semibold text-on-primary transition-colors duration-150 hover:bg-primary-strong md:inline-flex"
+            className="metallic hidden h-11 items-center gap-2 rounded-full bg-primary px-4.5 text-[0.8375rem] font-semibold text-on-primary transition-[background-color,color,filter] duration-150 hover:bg-primary-strong md:inline-flex"
           >
             <GmailIcon className="h-4 w-4" />
             Email me

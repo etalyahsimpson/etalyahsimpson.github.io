@@ -72,9 +72,7 @@ export default async function ProjectPage({
               {project.industry}
             </p>
           </div>
-          <h1 className="mt-3 text-balance text-[clamp(2.1rem,4.6vw,3.6rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-ink">
-            {project.title}
-          </h1>
+          <h1 className="page-title mt-3 text-balance text-ink">{project.title}</h1>
           <p className="mt-3 max-w-2xl text-[1.0625rem] font-semibold leading-relaxed text-primary-strong">
             {project.subtitle}
           </p>
@@ -86,7 +84,7 @@ export default async function ProjectPage({
               href={project.repositoryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary transition-colors hover:bg-primary-strong"
+              className="metallic inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary transition-[background-color,color,filter] hover:bg-primary-strong"
               aria-label={`View the ${project.title} GitHub repository (opens in new tab)`}
             >
               <GitHubIcon />
@@ -388,7 +386,7 @@ export default async function ProjectPage({
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   href={project.researchPublication.readingPage}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary transition-colors hover:bg-primary-strong"
+                  className="metallic inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary transition-[background-color,color,filter] hover:bg-primary-strong"
                   aria-label={`Read the ${project.researchPublication.title} publication page in the portfolio`}
                 >
                   Read the publication

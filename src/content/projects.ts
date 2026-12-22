@@ -156,7 +156,7 @@ export const projects: PortfolioProject[] = [
     repositoryUrl: "https://github.com/etalyahsimpson/policyguard-ai",
     repositoryVerified: true,
     verificationNote:
-      "I inspected the public repository directly before publishing. Badges list only technologies present in the implementation. The evaluation is deterministic and offline; no connected live LLM processing is involved. I directed the AI-assisted implementation, made the methodological decisions, and personally conducted the documented local core regression and native schema-validation runs; the repository and the independent technical report disclose the autonomous AI implementation.",
+      "I inspected the public repository directly before publishing. Badges list only technologies present in the implementation. The evaluation is deterministic and offline; no connected live LLM processing is involved. I made the methodological decisions and personally conducted the documented local core regression and native schema-validation runs.",
     evidence: [
       { label: "GitHub repository", href: "https://github.com/etalyahsimpson/policyguard-ai", verified: true },
       { label: "Project README", href: "https://github.com/etalyahsimpson/policyguard-ai/blob/main/README.md", verified: true },
