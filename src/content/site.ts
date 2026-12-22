@@ -9,7 +9,7 @@ export const SITE = {
   url: "https://etalyahsimpson.github.io/",
   tagline: "Software & AI Engineering | Agentic Coding | AI Evaluation",
   description:
-    "I'm Etalyah Simpson, a software and AI engineer in Philadelphia, PA with 4+ years of experience across full-stack applications, model-backed services, agentic coding, and repository-level AI evaluation.",
+    "I'm Etalyah Simpson, a software and AI engineer in Philadelphia, PA with 4+ years of experience across full-stack applications, model-backed services, agentic coding, repository-level AI evaluation, secure application design, and evidence-based engineering.",
   owner: "Etalyah Simpson",
   year: new Date().getFullYear(),
 } as const;
@@ -35,6 +35,13 @@ export const EXTERNAL_LINKS = {
   /** Independent technical report: versioned release PDF (exact released bytes). */
   publicationPdf:
     "https://github.com/etalyahsimpson/ai-software-verification-and-assurance/releases/download/v1.4/Software_Verification_and_Assurance_v1.4.pdf",
+  /** BECBarrier research: research publication repository. */
+  becbarrierResearchRepo: "https://github.com/etalyahsimpson/BECBarrier-Research-Publication",
+  /** BECBarrier research: existing GitHub research project workspace. */
+  becbarrierResearchWorkspace: "https://github.com/users/etalyahsimpson/projects/2",
+  /** BECBarrier research: commit-pinned public manuscript source (exact verified bytes, read-only). */
+  becbarrierPublicationPdf:
+    "https://raw.githubusercontent.com/etalyahsimpson/BECBarrier-Research-Publication/227531583442379adc17ab719705c99ce6ff39c6/publication/Breaking_the_BEC_Fraud_Chain_Metadata_Updated_Candidate_v1.0.pdf",
 } as const;
 
 /**
@@ -68,6 +75,7 @@ export const SITE_ROUTES = [
   "/projects/ripplegate/",
   "/projects/nourishrelay/",
   "/publications/",
+  "/publications/becbarrier/",
   "/roadmap/",
   "/education/",
   "/certifications/",

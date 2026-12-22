@@ -7,15 +7,17 @@ import { GitHubIcon } from "@/components/layout/es-mark";
 import { cn } from "@/lib/utils";
 
 /**
- * Featured project card built from the project's AUTHENTIC visual evidence:
- * a narrow branded banner strip above a framed, real software overview
- * screenshot (a deliberately composed viewport of the running application,
- * never a repainted mock), followed by title, concise value copy, verified
- * technology badges, and separated case-study/repository actions.
+ * Featured project card led by the project's approved cover artwork: the
+ * owner-approved branding image (or the authentic branded banner when no
+ * artwork was supplied) is the dominant, full-width visual at its natural
+ * proportions, followed by title, concise value copy, verified technology
+ * badges, and separated case-study/repository actions. The genuine
+ * repository banners and application screenshots stay on the individual
+ * case-study pages as authentic engineering evidence.
  *
  * Click targets stay deliberately separated:
- * - the media stack, title, and "Explore case study" open the INTERNAL
- *   static case-study route;
+ * - the media, title, and "Explore case study" open the INTERNAL static
+ *   case-study route;
  * - the GitHub badge opens the EXTERNAL repository in a new tab.
  * No anchors are nested inside other interactive elements.
  */
@@ -27,10 +29,10 @@ export function ProjectCard({
   className?: string;
 }) {
   const extraTech = project.implementedTechnologies.length - 6;
-  const overviewAspect =
-    project.overview.width / project.overview.height >= 1.2
-      ? `${project.overview.width} / ${project.overview.height}`
-      : "16 / 10"; // tall screenshots get a composed top-anchored viewport
+  // Approved cover artwork when the owner supplied one; the authentic branded
+  // banner otherwise. Rendered at native proportions, filling the inner card
+  // width: the whole image stays visible with no cropping or distortion.
+  const artwork = project.thumbnail ?? project.banner;
 
   return (
     <article
@@ -44,64 +46,31 @@ export function ProjectCard({
         aria-label={`View ${project.title} case study`}
         className="block focus-visible:outline-none"
       >
-        {/* Authentic branded banner strip at its natural proportions */}
-        <div className="border-b border-line/70 bg-surface-soft p-3 pb-0">
-          <div className="overflow-hidden rounded-t-xl">
-            <Image
-              src={project.banner.src}
-              alt={project.banner.alt}
-              width={project.banner.width}
-              height={project.banner.height}
-              loading="lazy"
-              draggable={false}
-              sizes="(min-width: 1024px) 372px, (min-width: 640px) 88vw, 92vw"
-              style={{ aspectRatio: `${project.banner.width} / ${project.banner.height}` }}
-              className="w-full object-cover"
-            />
-          </div>
-        </div>
-
-        {/* Authentic software overview inside an application-preview frame */}
-        <div className="bg-surface-soft p-3">
-          <div className="overflow-hidden rounded-xl border border-line/60 bg-surface-raised shadow-card">
-            <div
-              aria-hidden="true"
-              className="flex items-center gap-1.5 border-b border-line/60 bg-surface-raised px-3 py-1.5"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-primary/60" />
-              <span className="h-1.5 w-1.5 rounded-full bg-border" />
-              <span className="h-1.5 w-1.5 rounded-full bg-border" />
-              <span className="ml-2 text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-ink-muted/80">
-                Application preview
-              </span>
-            </div>
-            <div className="relative">
-              <Image
-                src={project.overview.src}
-                alt={project.overview.alt}
-                width={project.overview.width}
-                height={project.overview.height}
-                loading="lazy"
-                draggable={false}
-                sizes="(min-width: 1024px) 372px, (min-width: 640px) 88vw, 92vw"
-                style={{ aspectRatio: overviewAspect }}
-                className="w-full object-cover object-top"
-              />
-              <div className="absolute left-2.5 top-2.5">
-                <StatusPill
-                  label={project.statusLabel}
-                  tone={project.status === "in-progress" ? "progress" : "published"}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+        {/* Approved project branding artwork: dominant, full-width cover at
+            native proportions. Status lives in the metadata row below so it
+            never covers the artwork's brand name or logos. */}
+        <Image
+          src={artwork.src}
+          alt={artwork.alt}
+          width={artwork.width}
+          height={artwork.height}
+          loading="lazy"
+          draggable={false}
+          sizes="(min-width: 1024px) 372px, (min-width: 640px) 88vw, 92vw"
+          className="block h-auto w-full"
+        />
       </Link>
 
       <div className="flex flex-1 flex-col p-6 pt-5">
-        <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ink-muted">
-          {project.industry}
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ink-muted">
+            {project.industry}
+          </p>
+          <StatusPill
+            label={project.statusLabel}
+            tone={project.status === "in-progress" ? "progress" : "published"}
+          />
+        </div>
         <h3 className="mt-2 text-[1.375rem] font-extrabold tracking-[-0.015em] text-ink">
           <Link
             href={`/projects/${project.slug}/`}

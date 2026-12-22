@@ -340,3 +340,59 @@ details.role-details[open] summary {
   -webkit-user-select: text;
   user-select: text;
 }
+
+/* ---------------------------------------------------------------------
+ * PDF reader text layer (PDF.js contract).
+ *
+ * The manuscript reader overlays transparent, positionally aligned text
+ * on the rendered page canvas so screen readers and text search work.
+ * Sized by the --scale-factor variable set from the active viewport.
+ * ------------------------------------------------------------------- */
+.pdf-reader-text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  opacity: 0.25;
+  line-height: 1;
+  text-align: initial;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 2;
+}
+
+.pdf-reader-text-layer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+  margin: 0;
+}
+
+.pdf-reader-text-layer span.markedContent {
+  top: 0;
+  height: 0;
+}
+
+.pdf-reader-text-layer ::selection {
+  background: var(--primary-soft);
+}
+
+/* The read-only reader stage may scroll horizontally when zoomed in;
+ * the scroll-slim styling above gives it a slim scrollbar. */
+.pdf-reader-stage {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.pdf-reader-stage::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.pdf-reader-stage::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+.pdf-reader-stage::-webkit-scrollbar-track {
+  background: transparent;
+}

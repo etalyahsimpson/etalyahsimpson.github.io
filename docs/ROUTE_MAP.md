@@ -15,7 +15,8 @@ from the user-site root `https://etalyahsimpson.github.io/`.
 | `/projects/becbarrier/` | BECBarrier: ... | `/previews/becbarrier.png` | Case study |
 | `/projects/ripplegate/` | RippleGate: ... | `/previews/ripplegate.png` | Case study |
 | `/projects/nourishrelay/` | NourishRelay: ... | `/previews/nourishrelay.png` | Case study, In Progress status |
-| `/publications/` | Publications | `/previews/etalyah-portfolio.png` | Publication index linking to the dedicated publication site, release PDF, and ORCID |
+| `/publications/` | Publications | `/previews/etalyah-portfolio.png` | Publication index: two research works (BECBarrier working paper first, then the independent technical report), status-aware cards, evidence, contribution, citation, resources, ORCID |
+| `/publications/becbarrier/` | Breaking the BEC Fraud Chain: ... | `/previews/becbarrier-publication.png` | Dedicated reading page: approved banner, manuscript record, read-only 97-page PDF.js viewer, research repository and software repository links, evidence and methodology, citation and research resources, return to Publications |
 | `/roadmap/` | Roadmap: Planned Initiatives | `/previews/etalyah-portfolio.png` | Three Planned initiatives, no repository links |
 | `/education/` | Education | `/previews/etalyah-portfolio.png` | Ongoing PhD shown correctly; exact month/year dates |
 | `/certifications/` | Certifications | `/previews/etalyah-portfolio.png` | Names and years only |
@@ -35,3 +36,9 @@ Additional generated files: `/sitemap.xml` (lists exactly the routes above) and
   `https://etalyahsimpson.github.io/projects/<slug>/` with a polite confirmation
   and a manual fallback if the Clipboard API is unavailable.
 - Browser Back/Forward works normally; breadcrumbs return to `/projects/` or `/`.
+- `/publications/becbarrier/` is a real, bookmarkable static route. The in-portfolio
+  manuscript viewer streams the exact public review-candidate PDF from its
+  verified, commit-pinned raw source (`raw.githubusercontent.com`) with a locally
+  bundled PDF.js runtime (`public/pdfjs/`); `Explore BECBarrier Research Repository`
+  and the software repository link are distinct destinations. The reading page's
+  research companion on `/projects/becbarrier/` links back to this route.

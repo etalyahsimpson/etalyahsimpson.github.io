@@ -12,7 +12,8 @@ AI evaluation.
 
 A static Next.js (App Router) portfolio with real deep-linkable routes for five
 public engineering projects (four published repositories and one in progress), a
-publications index, and an independent technical report cross-link:
+publications index, an in-portfolio reading page for the BECBarrier research
+manuscript, and an independent technical report cross-link:
 
 | Route | Content |
 | --- | --- |
@@ -23,10 +24,11 @@ publications index, and an independent technical report cross-link:
 | `/projects/` | Project overview and repository discovery |
 | `/projects/policyguard-ai/` | PolicyGuard AI case study (AI response evaluation workbench) |
 | `/projects/vendorlens-ai/` | VendorLens AI case study (supplier entity resolution) |
-| `/projects/becbarrier/` | BECBarrier case study (BEC investigation and payment-change safeguarding) |
+| `/projects/becbarrier/` | BECBarrier case study (BEC investigation and payment-change safeguarding) with its research publication companion |
 | `/projects/ripplegate/` | RippleGate case study (API compatibility and release verification) |
 | `/projects/nourishrelay/` | NourishRelay case study (food recovery logistics, in progress) |
-| `/publications/` | Independent technical report publication index |
+| `/publications/` | Research publication index: Breaking the BEC Fraud Chain (v1.0 working paper) and the independent technical report, each with evidence, contribution, citation, and resources |
+| `/publications/becbarrier/` | Dedicated reading page: approved publication banner, manuscript record, and a read-only 97-page PDF viewer for the exact public review-candidate manuscript |
 | `/roadmap/` | Planned long-form initiatives |
 | `/education/` | Degrees and ongoing PhD status with month/year dates |
 | `/certifications/` | Certifications with years |
@@ -35,13 +37,18 @@ publications index, and an independent technical report cross-link:
 The complete route map with verification steps lives in [`docs/ROUTE_MAP.md`](docs/ROUTE_MAP.md).
 The technical report itself is published separately at
 <https://etalyahsimpson.github.io/ai-software-verification-and-assurance/>; this
-portfolio links to that site and never hosts a copy of the PDF.
+portfolio links to that site and never hosts a copy of the PDF. The BECBarrier
+manuscript is streamed read-only from its verified, commit-pinned public source in
+<https://github.com/etalyahsimpson/BECBarrier-Research-Publication>; no copy of
+that PDF is hosted here either.
 
 ## Stack
 
 - **Next.js 16 (App Router) with static export** served by GitHub Pages from the user-site root
 - **React 19**, **TypeScript 5 (strict)**, **Tailwind CSS 4**
 - **Manrope** variable font bundled locally (no runtime font requests)
+- **PDF.js (pdfjs-dist)** bundled locally in `public/pdfjs/` for the read-only
+  manuscript viewer on `/publications/becbarrier/`
 - **Playwright** end-to-end tests against the exported static output
 - **Node.js 22 LTS** with a committed `package-lock.json`
 
@@ -95,13 +102,13 @@ flashes. Tokens, typography, and component behavior are documented in
 
 ```text
 src/app/            App Router pages (one folder per route), sitemap, robots, icons
-src/components/     Header/footer, homepage sections, project cards, UI primitives
+src/components/     Header/footer, homepage sections, project cards, UI primitives, PDF reader
 src/content/        Typed content registry (single source of truth for all pages)
 src/lib/            URL helpers and metadata factory
 src/fonts/          Bundled Manrope variable font (woff2)
-public/             Portraits (approved), project screenshots, brand art, previews
-scripts/            build-static.sh, serve-static.mjs, verify-content.mjs, verify-export.mjs
-tests/              Playwright suites (routes, privacy, contact presentation, copy links, copy deterrence, responsive, metadata)
+public/             Portraits (approved), project screenshots, brand art, publication banner, PDF.js runtime, previews
+scripts/            build-static.sh, serve-static.mjs, verify-content.mjs, verify-export.mjs, generate-previews.mjs
+tests/              Playwright suites (routes, privacy, contact presentation, copy links, copy deterrence, responsive, metadata, project covers, publications research)
 docs/               Architecture, design system, provenance, route map, QA docs
 ```
 

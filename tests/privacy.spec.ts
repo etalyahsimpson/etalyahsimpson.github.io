@@ -23,6 +23,7 @@ const ALL_ROUTES = [
   "/projects/ripplegate/",
   "/projects/nourishrelay/",
   "/publications/",
+  "/publications/becbarrier/",
   "/roadmap/",
   "/education/",
   "/certifications/",
@@ -30,11 +31,16 @@ const ALL_ROUTES = [
 ];
 
 const CURRENT_LINKEDIN = "https://www.linkedin.com/in/etaly-queen/";
-// The ONLY .pdf link permitted anywhere on the site is the versioned release
-// asset of the approved independent technical report. A CV download, a
+// The ONLY .pdf links permitted anywhere on the site are the versioned release
+// asset of the approved independent technical report and the public BECBarrier
+// review-candidate manuscript (its GitHub blob view; the commit-pinned raw
+// source is the same verified artifact the reader streams). A CV download, a
 // local report PDF, or any other document link remains forbidden.
-const APPROVED_PUBLICATION_PDF =
-  "https://github.com/etalyahsimpson/ai-software-verification-and-assurance/releases/download/v1.4/Software_Verification_and_Assurance_v1.4.pdf";
+const APPROVED_PUBLICATION_PDFS = new Set([
+  "https://github.com/etalyahsimpson/ai-software-verification-and-assurance/releases/download/v1.4/Software_Verification_and_Assurance_v1.4.pdf",
+  "https://github.com/etalyahsimpson/BECBarrier-Research-Publication/blob/main/publication/Breaking_the_BEC_Fraud_Chain_Metadata_Updated_Candidate_v1.0.pdf",
+  "https://raw.githubusercontent.com/etalyahsimpson/BECBarrier-Research-Publication/227531583442379adc17ab719705c99ce6ff39c6/publication/Breaking_the_BEC_Fraud_Chain_Metadata_Updated_Candidate_v1.0.pdf",
+]);
 
 const PHONE_LIKE = /(?:\+\s*1[\s.-]?)?\(?\b[2-9]\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/;
 
@@ -68,13 +74,16 @@ for (const route of ALL_ROUTES) {
       .count();
     expect(cvControls, `CV access control on ${route}`).toBe(0);
 
-    // Every .pdf anchor must be exactly the approved external publication
-    // release asset; a CV download or local PDF link stays forbidden.
+    // Every .pdf anchor must be an approved public publication artifact; a
+    // CV download or local report PDF link stays forbidden.
     const pdfLinks = page.locator('a[href$=".pdf" i]');
     const pdfCount = await pdfLinks.count();
     for (let i = 0; i < pdfCount; i += 1) {
       const href = await pdfLinks.nth(i).getAttribute("href");
-      expect(href, `PDF destination on ${route} at index ${i}`).toBe(APPROVED_PUBLICATION_PDF);
+      expect(
+        APPROVED_PUBLICATION_PDFS.has(href ?? ""),
+        `PDF destination on ${route} at index ${i}`,
+      ).toBe(true);
     }
 
     const iframes = await page.locator("iframe").count();

@@ -19,6 +19,7 @@ const CHECKS: {
   { route: "/projects/ripplegate/", title: "RippleGate", ogImage: `${ORIGIN}/previews/ripplegate.png`, canonical: `${ORIGIN}/projects/ripplegate/` },
   { route: "/projects/nourishrelay/", title: "NourishRelay", ogImage: `${ORIGIN}/previews/nourishrelay.png`, canonical: `${ORIGIN}/projects/nourishrelay/` },
   { route: "/publications/", title: "Publications", ogImage: `${ORIGIN}/previews/etalyah-portfolio.png`, canonical: `${ORIGIN}/publications/` },
+  { route: "/publications/becbarrier/", title: "Breaking the BEC Fraud Chain", ogImage: `${ORIGIN}/previews/becbarrier-publication.png`, canonical: `${ORIGIN}/publications/becbarrier/` },
   { route: "/experience/", title: "Work Experience", ogImage: `${ORIGIN}/previews/etalyah-experience.png`, canonical: `${ORIGIN}/experience/` },
 ];
 

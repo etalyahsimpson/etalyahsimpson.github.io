@@ -129,6 +129,13 @@ export function SiteFooter() {
                 <span className="sr-only"> (opens in new tab)</span>
               </a>
               <span className="text-ink-muted"> · </span>
+              <Link
+                href="/publications/becbarrier/"
+                className="font-semibold text-primary-strong underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
+              >
+                Breaking the BEC Fraud Chain (v1.0 working paper)
+              </Link>
+              <span className="text-ink-muted"> · </span>
               <a
                 href={EXTERNAL_LINKS.publicationSite}
                 target="_blank"

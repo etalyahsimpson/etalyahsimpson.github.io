@@ -369,6 +369,58 @@ export default async function ProjectPage({
           </div>
         </section>
 
+        {/* Research publication companion (only for projects with related research) */}
+        {project.researchPublication ? (
+          <section aria-labelledby="research-companion-heading" className="mt-14">
+            <div className="rounded-[1.35rem] border border-primary/25 bg-primary-soft/60 p-6 sm:p-8">
+              <h2 id="research-companion-heading" className="eyebrow">
+                Research companion
+              </h2>
+              <p className="mt-4 max-w-4xl text-[1.0325rem] leading-[1.75] text-ink">
+                This software case study is accompanied by an independent engineering research
+                publication: <strong>{project.researchPublication.title}</strong> (Version{" "}
+                {project.researchPublication.version},{" "}
+                {project.researchPublication.statusLabel}). It documents the same engineering
+                problem with its methodology, historical verification evidence, and explicit
+                evidence boundaries, and it reconciles the statements on this page against the
+                documented record.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  href={project.researchPublication.readingPage}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary transition-colors hover:bg-primary-strong"
+                  aria-label={`Read the ${project.researchPublication.title} publication page in the portfolio`}
+                >
+                  Read the publication
+                  <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 8h10M9 4l4 4-4 4" />
+                  </svg>
+                </Link>
+                <a
+                  href={project.researchPublication.repositoryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:border-primary/40 hover:text-primary-strong"
+                  aria-label="Explore the research publication repository (opens in new tab)"
+                >
+                  Research repository
+                  <span className="sr-only"> (opens in new tab)</span>
+                </a>
+                <a
+                  href={project.researchPublication.workspaceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-bold text-ink-muted transition-colors hover:border-primary/40 hover:text-primary-strong"
+                  aria-label="View the GitHub research project workspace (opens in new tab)"
+                >
+                  Research project workspace
+                  <span className="sr-only"> (opens in new tab)</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        ) : null}
+
         {/* Related projects */}
         {related.length > 0 ? (
           <section aria-labelledby="related-heading" className="mt-14">

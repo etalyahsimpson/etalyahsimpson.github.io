@@ -3,10 +3,10 @@
  * Social preview image generator (1200 x 630, dark theme to match the
  * site's default appearance).
  *
- * Project cards are composed from each project's AUTHENTIC banner and
- * software overview screenshot (the same assets served on the site). The
- * home, experience, and expertise cards are original typographic designs.
- * No em dashes are used in any rendered copy.
+ * Project cards are composed from each project's approved cover artwork
+ * (the same asset served on the site). The home, experience, and expertise
+ * cards are original typographic designs. No em dashes are used in any
+ * rendered copy.
  *
  * Usage: node scripts/generate-previews.mjs   (run from the repo root)
  */
@@ -81,17 +81,21 @@ function frameRect(x, y, w, h, r) {
 }
 
 async function projectCard({ name, thumbnail, out }) {
-  const frameX = 36;
+  // Center a tighter, proportionally matched art frame within the template
+  // and maximize its usable height without colliding with the existing
+  // footer, so the cover fills its frame with no lateral letterboxing.
+  const meta = await sharp(thumbnail).metadata();
   const frameY = 34;
-  const frameW = W - 72;
   const frameH = H - 34 - 84 - 16;
+  const frameW = Math.round(frameH * (meta.width / meta.height));
+  const frameX = Math.round((W - frameW) / 2);
 
   const base = baseSvg(`
     ${frameRect(frameX - 2, frameY - 2, frameW + 4, frameH + 4, 16)}
     ${footer(`Etalyah Simpson · ${name} case study`)}`);
 
   // Approved project branding artwork, contain-fitted whole (no cropping of
-  // essential title content) on the card background.
+  // essential title content) into the matched frame: it fills edge to edge.
   const artBuf = await roundedContain(thumbnail, frameW, frameH, 14);
 
   await sharp(Buffer.from(base))
@@ -168,7 +172,7 @@ async function expertiseCard() {
     "AI Evaluation",
     "Agentic Coding",
     "Testing",
-    "Security Engineering",
+    "Secure Systems & Application Controls",
     "Infrastructure & Data",
     "CRM & Integrations",
   ];
@@ -202,6 +206,36 @@ async function expertiseCard() {
   console.log("generated etalyah-portfolio.png");
 }
 
+async function publicationCard({ input, out }) {
+  // Social preview for a research publication with 2:1 approved artwork:
+  // scale the full artwork to 1200x600 (exact aspect, no crop of the title)
+  // and pad vertically to 1200x630 with the artwork's own edge color.
+  const W2 = 1200, H2 = 630, artH = 600, pad = Math.round((H2 - artH) / 2);
+  const { data, info } = await sharp(input).raw().toBuffer({ resolveWithObject: true });
+  const w = info.width, ch = info.channels;
+  const rowAvg = (y) => {
+    let r = 0, g = 0, b = 0;
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * ch;
+      r += data[i]; g += data[i + 1]; b += data[i + 2];
+    }
+    return [Math.round(r / w), Math.round(g / w), Math.round(b / w)];
+  };
+  const top = rowAvg(0);
+  const bot = rowAvg(info.height - 1);
+  const padColor = {
+    r: Math.round((top[0] + bot[0]) / 2),
+    g: Math.round((top[1] + bot[1]) / 2),
+    b: Math.round((top[2] + bot[2]) / 2),
+  };
+  await sharp(input)
+    .resize(W2, artH, { fit: "fill" })
+    .extend({ top: pad, bottom: H2 - artH - pad, background: padColor })
+    .png({ compressionLevel: 9 })
+    .toFile(path.join(OUT, out));
+  console.log(`generated ${out} (padding rgb ${padColor.r},${padColor.g},${padColor.b})`);
+}
+
 const P = (p) => path.join(ROOT, "public", p);
 
 await projectCard({
@@ -228,6 +262,10 @@ await projectCard({
   name: "NourishRelay",
   thumbnail: P("projects/nourishrelay/portfolio-thumbnail.png"),
   out: "nourishrelay.png",
+});
+await publicationCard({
+  input: P("publications/becbarrier/becbarrier-publication-banner.webp"),
+  out: "becbarrier-publication.png",
 });
 await homeCard();
 await experienceCard();

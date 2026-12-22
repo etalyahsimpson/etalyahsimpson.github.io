@@ -17,6 +17,7 @@ const ROUTES: { path: string; heading: RegExp }[] = [
   { path: "/projects/ripplegate/", heading: /RippleGate/i },
   { path: "/projects/nourishrelay/", heading: /NourishRelay/i },
   { path: "/publications/", heading: /Independent engineering publications/i },
+  { path: "/publications/becbarrier/", heading: /Breaking the BEC Fraud Chain/i },
   { path: "/roadmap/", heading: /Long-form initiatives/i },
   { path: "/education/", heading: /Formal education/i },
   { path: "/certifications/", heading: /Cloud architecture/i },

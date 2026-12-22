@@ -20,6 +20,9 @@ const eslintConfig = [
       "db/**",
       "download/**",
       "prisma/**",
+      // Locally bundled, minified third-party PDF.js runtime for the
+      // manuscript reader: machine code, never authored source.
+      "public/pdfjs/**",
     ],
   },
   ...nextCoreWebVitals,

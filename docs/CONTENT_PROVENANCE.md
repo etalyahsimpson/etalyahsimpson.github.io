@@ -24,12 +24,36 @@
    The portfolio links to the released PDF; no copy of the report is hosted in
    this repository. No DOI, institutional affiliation, external peer review, or
    Google Scholar indexing is claimed.
-4. **Photographs** are the two owner-authorized portraits described in
+4. **BECBarrier research publication facts** (title, subtitle, author,
+   affiliation, v1.0 review-candidate status, 97-page document structure,
+   evidence inventory statistics, contribution and AI-assistance disclosures,
+   distribution notice, checksum) come from the public research repository
+   https://github.com/etalyahsimpson/BECBarrier-Research-Publication (README,
+   publication record, verification summary, methodology, reuse notice, and
+   CITATION.cff) and the verified manuscript bytes. The manuscript PDF
+   (SHA-256 `a6936c60...a71d`, 97 pages, confirmed with PDF.js) is NOT copied
+   into this repository: the reading page streams the exact public artifact
+   from its verified, commit-pinned raw source
+   (`raw.githubusercontent.com/etalyahsimpson/BECBarrier-Research-Publication/<pinned
+   commit>/publication/Breaking_the_BEC_Fraud_Chain_Metadata_Updated_Candidate_v1.0.pdf`)
+   and links to the repository blob view as the fallback. The approved
+   promotional artwork (1280x640 PNG, `assets/becbarrier-social-preview.png` in
+   the research repository) is the source for two committed derivatives only:
+   `public/publications/becbarrier/becbarrier-publication-banner.webp` (same
+   1280x640 pixels, re-encoded as WebP; no recolor, crop, or retouch) and
+   `public/previews/becbarrier-publication.png` (1200x630 social preview: the
+   full 2:1 artwork scaled to 1200x600 and padded vertically to 630 with the
+   artwork's own edge color; no crop of the title). The artwork is an
+   AI-generated promotional illustration and is labeled as such. The published
+   statements distinguish working-paper status: no DOI, peer review, license
+   grant, or fraud-prevention efficacy is claimed for the BECBarrier
+   publication.
+5. **Photographs** are the two owner-authorized portraits described in
    `docs/DESIGN_SYSTEM.md`, plus one square avatar derived from the approved
    official portrait (crop and resize only, no retouching) that serves as the
    header/footer identity mark and the source of the favicon set. No other
    photos of people exist on the site.
-5. **Project visuals** fall into two distinct, labeled categories:
+6. **Project visuals** fall into two distinct, labeled categories:
    - Authentic repository media: each project's branded banner and interface
      screenshots, byte-identical copies fetched from the inspected public
      repositories (RippleGate media from `assets/`, NourishRelay interface views
@@ -46,6 +70,12 @@
      The NourishRelay banner is an approved padded contain-fit derivative of its
      promotional cover built on the site's dark background so no essential
      artwork is cropped.
+7. **PDF reader runtime**: `public/pdfjs/` holds the locally bundled PDF.js
+   worker and standard-font data (from the `pdfjs-dist` npm package pinned in
+   the committed lockfile) that powers the read-only manuscript viewer. It is
+   minified third-party machine code, excluded from authored-copy gates, lint,
+   and content scans. The reader never modifies manuscript bytes and provides
+   no editing or annotation controls.
 
 ## Verification of project claims
 
@@ -91,12 +121,14 @@ is claimed.
   messenger link, contact form, or third-party form exists anywhere in this
   repository. Automated checks (`scripts/verify-content.mjs`,
   `scripts/verify-export.mjs`, `tests/privacy.spec.ts`) enforce this on source,
-  export, and rendered pages. The only PDF link permitted on the site is the
-  approved external release asset of the independent technical report; a CV
-  download or a local PDF document remains forbidden.
+  export, and rendered pages. The only PDF links permitted on the site are the
+  approved external release asset of the independent technical report and the
+  public BECBarrier manuscript (its GitHub blob view and its commit-pinned raw
+  source, which the reader streams); a CV download or a local PDF document
+  remains forbidden.
 - The ORCID researcher profile (https://orcid.org/0009-0003-8406-6364) is linked
-  as a public research identifier on the About, Publications, contact, and
-  footer surfaces. It is not a messaging channel.
+  as a public research identifier on the About, Publications, BECBarrier reading
+  page, contact, and footer surfaces. It is not a messaging channel.
 - The PhD is presented as ongoing study, never as a completed degree.
 - Role titles match the CV exactly (no seniority inflation).
 
@@ -104,6 +136,12 @@ is claimed.
 
 - The four completed public repositories are marked **Published**: public
   repositories with complete implementations and CI.
+- Breaking the BEC Fraud Chain is marked **Working Paper · Review Candidate**:
+  a publicly readable v1.0 review-candidate manuscript, not a formally released,
+  peer-reviewed, or certified publication. Its page carries the full
+  disclosure and distribution notice, and the six-run/36-job/478-step/99-extract
+  evidence inventory is presented as counts of historical records, never as
+  pass-rate or fraud-prevention measurements.
 - NourishRelay is marked **In Progress**, matching its repository README; its
   case study distinguishes committed implementation from planned work and labels
   its interface views as repository-provided screenshots with synthetic data.

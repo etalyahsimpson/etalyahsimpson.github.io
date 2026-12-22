@@ -117,6 +117,7 @@ const REQUIRED_ROUTES = [
   "projects/ripplegate/index.html",
   "projects/nourishrelay/index.html",
   "publications/index.html",
+  "publications/becbarrier/index.html",
   "roadmap/index.html",
   "education/index.html",
   "certifications/index.html",
@@ -181,6 +182,7 @@ const PREVIEWS = [
   "previews/becbarrier.png",
   "previews/ripplegate.png",
   "previews/nourishrelay.png",
+  "previews/becbarrier-publication.png",
 ];
 for (const preview of PREVIEWS) {
   const p = path.join(OUT, preview);
@@ -194,6 +196,28 @@ for (const preview of PREVIEWS) {
 const PORTRAITS = ["images/etalyah-hero.webp", "images/etalyah-about.webp", "images/etalyah-avatar.webp"];
 for (const portrait of PORTRAITS) {
   if (!(await exists(path.join(OUT, portrait)))) fail(`portrait missing: out/${portrait}`);
+}
+
+// Publication assets: the approved BECBarrier promotional banner derivative
+// plus the locally bundled PDF.js runtime (worker + standard font data).
+const PUBLICATION_ASSETS = [
+  "publications/becbarrier/becbarrier-publication-banner.webp",
+  "pdfjs/pdf.worker.min.mjs",
+];
+for (const asset of PUBLICATION_ASSETS) {
+  const p = path.join(OUT, asset);
+  if (!(await exists(p))) fail(`publication asset missing: out/${asset}`);
+  else {
+    const stat = await fs.stat(p);
+    if (stat.size < 1024) fail(`publication asset suspiciously small: out/${asset}`);
+  }
+}
+const standardFontsDir = path.join(OUT, "pdfjs", "standard_fonts");
+if (!(await exists(standardFontsDir))) {
+  fail("PDF.js standard font data missing: out/pdfjs/standard_fonts");
+} else {
+  const pfbFiles = (await fs.readdir(standardFontsDir)).filter((f) => f.endsWith(".pfb"));
+  if (pfbFiles.length < 10) fail(`PDF.js standard font data incomplete: ${pfbFiles.length} files`);
 }
 
 // Browser identity icons (portrait-derived PNG set emitted by the App Router
@@ -335,6 +359,12 @@ const EXPECTED = {
     description: "independent technical report",
     canonical: `${ORIGIN}/publications/`,
   },
+  "publications/becbarrier/index.html": {
+    title: "Breaking the BEC Fraud Chain",
+    description: "working paper",
+    canonical: `${ORIGIN}/publications/becbarrier/`,
+    ogImage: `${ORIGIN}/previews/becbarrier-publication.png`,
+  },
   "experience/index.html": {
     title: "Work Experience",
     description: "professional experience",
@@ -410,16 +440,22 @@ for (const htmlFile of htmlFiles) {
   }
 }
 
-// Approved external publication PDF link: the ONLY .pdf destination permitted
-// anywhere in the export is the versioned release asset of the independent
-// technical report. A CV download or any other PDF link remains forbidden.
-const APPROVED_PUBLICATION_PDF =
-  "https://github.com/etalyahsimpson/ai-software-verification-and-assurance/releases/download/v1.4/Software_Verification_and_Assurance_v1.4.pdf";
+// Approved external publication PDF links: the ONLY .pdf destinations
+// permitted anywhere in the export are the versioned release asset of the
+// independent technical report and the public BECBarrier manuscript (the
+// same verified bytes, at its GitHub blob view and its commit-pinned raw
+// source used by the reader). A CV download or any other PDF link remains
+// forbidden.
+const APPROVED_PUBLICATION_PDFS = new Set([
+  "https://github.com/etalyahsimpson/ai-software-verification-and-assurance/releases/download/v1.4/Software_Verification_and_Assurance_v1.4.pdf",
+  "https://github.com/etalyahsimpson/BECBarrier-Research-Publication/blob/main/publication/Breaking_the_BEC_Fraud_Chain_Metadata_Updated_Candidate_v1.0.pdf",
+  "https://raw.githubusercontent.com/etalyahsimpson/BECBarrier-Research-Publication/227531583442379adc17ab719705c99ce6ff39c6/publication/Breaking_the_BEC_Fraud_Chain_Metadata_Updated_Candidate_v1.0.pdf",
+]);
 for (const htmlFile of htmlFiles) {
   const html = await fs.readFile(htmlFile, "utf8");
   for (const match of html.matchAll(/href=["']([^"']+\.pdf["']?)/gi)) {
     const href = match[1].replace(/["']$/, "");
-    if (href !== APPROVED_PUBLICATION_PDF) {
+    if (!APPROVED_PUBLICATION_PDFS.has(href)) {
       fail(`unapproved PDF link in ${rel(htmlFile)}: ${href}`);
     }
   }

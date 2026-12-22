@@ -69,11 +69,18 @@ const EM_DASH_EXEMPT = new Set([
 ]);
 
 // Generated SVG path geometry (icon registry) is machine data, not authored
-// copy: coordinate digit runs are not telephone numbers.
+// copy: coordinate digit runs are not telephone numbers. The bundled PDF.js
+// runtime under public/pdfjs/ is minified third-party machine code for the
+// manuscript reader, likewise never authored copy.
 const PHONE_SCAN_EXEMPT = new Set(["src/components/ui/tech-icon-data.ts"]);
+const isPhoneScanExempt = (file) =>
+  PHONE_SCAN_EXEMPT.has(rel(file)) || rel(file).startsWith("public/pdfjs/");
 
 const isEmDashExempt = (file) => EM_DASH_EXEMPT.has(rel(file));
-const isPhoneScanExempt = (file) => PHONE_SCAN_EXEMPT.has(rel(file));
+// The bundled PDF.js runtime under public/pdfjs/ is minified third-party
+// machine code for the manuscript reader: never authored copy, so the
+// authored-copy gates (em dash, phone-like, contact schemes) skip it.
+const isMachineCode = (file) => rel(file).startsWith("public/pdfjs/");
 
 // ---------------------------------------------------------------- sources
 const textExtensions = /\.(ts|tsx|css|md|mdx|svg|json|mjs|txt)$/;
@@ -107,9 +114,9 @@ for (const file of sourceFiles) {
       .replace(/`[^`\n]*`/g, "");
   }
   const r = rel(file);
-  if (!isEmDashExempt(file) && EM_DASH.test(content)) { report.emDash.push(r); failures.push(`em dash in ${r}`); }
+  if (!isEmDashExempt(file) && !isMachineCode(file) && EM_DASH.test(content)) { report.emDash.push(r); failures.push(`em dash in ${r}`); }
   if (!isPhoneScanExempt(file) && PHONE_LIKE.test(content)) { report.phoneLike.push(r); failures.push(`phone-like string in ${r}`); }
-  if (FORBIDDEN_CONTACT.test(content)) { report.forbiddenContact.push(r); failures.push(`forbidden contact link in ${r}`); }
+  if (!isMachineCode(file) && FORBIDDEN_CONTACT.test(content)) { report.forbiddenContact.push(r); failures.push(`forbidden contact link in ${r}`); }
 }
 
 // ---------------------------------------------------------------- CV artifacts
@@ -130,7 +137,7 @@ const srcFilesForAssets = await walk(path.join(ROOT, "src"), (f) => /\.(ts|tsx)$
 const assetRefs = new Set();
 // Asset references must look like file paths (the final segment carries an
 // extension); route hrefs such as "/projects/policyguard-ai/" are excluded.
-const ASSET_REF = /["']\/((?:images|previews|brand|projects|fonts)\/[A-Za-z0-9._\-]+(?:\/[A-Za-z0-9._\-]+)*\.[A-Za-z0-9]+)["']/g;
+const ASSET_REF = /["']\/((?:images|previews|brand|projects|fonts|publications|pdfjs)\/[A-Za-z0-9._\-]+(?:\/[A-Za-z0-9._\-]+)*\.[A-Za-z0-9]+)["']/g;
 for (const file of srcFilesForAssets) {
   const content = await fs.readFile(file, "utf8");
   for (const match of content.matchAll(ASSET_REF)) assetRefs.add("/" + match[1]);
@@ -169,7 +176,7 @@ async function pageExistsForRoute(route) {
   }
 }
 
-const ROUTES = ["/", "/about/", "/skills/", "/experience/", "/projects/", "/roadmap/", "/education/", "/certifications/", "/contact/", "/publications/", "/projects/policyguard-ai/", "/projects/vendorlens-ai/", "/projects/becbarrier/", "/projects/ripplegate/", "/projects/nourishrelay/"];
+const ROUTES = ["/", "/about/", "/skills/", "/experience/", "/projects/", "/roadmap/", "/education/", "/certifications/", "/contact/", "/publications/", "/publications/becbarrier/", "/projects/policyguard-ai/", "/projects/vendorlens-ai/", "/projects/becbarrier/", "/projects/ripplegate/", "/projects/nourishrelay/"];
 for (const route of ROUTES) {
   const exists = await pageExistsForRoute(route);
   report.routes.push({ route, page: exists });

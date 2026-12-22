@@ -19,6 +19,19 @@
 
 export type ProjectStatus = "published" | "in-progress" | "planned" | "unverified";
 
+/** Research publication companion for a software case study. */
+export interface ProjectResearchPublication {
+  title: string;
+  version: string;
+  statusLabel: string;
+  /** In-portfolio reading page route. */
+  readingPage: string;
+  /** Research publication repository. */
+  repositoryUrl: string;
+  /** GitHub research project workspace. */
+  workspaceUrl: string;
+}
+
 export interface ProjectEvidence {
   label: string;
   href: string;
@@ -73,6 +86,8 @@ export interface PortfolioProject {
   visualVerified: boolean;
   /** Owner-approved illustrative branding artwork (not an application screenshot). */
   thumbnail?: ProjectBanner;
+  /** Optional research-publication companion for projects with related research. */
+  researchPublication?: ProjectResearchPublication;
   screenshots: ProjectScreenshot[];
   socialImage: string;
   seoDescription: string;
@@ -325,7 +340,7 @@ export const projects: PortfolioProject[] = [
       "Seven deterministic BEC email indicators with reason codes, provenance-aware analysis, and UNTRUSTED_CLAIM handling",
       "Server-enforced payment guard: mandatory ON_HOLD, pre-approved directory callback, dual distinct approval, controlled ERP update instruction only",
       "Immutable revisions: material edits create a new revision and void prior evidence",
-      "Idempotent, concurrency-safe transitions proven by 40+ concurrent duplicate-approval and release attempts",
+      "Idempotent, concurrency-safe transitions exercised by 40+ historical CI duplicate-approval and release attempts; recorded historical evidence, not an independent security validation",
       "AES-256-GCM encrypted bank fields with tenant/supplier/revision AAD binding and keyed equality fingerprints",
       "HMAC-SHA-256 chained, append-only audit trail with a verifier CLI",
       "Tenant-scoped queries everywhere; cross-tenant identifiers return neutral 404s",
@@ -334,8 +349,8 @@ export const projects: PortfolioProject[] = [
     metrics: [
       { label: "Acceptance matrix", value: "T01 – T18", note: "executed across pytest, Jest, and Playwright" },
       { label: "Workflow scenarios", value: "26", note: "executable fixtures plus 32 synthetic email samples" },
-      { label: "Concurrency attempts", value: "40+", note: "racing releases and duplicate approvals fail closed without corrupting state" },
-      { label: "DB migrations", value: "5", note: "versioned and reversible, with least-privilege roles proven by permission-denial tests" },
+      { label: "Concurrency attempts", value: "40+", note: "racing releases and duplicate approvals failed closed in the recorded historical CI runs without corrupting state" },
+      { label: "DB migrations", value: "5", note: "versioned and reversible, with least-privilege roles exercised by permission-denial tests in the recorded historical runs" },
     ],
     implementedTechnologies: [
       "TypeScript",
@@ -362,7 +377,7 @@ export const projects: PortfolioProject[] = [
     repositoryUrl: "https://github.com/etalyahsimpson/becbarrier",
     repositoryVerified: true,
     verificationNote:
-      "I inspected the public repository directly before publishing. BECBarrier does not initiate bank transfers and does not guarantee fraud prevention; it implements governed verification workflows as engineered controls, not a security certification. No live mailbox, ERP, or identity-provider integrations exist in this release.",
+      "I inspected the public repository directly before publishing. BECBarrier does not initiate bank transfers and does not guarantee fraud prevention; it implements governed verification workflows as engineered controls, not a security certification. No live mailbox, ERP, or identity-provider integrations exist in this release. These statements are reconciled against the documented evidence boundaries in the companion research publication (Breaking the BEC Fraud Chain, v1.0 review candidate), which records six historical CI runs (four failed, two succeeded), 36 jobs, 478 step records and 99 selected result extracts as evidence inventory statistics, not security or fraud-prevention performance measurements.",
     evidence: [
       { label: "GitHub repository", href: "https://github.com/etalyahsimpson/becbarrier", verified: true },
       { label: "Project README", href: "https://github.com/etalyahsimpson/becbarrier/blob/main/README.md", verified: true },
@@ -385,6 +400,14 @@ export const projects: PortfolioProject[] = [
         "Security overview: bank-change holds, alerts by priority, workflow distribution, and recent bank-change activity",
     },
     visualVerified: true,
+    researchPublication: {
+      title: "Breaking the BEC Fraud Chain",
+      version: "1.0",
+      statusLabel: "Working Paper · Review Candidate",
+      readingPage: "/publications/becbarrier/",
+      repositoryUrl: "https://github.com/etalyahsimpson/BECBarrier-Research-Publication",
+      workspaceUrl: "https://github.com/users/etalyahsimpson/projects/2",
+    },
     thumbnail: {
       src: "/projects/becbarrier/portfolio-thumbnail.png",
       alt: "BECBarrier project branding artwork: charcoal and crimson illustration with an email-fraud theme and control-design feature tiles. Illustrative artwork describing controls, not a certification or a validated fraud detector.",
