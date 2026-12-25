@@ -9,7 +9,7 @@ export const SITE = {
   url: "https://etalyahsimpson.github.io/",
   tagline: "Software & AI Engineering | Agentic Coding | Software Security",
   description:
-    "I'm Etalyah Simpson, a software and AI engineer in Philadelphia, PA with 4+ years of experience across full-stack applications, model-backed services, agentic coding, repository-level AI evaluation, secure application design, and evidence-based engineering.",
+    "I'm Etalyah Simpson, a software and AI engineer specializing in agentic coding, software security, AI evaluation and full-stack development, and Founder of Atlanai AI.",
   owner: "Etalyah Simpson",
   year: new Date().getFullYear(),
 } as const;
@@ -39,9 +39,20 @@ export const EXTERNAL_LINKS = {
   becbarrierResearchRepo: "https://github.com/etalyahsimpson/BECBarrier-Research-Publication",
   /** BECBarrier research: existing GitHub research project workspace. */
   becbarrierResearchWorkspace: "https://github.com/users/etalyahsimpson/projects/2",
-  /** BECBarrier research: commit-pinned public manuscript source (exact verified bytes, read-only). */
+  /** BECBarrier research: commit-pinned public manuscript source (the only public copy of the
+   * Version 1.0 report, exact verified bytes, read-only; the repository file keeps its original
+   * upload filename and draft-era cover stamp). */
   becbarrierPublicationPdf:
     "https://raw.githubusercontent.com/etalyahsimpson/BECBarrier-Research-Publication/227531583442379adc17ab719705c99ce6ff39c6/publication/Breaking_the_BEC_Fraud_Chain_Metadata_Updated_Candidate_v1.0.pdf",
+  /** Atlanai AI: official public company website (the only public Atlanai AI destination). */
+  atlanaiWebsite: "https://atlanai.net",
+  /** Atlanai AI: official company symbol, copied byte-for-byte into public/brand/. */
+  atlanaiSymbolSource: "https://atlanai.net/brand/atlanai-symbol.svg",
+  /** Atlanai AI company email: the only approved destination for Atlanai AI enquiries. */
+  atlanaiEmail: "etalyahsimpson@atlanai.net",
+  /** Pre-addressed Gmail composition view for Atlanai AI enquiries. */
+  atlanaiGmailCompose:
+    "https://mail.google.com/mail/?view=cm&fs=1&to=etalyahsimpson%40atlanai.net",
 } as const;
 
 /**
@@ -69,6 +80,7 @@ export const SITE_ROUTES = [
   "/skills/",
   "/experience/",
   "/projects/",
+  "/projects/atlanai-ai/",
   "/projects/policyguard-ai/",
   "/projects/vendorlens-ai/",
   "/projects/becbarrier/",

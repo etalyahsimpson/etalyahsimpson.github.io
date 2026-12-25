@@ -9,8 +9,9 @@ const ROUTES: { path: string; heading: RegExp }[] = [
   { path: "/", heading: /Etalyah/i },
   { path: "/about/", heading: /Software and AI engineering/i },
   { path: "/skills/", heading: /Skills grouped by engineering purpose/i },
-  { path: "/experience/", heading: /Six roles/i },
-  { path: "/projects/", heading: /Engineering work you can inspect/i },
+  { path: "/experience/", heading: /roles, exact titles, honest scope/i },
+  { path: "/projects/", heading: /Engineering work, documented with evidence/i },
+  { path: "/projects/atlanai-ai/", heading: /Atlanai AI/i },
   { path: "/projects/policyguard-ai/", heading: /PolicyGuard AI/i },
   { path: "/projects/vendorlens-ai/", heading: /VendorLens AI/i },
   { path: "/projects/becbarrier/", heading: /BECBarrier/i },
@@ -70,6 +71,7 @@ test("no console errors across the site", async ({ page }) => {
 
 test("project deep links open directly and refresh safely", async ({ page }) => {
   const titles: Record<string, string> = {
+    "atlanai-ai": "Atlanai AI",
     "policyguard-ai": "PolicyGuard AI",
     "vendorlens-ai": "VendorLens AI",
     becbarrier: "BECBarrier",
@@ -94,6 +96,26 @@ test("homepage navigation reaches project case study and back", async ({ page })
   await expect(page).toHaveURL(/\/$/);
   await page.goForward();
   await expect(page).toHaveURL(/\/projects\/policyguard-ai\/$/);
+});
+
+test("homepage founder section links the Atlanai AI case study and website", async ({ page }) => {
+  await page.goto("/");
+  const caseStudyLink = page.locator("#atlanai").getByRole("link", { name: "Read the case study" });
+  await expect(caseStudyLink).toBeVisible();
+  await caseStudyLink.click();
+  await expect(page).toHaveURL(/\/projects\/atlanai-ai\/$/);
+  await expect(page.locator("h1")).toContainText("Atlanai AI");
+  await page.goBack();
+  const websiteLink = page.locator("#atlanai").getByRole("link", { name: "Visit the Atlanai AI website (opens in new tab)" });
+  await expect(websiteLink).toHaveAttribute("href", "https://atlanai.net");
+});
+
+test("hero carries the founder line with the company website link", async ({ page }) => {
+  await page.goto("/");
+  const founderLine = page.getByText("Founder, Atlanai AI").first();
+  await expect(founderLine).toBeVisible();
+  const visit = page.getByRole("link", { name: "Visit Atlanai AI (opens in new tab)" }).first();
+  await expect(visit).toHaveAttribute("href", "https://atlanai.net");
 });
 
 test("breadcrumb returns to projects overview", async ({ page }) => {

@@ -8,9 +8,10 @@
  * the owner-confirmed public research identifier, not a contact channel.
  *
  * The registry is a typed array: entry order is presentation order
- * (latest research work first). The BECBarrier manuscript is a public
- * review candidate: its status, disclosure, and distribution notice are
- * carried per entry so no viewer assumes a formally released publication.
+ * (latest research work first). Breaking the BEC Fraud Chain is a completed
+ * Independent Engineering Technical Report, Version 1.0 (author-confirmed
+ * final classification). Each entry carries its status and disclosure so no
+ * page implies peer review, certification, or rights that are not established.
  */
 
 export interface PublicationLink {
@@ -18,8 +19,8 @@ export interface PublicationLink {
   href: string;
 }
 
-/** Publication lifecycle: released, or publicly readable but not released. */
-export type PublicationStatus = "published" | "review-candidate";
+/** Publication lifecycle: a completed, published independent report. */
+export type PublicationStatus = "published";
 
 /** Approved promotional artwork metadata for cards and banners. */
 export interface PublicationThumbnail {
@@ -68,7 +69,7 @@ export interface Publication {
   citation: string;
   primaryActions: PublicationLink[];
   resources: PublicationLink[];
-  /** Lifecycle status: never assume every entry is Published or has a released PDF. */
+  /** Lifecycle status: a completed independent report, never a peer-reviewed or certified work. */
   status: PublicationStatus;
   statusLabel: string;
   /** Approved promotional artwork (2:1), when one exists. */
@@ -86,21 +87,25 @@ export interface Publication {
 }
 
 /**
- * BECBarrier research publication. Facts sourced from the public research
+ * Breaking the BEC Fraud Chain. Facts sourced from the public research
  * repository (README, publication record, verification summary, reuse
- * notice) and the verified manuscript bytes. The v1.0 PDF is a review
- * candidate published read-only: rights, DOI, and final release remain
- * pending, and the distribution notice says so explicitly.
+ * notice) and the verified manuscript bytes. The work is a completed
+ * Independent Engineering Technical Report, Version 1.0, dated December 22,
+ * 2026 (author-confirmed final classification). The manuscript bytes in the
+ * reader are the only public copy of the 97-page Version 1.0 report, verified
+ * by SHA-256 at a pinned commit. No peer review, certification, DOI, or
+ * license grant is claimed, and the negative findings and assurance limits
+ * are preserved.
  */
 export const becbarrierPublication: Publication = {
   slug: "becbarrier",
   title: "Breaking the BEC Fraud Chain",
   subtitle: "Advanced Digital Defense Against Business Email Compromise",
   author: "Etalyah Simpson",
-  type: "Working Paper / Independent Engineering Technical Report",
+  type: "Independent Engineering Technical Report",
   version: "1.0",
   publicationDate: "December 22, 2026",
-  visibleLabel: "Working Paper | Version 1.0 | Review Candidate | December 2026",
+  visibleLabel: "Independent Engineering Technical Report | Version 1.0 | December 2026",
   language: "English (US)",
   pages: 97,
   caseStudy: "BECBarrier (software case study listed separately as a project)",
@@ -112,7 +117,7 @@ export const becbarrierPublication: Publication = {
   entry: [
     "I directed the research and technical assessment of an independent engineering case study examining how Business Email Compromise and fraudulent supplier payment-change requests can be contained through governed application design. The 97-page technical report documents the BECBarrier architecture, trust and authority separation, deterministic email analysis boundaries, transactional integrity mechanisms, and the historical engineering verification evidence, together with its negative findings and assurance gaps.",
     "The report's historical documentary evidence covers six revision-associated continuous-integration runs (four failed, two succeeded), 36 jobs, 478 step records, and 99 selected result extracts. These are evidence inventory statistics, not pass-rate, production-security, or fraud-prevention performance measurements. No new software execution, independent reproduction, or model evaluation is claimed.",
-    "My contribution was project-level conceptualization, research direction, and publication decisions. The manuscript is shared as a v1.0 review candidate: it retains its review-draft labelling, and the final publication version remains pending explicit release approval.",
+    "My contribution was project-level conceptualization, research direction, and publication decisions. The report is complete and published as Version 1.0, an independent engineering technical report. It is not an externally peer-reviewed journal publication, and no DOI, independent reproduction, or certification is claimed.",
   ],
 
   evidenceSummary: [
@@ -124,7 +129,7 @@ export const becbarrierPublication: Publication = {
     "Etalyah Simpson established the research objectives and scope, directed the engineering investigation, and made the methodological and publication decisions. GLM-5.3 (Z.ai) was identified in engineering assignments; ChatGPT supported documentary research, manuscript preparation, and separate-context technical review. This is not an externally peer-reviewed journal publication, and no optional reproduction or AI pilot was performed. Author declaration: no external funding; no competing interests.",
 
   citation:
-    "Simpson, E. (2026). Breaking the BEC fraud chain: Advanced digital defense against business email compromise (Version 1.0, review candidate) [Working paper / independent engineering technical report]. https://etalyahsimpson.github.io/publications/becbarrier/",
+    "Simpson, E. (2026). Breaking the BEC Fraud Chain: Advanced Digital Defense Against Business Email Compromise (Version 1.0) [Independent engineering technical report]. https://etalyahsimpson.github.io/publications/becbarrier/",
 
   primaryActions: [
     { label: "Read publication", href: "/publications/becbarrier/" },
@@ -144,8 +149,8 @@ export const becbarrierPublication: Publication = {
     { label: "BECBarrier software repository", href: "https://github.com/etalyahsimpson/becbarrier" },
   ],
 
-  status: "review-candidate",
-  statusLabel: "Working Paper · Review Candidate",
+  status: "published",
+  statusLabel: "Published",
   thumbnail: {
     src: "/publications/becbarrier/becbarrier-publication-banner.webp",
     alt: "Breaking the BEC Fraud Chain promotional artwork: a protective shield over an email and payment document with red threat illumination. Approved promotional illustration, not an application screenshot or evidence of deployed software.",
@@ -162,12 +167,14 @@ export const becbarrierPublication: Publication = {
     tables: 42,
     diagrams: 8,
     appendices: 4,
+    // SHA-256 of the exact public manuscript bytes, re-verified against the
+    // pinned source before publishing (500847 bytes, 97 pages).
     checksum: "a6936c6003d522b79e1aba71b28e52e822c5f625eda30bb53f834a6120eca71d",
     pdfSource:
       "https://raw.githubusercontent.com/etalyahsimpson/BECBarrier-Research-Publication/227531583442379adc17ab719705c99ce6ff39c6/publication/Breaking_the_BEC_Fraud_Chain_Metadata_Updated_Candidate_v1.0.pdf",
   },
   disclosure:
-    "The manuscript is publicly available as a v1.0 review candidate (working paper). It has completed bounded technical/editorial review and retains its review-draft labelling; it is not a formally released, peer-reviewed, or independently certified publication. No DOI, institutional endorsement, external peer review, independent reproduction, production fraud reduction, security certification, or unverified indexing is claimed. Distribution: publication rights are pending; no active public reuse license is granted (the author prefers CC BY 4.0 for the final PDF, which is a preference, not a grant). The cover-matched social-preview artwork is an AI-generated promotional illustration, not a technical diagram or evidence of deployed software.",
+    "Breaking the BEC Fraud Chain is a completed Independent Engineering Technical Report, Version 1.0, dated December 22, 2026. A completed independent engineering technical report does not imply external peer review, journal publication, institutional endorsement, independent certification, or independent reproduction. No DOI, external peer review, institutional endorsement, independent certification, production fraud reduction, security certification, or unverified indexing is claimed, because none is established. The report retains its negative findings, its stated assurance limitations, and its evidence inventory as counts of historical records rather than performance measurements. Distribution: the research repository grants no open reuse license (the author prefers CC BY 4.0 for the final PDF, which is a preference, not a grant). The cover-matched social-preview artwork is an AI-generated promotional illustration, not a technical diagram or evidence of deployed software.",
 };
 
 /**

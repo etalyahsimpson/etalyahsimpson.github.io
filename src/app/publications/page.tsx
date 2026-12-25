@@ -11,16 +11,16 @@ import { publications } from "@/content/publications";
 export const metadata: Metadata = buildRouteMetadata({
   title: "Publications",
   description:
-    "My independent engineering research and publications: the Breaking the BEC Fraud Chain working paper (Version 1.0, review candidate) with its reading page in this portfolio, and my independent technical report on specification-based verification and assurance of AI-enabled software systems, with published evidence and my ORCID research profile.",
+    "My independent engineering research and publications: the Breaking the BEC Fraud Chain independent engineering technical report (Version 1.0, December 2026) with its reading page in this portfolio, and my independent technical report on specification-based verification and assurance of AI-enabled software systems, with published evidence and my ORCID research profile.",
   path: "/publications/",
   image: "/previews/etalyah-portfolio.png",
 });
 
 /**
  * Publications index. The registry in src/content/publications.ts drives the
- * presentation: entries carry their own status (a working paper is never
- * presented as a released report), reading destination, artwork, document
- * metadata, and disclosure notice. The latest research work comes first.
+ * presentation: entries carry their own publication status, reading
+ * destination, artwork, document metadata, and disclosure notice. The latest
+ * research work comes first.
  */
 export default function PublicationsPage() {
   const latest = publications[0];

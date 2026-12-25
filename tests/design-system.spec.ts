@@ -24,6 +24,7 @@ const ROUTES = [
   "/skills/",
   "/experience/",
   "/projects/",
+  "/projects/atlanai-ai/",
   "/projects/policyguard-ai/",
   "/projects/vendorlens-ai/",
   "/projects/becbarrier/",
@@ -186,7 +187,7 @@ test("standalone contribution and AI-assistance sections no longer render", asyn
 test("methodology, evidence boundaries and publication status remain on the research pages", async ({ page }) => {
   await page.goto("/publications/", { waitUntil: "networkidle" });
   const index = await page.locator("body").innerText();
-  expect(index).toContain("Working Paper");
+  expect(index).toContain("Independent Engineering Technical Report");
   expect(index).toContain("Published");
   expect(index).toContain("My contribution was project-level conceptualization");
   expect(index).toContain("not an externally peer-reviewed paper or security certification");
@@ -196,9 +197,11 @@ test("methodology, evidence boundaries and publication status remain on the rese
   await page.goto("/publications/becbarrier/", { waitUntil: "domcontentloaded" });
   const reading = await page.locator("body").innerText();
   expect(reading).toContain("STRIDE threat modeling");
-  expect(reading).toContain("review candidate");
+  expect(reading).toContain("Independent Engineering Technical Report");
   expect(reading).toContain("No DOI");
-  expect(reading).toContain("pending explicit release approval");
+  // The retired working-paper wording must be fully absent.
+  expect(reading.toLowerCase()).not.toContain("working paper");
+  expect(reading.toLowerCase()).not.toContain("review candidate");
   await expect(page.getByRole("heading", { name: "How to cite this work" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Evidence and methodology" })).toBeVisible();
 

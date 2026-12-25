@@ -9,6 +9,9 @@ import { test, expect } from "@playwright/test";
  *    the owner-confirmed current LinkedIn profile
  *    (https://www.linkedin.com/in/etaly-queen/) is the ONLY permitted LinkedIn
  *    destination; former-profile references must be absent everywhere.
+ *  - The Atlanai AI case study is a proprietary-codebase project: it may link
+ *    only its public website (https://atlanai.net) and must never link a
+ *    repository, and no other surface may reference a private repository.
  */
 
 const ALL_ROUTES = [
@@ -17,6 +20,7 @@ const ALL_ROUTES = [
   "/skills/",
   "/experience/",
   "/projects/",
+  "/projects/atlanai-ai/",
   "/projects/policyguard-ai/",
   "/projects/vendorlens-ai/",
   "/projects/becbarrier/",
@@ -33,9 +37,9 @@ const ALL_ROUTES = [
 const CURRENT_LINKEDIN = "https://www.linkedin.com/in/etaly-queen/";
 // The ONLY .pdf links permitted anywhere on the site are the versioned release
 // asset of the approved independent technical report and the public BECBarrier
-// review-candidate manuscript (its GitHub blob view; the commit-pinned raw
-// source is the same verified artifact the reader streams). A CV download, a
-// local report PDF, or any other document link remains forbidden.
+// v1.0 manuscript (its GitHub blob view; the commit-pinned raw source is the
+// same verified artifact the reader streams). A CV download, a local report
+// PDF, or any other document link remains forbidden.
 const APPROVED_PUBLICATION_PDFS = new Set([
   "https://github.com/etalyahsimpson/ai-software-verification-and-assurance/releases/download/v1.4/Software_Verification_and_Assurance_v1.4.pdf",
   "https://github.com/etalyahsimpson/BECBarrier-Research-Publication/blob/main/publication/Breaking_the_BEC_Fraud_Chain_Metadata_Updated_Candidate_v1.0.pdf",
@@ -88,8 +92,45 @@ for (const route of ALL_ROUTES) {
 
     const iframes = await page.locator("iframe").count();
     expect(iframes, `embedded viewer on ${route}`).toBe(0);
+
+    // Source-code privacy: no surface anywhere may reference an Atlanai
+    // repository. The case study links only the public company website.
+    const atlanaiRepoLinks = await page
+      .locator('a[href*="github.com"i][href*="atlanai"i]')
+      .count();
+    expect(atlanaiRepoLinks, `Atlanai repository link on ${route}`).toBe(0);
   });
 }
+
+test("Atlanai AI case study links only the public website", async ({ page }) => {
+  await page.goto("/projects/atlanai-ai/", { waitUntil: "networkidle" });
+  const main = page.locator("main");
+  // The Visit website action resolves to the official company site (its
+  // accessible name is the full aria-label).
+  const visit = main.getByRole("link", { name: /Visit the Atlanai AI website/i }).first();
+  await expect(visit).toBeVisible();
+  await expect(visit).toHaveAttribute("href", "https://atlanai.net");
+  // No repository action may exist inside the case study body (the shared
+  // header and footer legitimately link the GitHub profile and the public
+  // projects of the other kind).
+  const repositoryButtons = await main.getByRole("link", { name: /repository/i }).count();
+  expect(repositoryButtons).toBe(0);
+  const githubLinks = await main.locator('a[href*="github.com"]').count();
+  expect(githubLinks).toBe(0);
+  // The source-privacy statement is present.
+  await expect(page.locator("body")).toContainText("source code is proprietary");
+});
+
+test("Atlanai AI case study separates implemented from planned capabilities", async ({ page }) => {
+  await page.goto("/projects/atlanai-ai/", { waitUntil: "networkidle" });
+  const body = await page.locator("body").innerText();
+  // The section heading renders uppercase through the eyebrow styling.
+  expect(body.toLowerCase()).toContain("planned capabilities");
+  // The planned block must state the boundaries explicitly.
+  expect(body.toLowerCase()).toContain("not operational");
+  // Implemented features are listed separately from the planned block.
+  expect(body).toContain("Idea-planning wizard");
+});
 
 test("Gmail compose is the primary email action on the contact page", async ({ page }) => {
   await page.goto("/contact/");
@@ -100,6 +141,19 @@ test("Gmail compose is the primary email action on the contact page", async ({ p
   // The to= parameter must decode to the exact approved address.
   const to = new URL(href ?? "").searchParams.get("to");
   expect(to).toBe("etalyahsimpson.tech@gmail.com");
+});
+
+test("Atlanai AI enquiries reach the dedicated company mailbox in Gmail", async ({ page }) => {
+  await page.goto("/contact/");
+  const gmail = page
+    .locator('a[href^="https://mail.google.com/mail/?view=cm"]')
+    .filter({ hasText: /enquiries/i });
+  await expect(gmail.first()).toBeVisible();
+  const href = await gmail.first().getAttribute("href");
+  const to = new URL(href ?? "https://mail.google.com/mail").searchParams.get("to");
+  expect(to).toBe("etalyahsimpson@atlanai.net");
+  // The company address is never rendered as visible text.
+  await expect(gmail.first()).not.toContainText("@atlanai.net");
 });
 
 test("mailto fallback is present, labelled, and hides the address", async ({ page }) => {

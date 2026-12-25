@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { experience } from "@/content/experience";
+import { experience, roleCount, employerCount, roleRecordLabel, employerLabel } from "@/content/experience";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 /** Homepage experience preview: accurate role chronology, current role marked. */
@@ -11,7 +11,7 @@ export function ExperienceSection() {
           <SectionHeading
             eyebrow="Experience"
             title="Professional roles, exact titles and dates"
-            description="Six role records across five employers span AI engineering, machine learning, and full-stack product work. The experience page carries the full scope for each one."
+            description={`${roleRecordLabel(roleCount)} across ${employerLabel(employerCount)} span AI engineering, machine learning, full-stack product work, and my founding role at Atlanai AI. The experience page carries the full scope for each one.`}
             id="experience-heading"
           />
           <Link

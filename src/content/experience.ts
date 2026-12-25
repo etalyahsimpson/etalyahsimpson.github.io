@@ -1,6 +1,7 @@
 /**
  * Work experience registry. Role titles, employers, arrangements, and dates
  * follow the corrected CV exactly. No title inflation, no date adjustments.
+ * The Founder role at Atlanai AI is the first entry (October 2026 to present).
  * The two Handshake AI entries are separate role records under the same
  * employer: the first contract (Oct-Nov 2026) ended before the current
  * repository-level benchmark assignment began in December 2026.
@@ -20,6 +21,33 @@ export interface ExperienceRole {
 }
 
 export const experience: ExperienceRole[] = [
+  {
+    company: "Atlanai AI",
+    location: "Philadelphia, PA",
+    title: "Founder",
+    startDate: "Oct 2026",
+    endDate: "Present",
+    arrangement: "Remote",
+    current: true,
+    summary:
+      "I founded Atlanai AI, a technology startup developing an idea-to-product collaboration platform that brings together idea owners, developers, investors and legal professionals.",
+    highlights: [
+      "Lead product strategy, roadmap development and engineering priorities, translating the startup's vision into actionable product requirements and delivery milestones.",
+      "Coordinate technical planning, development responsibilities, architectural decisions and implementation activities.",
+      "Oversee product development, implementation reviews, software quality, security considerations and production deployment.",
+      "Guide the platform's long-term technical direction, balancing product usability, architectural reliability, scalability and future development priorities.",
+    ],
+    tags: [
+      "Technical Leadership",
+      "Product Strategy",
+      "Software Project Management",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Netlify",
+    ],
+  },
   {
     company: "Handshake AI",
     location: "Remote",
@@ -185,3 +213,20 @@ export const experience: ExperienceRole[] = [
     ],
   },
 ];
+
+/**
+ * Derived counts. Every displayed role and employer total must come from the
+ * registry so no hardcoded figure can go stale when a role is added.
+ */
+export const roleCount = experience.length;
+export const employerCount = new Set(experience.map((role) => role.company)).size;
+
+/** "7 role records" / "1 role record": plural-aware record count. */
+export function roleRecordLabel(count: number): string {
+  return `${count} role record${count === 1 ? "" : "s"}`;
+}
+
+/** "7 employers" / "1 employer": plural-aware employer count. */
+export function employerLabel(count: number): string {
+  return `${count} employer${count === 1 ? "" : "s"}`;
+}

@@ -15,6 +15,13 @@ import { test, expect } from "@playwright/test";
 
 const PROJECTS = [
   {
+    slug: "atlanai-ai",
+    title: "Atlanai AI",
+    status: "Live Website",
+    banner: "/projects/atlanai-ai/atlanai-banner.png",
+    overview: "/projects/atlanai-ai/atlanai-overview.png",
+  },
+  {
     slug: "policyguard-ai",
     title: "PolicyGuard AI",
     status: "Published",

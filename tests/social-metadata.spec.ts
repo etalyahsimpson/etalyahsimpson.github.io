@@ -13,6 +13,7 @@ const CHECKS: {
   canonical: string;
 }[] = [
   { route: "/", title: "Etalyah Simpson", ogImage: `${ORIGIN}/previews/etalyah-home.png`, canonical: `${ORIGIN}/` },
+  { route: "/projects/atlanai-ai/", title: "Atlanai AI", ogImage: `${ORIGIN}/previews/atlanai-ai.png`, canonical: `${ORIGIN}/projects/atlanai-ai/` },
   { route: "/projects/policyguard-ai/", title: "PolicyGuard AI", ogImage: `${ORIGIN}/previews/policyguard-ai.png`, canonical: `${ORIGIN}/projects/policyguard-ai/` },
   { route: "/projects/vendorlens-ai/", title: "VendorLens AI", ogImage: `${ORIGIN}/previews/vendorlens-ai.png`, canonical: `${ORIGIN}/projects/vendorlens-ai/` },
   { route: "/projects/becbarrier/", title: "BECBarrier", ogImage: `${ORIGIN}/previews/becbarrier.png`, canonical: `${ORIGIN}/projects/becbarrier/` },
@@ -56,12 +57,12 @@ for (const check of CHECKS) {
 
 test("every project route has a unique og:image", async ({ request }) => {
   const images = new Set<string>();
-  for (const slug of ["policyguard-ai", "vendorlens-ai", "becbarrier", "ripplegate", "nourishrelay"]) {
+  for (const slug of ["atlanai-ai", "policyguard-ai", "vendorlens-ai", "becbarrier", "ripplegate", "nourishrelay"]) {
     const html = await (await request.get(`/projects/${slug}/`)).text();
     const ogImage = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)?.[1]
       ?? html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i)?.[1];
     expect(ogImage).toBeTruthy();
     images.add(ogImage ?? "");
   }
-  expect(images.size).toBe(5);
+  expect(images.size).toBe(6);
 });

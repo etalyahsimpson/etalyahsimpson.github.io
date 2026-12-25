@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="404 167 690 518" role="img" aria-label="Atlanai">
+<defs>
+  <linearGradient id="blue-front" gradientUnits="userSpaceOnUse" x1="810" y1="179" x2="470" y2="660">
+    <stop offset="0" stop-color="#267CE5"/><stop offset=".48" stop-color="#1659D4"/><stop offset="1" stop-color="#0846AC"/>
+  </linearGradient>
+  <linearGradient id="blue-fold" gradientUnits="userSpaceOnUse" x1="795" y1="185" x2="920" y2="660">
+    <stop offset="0" stop-color="#0B1F3A"/><stop offset=".45" stop-color="#114EB6"/><stop offset="1" stop-color="#1659D4"/>
+  </linearGradient>
+  <linearGradient id="blue-under" gradientUnits="userSpaceOnUse" x1="526" y1="553" x2="526" y2="668">
+    <stop offset="0" stop-color="#0B1F3A"/><stop offset="1" stop-color="#1669DA"/>
+  </linearGradient>
+  <linearGradient id="teal-body" gradientUnits="userSpaceOnUse" x1="956" y1="348" x2="1078" y2="650">
+    <stop offset="0" stop-color="#2DD4BF"/><stop offset=".6" stop-color="#12B8A6"/><stop offset="1" stop-color="#0F766E"/>
+  </linearGradient>
+  <linearGradient id="teal-fold" gradientUnits="userSpaceOnUse" x1="964" y1="410" x2="1064" y2="668">
+    <stop offset="0" stop-color="#086C79"/><stop offset=".55" stop-color="#12B8A6"/><stop offset="1" stop-color="#0F766E"/>
+  </linearGradient>
+  <linearGradient id="teal-dot" gradientUnits="userSpaceOnUse" x1="957" y1="199" x2="1078" y2="304">
+    <stop offset="0" stop-color="#2DD4BF"/><stop offset=".58" stop-color="#12B8A6"/><stop offset="1" stop-color="#0F766E"/>
+  </linearGradient>
+  <linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="416" y1="668" x2="1078" y2="317">
+    <stop offset="0" stop-color="#1659D4"/><stop offset=".28" stop-color="#13ABDA"/><stop offset=".54" stop-color="#2DD4BF"/><stop offset="1" stop-color="#14C7B1"/>
+  </linearGradient>
+  <linearGradient id="sweep-edge" gradientUnits="userSpaceOnUse" x1="616" y1="581" x2="1080" y2="352">
+    <stop offset="0" stop-color="#0B1F3A"/><stop offset=".5" stop-color="#0F766E"/><stop offset="1" stop-color="#0A9389"/>
+  </linearGradient>
+</defs>
+<g aria-label="Folded blue and teal Ai monogram">
+  <!-- Receding right side of the A, with a gap at the ribbon crossing. -->
+  <path d="M754 295 C778 247 799 185 823 184 Q838 184 853 219 L928 365 L809 405 Z" fill="url(#blue-fold)"/>
+  <path d="M741 534 L854 486 L945 669 H825 Q808 669 799 654 Z" fill="url(#blue-fold)"/>
+  <!-- Front ribbon and its lower fold. -->
+  <path d="M416 669 L704 199 Q716 179 738 179 H811 Q825 179 834 189 C812 176 782 250 754 295 L606 591 Q616 574 602 603 Q561 669 514 669 Z" fill="url(#blue-front)"/>
+  <path d="M416 669 C474 618 541 574 620 538 L602 603 Q561 669 514 669 Z" fill="url(#blue-under)"/>
+  <!-- Lowercase i body, folded surface and detached dot. -->
+  <path d="M955 432 L1078 317 V624 Q1078 669 1030 669 H988 Q955 669 955 642 Z" fill="url(#teal-body)"/>
+  <path d="M959 657 C978 586 1021 493 1078 384 V624 Q1078 669 1030 669 H988 Q967 669 959 657 Z" fill="url(#teal-fold)"/>
+  <path d="M952 328 V260 Q952 228 983 212 L1078 178 V239 Q1078 277 1045 292 Z" fill="url(#teal-dot)"/>
+  <!-- The continuous connection sweep, with a narrow underside for dimension. -->
+  <path d="M416 669 C512 561 693 471 876 406 C974 369 1045 350 1078 317 V356 C1078 405 1025 428 956 445 C808 482 702 518 622 560 Q609 592 596 604 C532 620 473 652 416 669 Z" fill="url(#sweep-edge)"/>
+  <path d="M416 669 C512 561 693 462 876 401 C974 369 1045 351 1078 317 V347 C1078 393 1027 413 956 431 C731 487 565 567 416 669 Z" fill="url(#sweep)"/>
+  <path d="M421 663 C523 555 690 463 876 401 C974 369 1045 351 1078 317" fill="none" stroke="#8FF4E7" stroke-width="2" stroke-opacity=".5"/>
+</g>
+</svg>

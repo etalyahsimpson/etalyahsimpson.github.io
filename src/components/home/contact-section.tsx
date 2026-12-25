@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { profile } from "@/content/profile";
 import { EXTERNAL_LINKS, LINKEDIN_TRANSITION_NOTICE } from "@/content/site";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -57,6 +58,16 @@ export function ContactSection() {
             </div>
             <p className="mt-6 max-w-xl text-sm leading-relaxed text-ink-muted">
               {LINKEDIN_TRANSITION_NOTICE}
+            </p>
+            <p className="mt-6 text-sm text-ink-muted">
+              Questions about my startup go to a separate Atlanai AI mailbox, reachable from the{" "}
+              <Link
+                href="/contact/"
+                className="font-semibold text-primary-strong underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
+              >
+                contact page
+              </Link>
+              .
             </p>
             <p className="mt-6 text-sm text-ink-muted">
               Source code for my public projects is on{" "}

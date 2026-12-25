@@ -113,6 +113,7 @@ const REQUIRED_ROUTES = [
   "skills/index.html",
   "experience/index.html",
   "projects/index.html",
+  "projects/atlanai-ai/index.html",
   "projects/policyguard-ai/index.html",
   "projects/vendorlens-ai/index.html",
   "projects/becbarrier/index.html",
@@ -133,11 +134,17 @@ for (const route of REQUIRED_ROUTES) {
 }
 if (!(await exists(path.join(OUT, ".nojekyll")))) fail("out/.nojekyll missing");
 
-// Ten authentic project visuals must be present and non-empty in the
-// export: one branded banner plus one software overview per project (the
-// NourishRelay banner is an approved padded derivative of its promotional
-// artwork; its overview is a repository-provided interface view).
+// Authentic project visuals must be present and non-empty in the export:
+// for the five public-repository projects, one branded banner plus one
+// software overview each (the NourishRelay banner is an approved padded
+// derivative of its promotional artwork; its overview is a
+// repository-provided interface view). For the proprietary-codebase
+// Atlanai AI case study, the authentic visuals are its three live-website
+// screenshots; its banner and cover are composed presentation artwork.
 const AUTHENTIC_PROJECT_ASSETS = [
+  "projects/atlanai-ai/atlanai-overview.png",
+  "projects/atlanai-ai/idea-planning-wizard.png",
+  "projects/atlanai-ai/register-interest.png",
   "projects/policyguard-ai/policyguard-banner.svg",
   "projects/policyguard-ai/policyguard-overview.png",
   "projects/vendorlens-ai/vendorlens-banner.svg",
@@ -149,6 +156,21 @@ const AUTHENTIC_PROJECT_ASSETS = [
   "projects/nourishrelay/nourishrelay-banner.png",
   "projects/nourishrelay/nourishrelay-overview.png",
 ];
+// Composed Atlanai AI presentation artwork (official symbol derivatives,
+// labelled as composed in the content registry).
+const COMPOSED_ATLANAI_ASSETS = [
+  "projects/atlanai-ai/atlanai-banner.png",
+  "projects/atlanai-ai/portfolio-thumbnail.png",
+  "brand/atlanai-symbol.svg",
+];
+for (const asset of COMPOSED_ATLANAI_ASSETS) {
+  const p = path.join(OUT, asset);
+  if (!(await exists(p))) fail(`composed Atlanai asset missing: out/${asset}`);
+  else {
+    const stat = await fs.stat(p);
+    if (stat.size < 512) fail(`composed Atlanai asset suspiciously small: out/${asset}`);
+  }
+}
 for (const asset of AUTHENTIC_PROJECT_ASSETS) {
   const p = path.join(OUT, asset);
   if (!(await exists(p))) fail(`authentic project asset missing: out/${asset}`);
@@ -160,6 +182,7 @@ for (const asset of AUTHENTIC_PROJECT_ASSETS) {
 // Each project case study must reference BOTH of its authentic visuals in the
 // initial HTML, and the overview screenshot must appear near the top.
 const PROJECT_VISUAL_REFERENCE = {
+  "projects/atlanai-ai/index.html": ["atlanai-banner.png", "atlanai-overview.png", "idea-planning-wizard.png", "register-interest.png"],
   "projects/policyguard-ai/index.html": ["policyguard-banner.svg", "policyguard-overview.png"],
   "projects/vendorlens-ai/index.html": ["vendorlens-banner.svg", "vendorslens-overview.png"],
   "projects/becbarrier/index.html": ["becbarrier-hero.svg", "becbarrier-overview.png"],
@@ -179,6 +202,7 @@ const PREVIEWS = [
   "previews/etalyah-home.png",
   "previews/etalyah-portfolio.png",
   "previews/etalyah-experience.png",
+  "previews/atlanai-ai.png",
   "previews/policyguard-ai.png",
   "previews/vendorlens-ai.png",
   "previews/becbarrier.png",
@@ -369,7 +393,7 @@ const EXPECTED = {
   },
   "publications/becbarrier/index.html": {
     title: "Breaking the BEC Fraud Chain",
-    description: "working paper",
+    description: "independent engineering technical report",
     canonical: `${ORIGIN}/publications/becbarrier/`,
     ogImage: `${ORIGIN}/previews/becbarrier-publication.png`,
   },
@@ -385,7 +409,16 @@ const EXPECTED = {
   "education/index.html": { title: "Education", canonical: `${ORIGIN}/education/` },
   "certifications/index.html": { title: "Certifications", canonical: `${ORIGIN}/certifications/` },
   "contact/index.html": { title: "Contact", canonical: `${ORIGIN}/contact/` },
-  "projects/index.html": { title: "Projects", canonical: `${ORIGIN}/projects/` },
+  "projects/index.html": {
+    title: "Projects",
+    canonical: `${ORIGIN}/projects/`,
+  },
+  "projects/atlanai-ai/index.html": {
+    title: "Atlanai AI",
+    description: "Atlanai AI",
+    canonical: `${ORIGIN}/projects/atlanai-ai/`,
+    ogImage: `${ORIGIN}/previews/atlanai-ai.png`,
+  },
 };
 
 const metaOf = (html, name) => {
@@ -470,6 +503,19 @@ for (const htmlFile of htmlFiles) {
 }
 
 // ---------------------------------------------------------------- report
+// Atlanai AI privacy contract in the export: the case study page must link
+// the public website and must not link any repository (source is proprietary).
+const atlanaiExport = path.join(OUT, "projects/atlanai-ai/index.html");
+if (await exists(atlanaiExport)) {
+  const atlanaiHtml = await fs.readFile(atlanaiExport, "utf8");
+  if (!atlanaiHtml.includes('href="https://atlanai.net"') && !atlanaiHtml.includes("href='https://atlanai.net'")) {
+    fail("Atlanai AI case study does not link https://atlanai.net");
+  }
+  if (/github\.com[^"']*atlanai/i.test(atlanaiHtml)) {
+    fail("Atlanai AI case study links a repository (privacy contract violation)");
+  }
+}
+
 const report = { passed: failures.length === 0, stats, failures };
 await fs.writeFile(path.join(__dirname, "verify-export-report.json"), JSON.stringify(report, null, 2));
 

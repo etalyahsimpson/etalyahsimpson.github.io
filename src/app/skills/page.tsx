@@ -56,7 +56,8 @@ export default function SkillsPage() {
           <p className="mt-3 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-muted">
             These groups describe capabilities from my professional experience and formal study.
             Project pages on this site list technologies independently, verified directly from
-            each public repository's implementation, so a tool appearing here does not imply it
+            each project's public repository implementation or, for the proprietary-codebase
+            Atlanai AI case study, its live website, so a tool appearing here does not imply it
             appears in every project.
           </p>
         </div>

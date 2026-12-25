@@ -176,7 +176,7 @@ async function pageExistsForRoute(route) {
   }
 }
 
-const ROUTES = ["/", "/about/", "/skills/", "/experience/", "/projects/", "/roadmap/", "/education/", "/certifications/", "/contact/", "/publications/", "/publications/becbarrier/", "/projects/policyguard-ai/", "/projects/vendorlens-ai/", "/projects/becbarrier/", "/projects/ripplegate/", "/projects/nourishrelay/"];
+const ROUTES = ["/", "/about/", "/skills/", "/experience/", "/projects/", "/roadmap/", "/education/", "/certifications/", "/contact/", "/publications/", "/publications/becbarrier/", "/projects/atlanai-ai/", "/projects/policyguard-ai/", "/projects/vendorlens-ai/", "/projects/becbarrier/", "/projects/ripplegate/", "/projects/nourishrelay/"];
 for (const route of ROUTES) {
   const exists = await pageExistsForRoute(route);
   report.routes.push({ route, page: exists });
@@ -188,6 +188,7 @@ for (const route of ROUTES) {
 // branded banner and software overview under public/projects/<slug>/, plus
 // its social preview image.
 const AUTHENTIC_VISUALS = {
+  "atlanai-ai": ["/projects/atlanai-ai/atlanai-overview.png", "/projects/atlanai-ai/idea-planning-wizard.png", "/projects/atlanai-ai/register-interest.png"],
   "policyguard-ai": ["/projects/policyguard-ai/policyguard-banner.svg", "/projects/policyguard-ai/policyguard-overview.png"],
   "vendorlens-ai": ["/projects/vendorlens-ai/vendorlens-banner.svg", "/projects/vendorlens-ai/vendorslens-overview.png"],
   "becbarrier": ["/projects/becbarrier/becbarrier-hero.svg", "/projects/becbarrier/becbarrier-overview.png"],
@@ -199,6 +200,7 @@ const AUTHENTIC_VISUALS = {
 // separately from the authentic application screenshots above. Presence is
 // required; content claims are governed by projects.ts labeling.
 const PROMOTIONAL_THUMBNAILS = {
+  "atlanai-ai": "/projects/atlanai-ai/portfolio-thumbnail.png",
   "policyguard-ai": "/projects/policyguard-ai/portfolio-thumbnail.png",
   "vendorlens-ai": "/projects/vendorlens-ai/portfolio-thumbnail.png",
   "becbarrier": "/projects/becbarrier/portfolio-thumbnail.png",
@@ -230,6 +232,55 @@ for (const slug of slugs) {
     }
   }
 }
+
+// ---------------------------------------------------------------- privacy and classification gates
+// Source-code privacy: the Atlanai AI project is a proprietary-codebase
+// project. Nothing in the authored source may reference a repository for it,
+// and its registry entry must link only the public website. The official
+// company symbol must be vendored locally (never hotlinked).
+const privacyReport = { atlanaiRepoReferences: [], atlanaiWebsite: false, brandSymbol: false, becbarrierClassification: false };
+for (const file of sourceFiles) {
+  if (isMachineCode(file)) continue;
+  const content = await fs.readFile(file, "utf8").catch(() => "");
+  for (const line of content.split("\n")) {
+    if (/github\.com/i.test(line) && /atlanai/i.test(line)) {
+      privacyReport.atlanaiRepoReferences.push(rel(file));
+      failures.push(`possible Atlanai repository reference in ${rel(file)}`);
+      break;
+    }
+  }
+}
+const siteTs = await fs.readFile(path.join(ROOT, "src", "content", "site.ts"), "utf8");
+if (!siteTs.includes('atlanaiWebsite: "https://atlanai.net"')) {
+  failures.push("site.ts must define atlanaiWebsite as https://atlanai.net");
+} else { privacyReport.atlanaiWebsite = true; }
+if (!publicFiles.has("/brand/atlanai-symbol.svg")) {
+  failures.push("official Atlanai symbol must be vendored at public/brand/atlanai-symbol.svg");
+} else { privacyReport.brandSymbol = true; }
+// The atlanai-ai registry entry: websiteUrl present, repositoryUrl absent.
+const atlanaiBlock = projectsTs.split("slug: \"atlanai-ai\"")[1]?.split("slug: \"policyguard-ai\"")[0] ?? "";
+if (!atlanaiBlock.includes('websiteUrl: "https://atlanai.net"')) {
+  failures.push("atlanai-ai registry entry must set websiteUrl to https://atlanai.net");
+}
+if (/repositoryUrl\s*:/.test(atlanaiBlock)) {
+  failures.push("atlanai-ai registry entry must NOT carry repositoryUrl (source code is proprietary)");
+}
+// Publication classification: BECBarrier must be presented as the completed
+// Independent Engineering Technical Report (Version 1.0, December 2026);
+// the retired working-paper / review-candidate wording must be fully absent.
+const publicationsTs = await fs.readFile(path.join(ROOT, "src", "content", "publications.ts"), "utf8");
+if (!/Independent Engineering Technical Report/.test(publicationsTs)) {
+  failures.push("publications.ts must classify BECBarrier as an Independent Engineering Technical Report");
+  privacyReport.becbarrierClassification = false;
+} else { privacyReport.becbarrierClassification = true; }
+for (const file of sourceFiles) {
+  if (isMachineCode(file)) continue;
+  const content = await fs.readFile(file, "utf8").catch(() => "");
+  if (/working paper|review candidate/i.test(content)) {
+    failures.push(`retired BECBarrier wording (working paper / review candidate) in ${rel(file)}`);
+  }
+}
+report.privacy = privacyReport;
 
 // ---------------------------------------------------------------- portraits
 // Authorized personal-photo inventory: the two approved source portraits plus
@@ -264,3 +315,4 @@ console.log(`  em dash: none | phone-like: none | forbidden contact: none (only 
 console.log(`  assets referenced: ${assetRefs.size}, all present`);
 console.log(`  authentic project visuals: ${Object.values(AUTHENTIC_VISUALS).flat().length} verified | promotional thumbnails: ${Object.keys(PROMOTIONAL_THUMBNAILS).length} verified`);
 console.log(`  routes: ${ROUTES.length} verified | project slugs: ${slugs.join(", ")} | portraits: ${portraitFiles.length} (as authorized)`);
+console.log(`  privacy: no Atlanai repository references, website-only linking, symbol vendored, BECBarrier final classification clean`);

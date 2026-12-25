@@ -24,6 +24,35 @@ const PROJECTS = [
   { slug: "nourishrelay", title: "NourishRelay" },
 ];
 
+// The proprietary-codebase Atlanai AI case study must expose the opposite
+// interaction contract: website action only, no repository anchor anywhere.
+test("atlanai-ai actions point to the company website, never a repository", async ({ page }) => {
+  await page.goto("/projects/atlanai-ai/");
+  // Scope to the case-study body: the shared header and footer legitimately
+  // link the GitHub profile and the public repositories of the other projects.
+  const main = page.locator("main");
+  const repo = main.locator('a[href*="github.com"]');
+  expect(await repo.count(), "no repository link inside the Atlanai AI case study").toBe(0);
+  const website = main.locator('a[href="https://atlanai.net"]');
+  expect(await website.count()).toBeGreaterThan(0);
+  expect(await website.first().getAttribute("target")).toBe("_blank");
+  expect(await website.first().getAttribute("rel")).toContain("noopener");
+
+  // The projects overview card carries the same contract.
+  await page.goto("/projects/");
+  const cardRepo = page.locator('a[href*="github.com/etalyahsimpson/atlanai"]');
+  expect(await cardRepo.count()).toBe(0);
+  const cardWebsite = page.locator('article a[href="https://atlanai.net"]');
+  expect(await cardWebsite.count()).toBeGreaterThan(0);
+});
+
+test("case-study navigation from card to atlanai-ai updates the address bar", async ({ page }) => {
+  await page.goto("/projects/");
+  await page.getByRole("link", { name: "View Atlanai AI case study" }).first().click();
+  await expect(page).toHaveURL(/\/projects\/atlanai-ai\/$/);
+  await expect(page.locator("h1")).toContainText("Atlanai AI");
+});
+
 for (const project of PROJECTS) {
   test(`repository actions on ${project.slug} are correct external anchors`, async ({ page }) => {
     await page.goto(`/projects/${project.slug}/`);

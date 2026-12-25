@@ -63,13 +63,19 @@
      so the site copy widens only the canvas and background rect to 1120x240
      with all content, coordinates, and colors unchanged. No text, branding,
      or imagery was edited; nothing is cropped.
-   - Approved promotional artwork: the five `portfolio-thumbnail.png` files are
-     owner-supplied illustrative branding covers (1672x941). They are displayed
-     as labeled project branding, never described as application screenshots,
-     and are the artwork source for the regenerated 1200x630 social previews.
-     The NourishRelay banner is an approved padded contain-fit derivative of its
-     promotional cover built on the site's dark background so no essential
-     artwork is cropped.
+   - Approved promotional artwork: the five public-repository
+     `portfolio-thumbnail.png` files are owner-supplied illustrative branding
+     covers (1672x941). They are displayed as labeled project branding, never
+     described as application screenshots, and are the artwork source for the
+     regenerated 1200x630 social previews. The NourishRelay banner is an
+     approved padded contain-fit derivative of its promotional cover built on
+     the site's dark background so no essential artwork is cropped.
+   - Atlanai AI artwork: the official company symbol
+     (`public/brand/atlanai-symbol.svg`) is a byte-verified copy of the live
+     asset at `https://atlanai.net/brand/atlanai-symbol.svg`. Its presentation
+     banner and cover (`atlanai-banner.png`, `portfolio-thumbnail.png`) are
+     composed in this repository from that official symbol and are labelled as
+     composed presentation artwork, never as application screenshots.
 7. **PDF reader runtime**: `public/pdfjs/` holds the locally bundled PDF.js
    worker and standard-font data (from the `pdfjs-dist` npm package pinned in
    the committed lockfile) that powers the read-only manuscript viewer. It is
@@ -109,7 +115,7 @@ is claimed.
 
 ## Presentation of contribution and AI-assistance records
 
-The contribution records (`contribution`) and the working-paper disclosures
+The contribution records (`contribution`) and the publication disclosures
 (`disclosure`) stay in `src/content/publications.ts` unchanged, verbatim from
 their sources. The site no longer renders them as standalone "Contribution and
 AI assistance", "AI assistance disclosure", or "Research integrity" sections on
@@ -117,9 +123,10 @@ any page, and the repetitive AI-assistance commentary in the entry paragraphs
 and the PolicyGuard verification note was replaced with a statement of what was
 actually inspected and decided. What remains on every publication surface is
 the substantive record: methodology (including STRIDE threat modeling), the
-evidence inventory and its limits, the publication status wording (working
-paper, review candidate, no DOI, pending release approval), and the required
-research attribution in the citation and resource links. The original research
+evidence inventory and its limits, the publication status wording (completed
+Independent Engineering Technical Report, Version 1.0, December 2026, no DOI,
+no external peer review), and the required research attribution in the citation
+and resource links. The original research
 PDFs, the research repositories, and their own contribution and disclosure
 files were not modified. `scripts/verify-export.mjs` and
 `tests/design-system.spec.ts` enforce the absence of the removed sections on
@@ -173,10 +180,12 @@ the export and on every rendered route.
 
 - The four completed public repositories are marked **Published**: public
   repositories with complete implementations and CI.
-- Breaking the BEC Fraud Chain is marked **Working Paper · Review Candidate**:
-  a publicly readable v1.0 review-candidate manuscript, not a formally released,
-  peer-reviewed, or certified publication. Its page carries the working-paper
-  disclosure and distribution notice in the manuscript record, and the
+- Breaking the BEC Fraud Chain is marked **Published** as a completed
+  Independent Engineering Technical Report, Version 1.0, dated December 22,
+  2026: a publicly readable 97-page manuscript that is not externally
+  peer-reviewed, journal-published, certified, or DOI-registered, and no such
+  status is claimed. Its page carries the publication disclosure and
+  distribution notice in the manuscript record, and the
   six-run/36-job/478-step/99-extract evidence inventory is presented as counts of
   historical records, never as pass-rate or fraud-prevention measurements.
 - NourishRelay is marked **In Progress**, matching its repository README; its

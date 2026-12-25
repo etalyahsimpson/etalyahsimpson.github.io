@@ -2,7 +2,8 @@
 
 The public portfolio website of **Etalyah Simpson**, a software and AI engineer in
 Philadelphia, PA working across software and AI engineering, full-stack
-development, agentic coding, AI evaluation, and software security.
+development, agentic coding, AI evaluation, and software security, and the
+founder of Atlanai AI (<https://atlanai.net>).
 
 - **Production site:** <https://etalyahsimpson.github.io/>
 - **GitHub profile:** <https://github.com/etalyahsimpson>
@@ -10,8 +11,9 @@ development, agentic coding, AI evaluation, and software security.
 
 ## What this repository contains
 
-A static Next.js (App Router) portfolio with real deep-linkable routes for five
-public engineering projects (four published repositories and one in progress), a
+A static Next.js (App Router) portfolio with real deep-linkable routes for six
+engineering projects (four published public repositories, one in progress, and
+the proprietary-codebase Atlanai AI case study linked to its live website), a
 publications index, an in-portfolio reading page for the BECBarrier research
 manuscript, and an independent technical report cross-link:
 
@@ -20,15 +22,16 @@ manuscript, and an independent technical report cross-link:
 | `/` | Hero with the owner's approved portrait, About, expertise, projects, research, experience, roadmap, education, contact |
 | `/about/` | Positioning, quick facts, and ORCID research link |
 | `/skills/` | Skills grouped by engineering purpose |
-| `/experience/` | Six role records across five employers with expandable details |
+| `/experience/` | Seven role records across six employers (Founder at Atlanai AI first) with expandable details |
 | `/projects/` | Project overview and repository discovery |
+| `/projects/atlanai-ai/` | Atlanai AI case study (idea-to-product collaboration platform; live website, proprietary source) |
 | `/projects/policyguard-ai/` | PolicyGuard AI case study (AI response evaluation workbench) |
 | `/projects/vendorlens-ai/` | VendorLens AI case study (supplier entity resolution) |
 | `/projects/becbarrier/` | BECBarrier case study (BEC investigation and payment-change safeguarding) with its research publication companion |
 | `/projects/ripplegate/` | RippleGate case study (API compatibility and release verification) |
 | `/projects/nourishrelay/` | NourishRelay case study (food recovery logistics, in progress) |
-| `/publications/` | Research publication index: Breaking the BEC Fraud Chain (v1.0 working paper) and the independent technical report, each with evidence, publication status, citation, and resources |
-| `/publications/becbarrier/` | Dedicated reading page: approved publication banner, manuscript record, and a read-only 97-page PDF viewer for the exact public review-candidate manuscript |
+| `/publications/` | Research publication index: Breaking the BEC Fraud Chain (Version 1.0 technical report) and the independent technical report, each with evidence, publication status, citation, and resources |
+| `/publications/becbarrier/` | Dedicated reading page: approved publication banner, manuscript record, and a read-only 97-page PDF viewer for the verified public manuscript |
 | `/roadmap/` | Planned long-form initiatives |
 | `/education/` | Degrees and ongoing PhD status with month/year dates |
 | `/certifications/` | Certifications with years |

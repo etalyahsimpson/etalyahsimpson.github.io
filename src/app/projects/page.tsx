@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/page-hero";
 import { Container } from "@/components/layout/container";
 import { buildRouteMetadata } from "@/lib/metadata";
-import { featuredProjects } from "@/content/projects";
+import { featuredProjects, privateCodebaseProjects, publicRepositoryProjects } from "@/content/projects";
 import { ProjectCard } from "@/components/projects/project-card";
 import { EXTERNAL_LINKS } from "@/content/site";
 import { GitHubIcon } from "@/components/layout/es-mark";
@@ -10,18 +10,32 @@ import { GitHubIcon } from "@/components/layout/es-mark";
 export const metadata: Metadata = buildRouteMetadata({
   title: "Projects",
   description:
-    "My public engineering projects: PolicyGuard AI (AI response evaluation workbench), VendorLens AI (supplier entity resolution), BECBarrier (BEC investigation and payment-change safeguarding), RippleGate (API compatibility and release verification), and NourishRelay (food recovery logistics, in progress), each with a repository and case study.",
+    "My engineering projects: Atlanai AI (idea-to-product collaboration platform, live website with a proprietary codebase) plus five public repositories: PolicyGuard AI (AI response evaluation workbench), VendorLens AI (supplier entity resolution), BECBarrier (BEC investigation and payment-change safeguarding), RippleGate (API compatibility and release verification), and NourishRelay (food recovery logistics, in progress), each with a case study.",
   path: "/projects/",
   image: "/previews/etalyah-home.png",
 });
 
+/**
+ * Projects overview. Counts and wording are derived from the registry: public
+ * repository projects keep their repository discovery, and private-codebase
+ * projects are presented as documented case studies with a public website.
+ */
 export default function ProjectsPage() {
+  const publicProjects = featuredProjects.filter((project) =>
+    publicRepositoryProjects().some((entry) => entry.slug === project.slug),
+  );
+  const inProgress = publicProjects.filter((project) => project.status === "in-progress").length;
+  const published = publicProjects.length - inProgress;
+  const privateCount = featuredProjects.filter((project) =>
+    privateCodebaseProjects().some((entry) => entry.slug === project.slug),
+  ).length;
+
   return (
     <>
       <PageHero
         eyebrow="Projects"
-        title="Engineering work you can inspect"
-        description="Five public software projects, four published repositories and one in progress, each with source, tests, and documented evidence on GitHub, plus a case study on this site explaining the problem, the architecture, and the verified results."
+        title="Engineering work, documented with evidence"
+        description={`${publicProjects.length} public software projects (${published} published repositories and ${inProgress} in progress) with source, tests and documented evidence on GitHub, plus ${privateCount} professionally documented case study with a proprietary codebase and a public website. Every project has a case study on this site explaining the problem, the architecture, and the verified results.`}
         breadcrumbs={[{ label: "Projects" }]}
       >
         <div className="mt-6">
@@ -48,12 +62,15 @@ export default function ProjectsPage() {
         <div className="mt-10 rounded-3xl border border-line bg-surface-muted/60 p-6 sm:p-8">
           <h2 className="text-base font-extrabold text-ink">Evidence policy</h2>
           <p className="mt-3 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-muted">
-            I verified every technology badge on this site against the implementation in the
-            linked repository before publishing. Metrics come from each repository's committed
-            case study and CI runs. Four projects are published repositories that run locally
-            from their repositories; NourishRelay is an in-progress implementation I present
-            with its repository's own status. None of them has a public deployment, commercial
-            users, or customer data. My independent technical report lives separately on the{" "}
+            For the five public repositories, I verified every technology badge against the
+            implementation in the linked repository before publishing, and metrics come from each
+            repository's committed case study and CI runs. Those projects run locally from their
+            repositories with no public deployment, commercial users, or customer data; NourishRelay
+            is an in-progress implementation I present with its repository's own status. Atlanai AI
+            is different by design: its source code is proprietary, so no repository is linked, and
+            its capabilities were instead confirmed against the live public application at
+            atlanai.net, with planned capabilities listed separately. My independent technical report
+            lives separately on the{" "}
             <a
               href={EXTERNAL_LINKS.publicationSite}
               target="_blank"

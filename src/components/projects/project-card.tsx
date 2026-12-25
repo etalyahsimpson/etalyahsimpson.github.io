@@ -1,24 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { PortfolioProject } from "@/content/projects";
+import { projectHasPublicRepository, projectRepositoryUrl, projectWebsiteUrl } from "@/content/projects";
 import { StatusPill } from "@/components/ui/chip";
 import { TechnologyBadge } from "@/components/ui/technology-badge";
 import { GitHubIcon } from "@/components/layout/es-mark";
 import { cn } from "@/lib/utils";
 
 /**
- * Featured project card led by the project's approved cover artwork: the
- * owner-approved branding image (or the authentic branded banner when no
- * artwork was supplied) is the dominant, full-width visual at its natural
- * proportions, followed by title, concise value copy, verified technology
- * badges, and separated case-study/repository actions. The genuine
- * repository banners and application screenshots stay on the individual
- * case-study pages as authentic engineering evidence.
+ * Featured project card led by the project's presentation cover: the
+ * approved cover artwork is the dominant, full-width visual at its natural
+ * proportions, followed by title, concise value copy, technology badges, and
+ * separated case-study and external actions. The genuine repository banners
+ * and application screenshots stay on the individual case-study pages.
+ *
+ * External action depends on the project kind and is decided here, at the
+ * single point where a card renders an outbound link:
+ * - a PUBLIC REPOSITORY project shows a GitHub "Repository" button;
+ * - a PRIVATE CODEBASE project (Atlanai AI) shows a "Visit website" button to
+ *   its live public website instead. It never renders a repository control, so
+ *   the proprietary source code cannot be linked from a card.
  *
  * Click targets stay deliberately separated:
  * - the media, title, and "Explore case study" open the INTERNAL static
  *   case-study route;
- * - the GitHub badge opens the EXTERNAL repository in a new tab.
+ * - the external action opens its destination in a new tab.
  * No anchors are nested inside other interactive elements.
  */
 export function ProjectCard({
@@ -29,10 +35,13 @@ export function ProjectCard({
   className?: string;
 }) {
   const extraTech = project.implementedTechnologies.length - 6;
-  // Approved cover artwork when the owner supplied one; the authentic branded
-  // banner otherwise. Rendered at native proportions, filling the inner card
+  // Presentation cover when one exists; the authentic branded banner
+  // otherwise. Rendered at native proportions, filling the inner card
   // width: the whole image stays visible with no cropping or distortion.
   const artwork = project.thumbnail ?? project.banner;
+  const repositoryUrl = projectRepositoryUrl(project);
+  const websiteUrl = projectWebsiteUrl(project);
+  const hasPublicRepository = projectHasPublicRepository(project);
 
   return (
     <article
@@ -95,7 +104,7 @@ export function ProjectCard({
           ))}
           {extraTech > 0 ? (
             <li className="inline-flex items-center rounded-[0.7rem] border border-primary/20 bg-primary-soft/70 px-2.5 py-[0.38rem] text-[0.78rem] font-semibold leading-none text-primary-strong">
-              +{extraTech} in repo
+              {hasPublicRepository ? `+${extraTech} in repo` : `+${extraTech} more`}
             </li>
           ) : null}
         </ul>
@@ -121,16 +130,41 @@ export function ProjectCard({
             </svg>
           </Link>
 
-          <a
-            href={project.repositoryUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`View ${project.title} GitHub repository (opens in new tab)`}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-semibold text-ink-muted transition-colors hover:border-primary/40 hover:text-primary-strong"
-          >
-            <GitHubIcon />
-            Repository
-          </a>
+          {repositoryUrl ? (
+            <a
+              href={repositoryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${project.title} GitHub repository (opens in new tab)`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-semibold text-ink-muted transition-colors hover:border-primary/40 hover:text-primary-strong"
+            >
+              <GitHubIcon />
+              Repository
+            </a>
+          ) : websiteUrl ? (
+            <a
+              href={websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Visit the ${project.title} website (opens in new tab)`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-semibold text-ink-muted transition-colors hover:border-primary/40 hover:text-primary-strong"
+            >
+              <svg
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+                className="h-3.5 w-3.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M6 3h7v7M13 3L7 9" />
+                <path d="M11 9v4H3V5h4" />
+              </svg>
+              Visit website
+            </a>
+          ) : null}
         </div>
       </div>
     </article>

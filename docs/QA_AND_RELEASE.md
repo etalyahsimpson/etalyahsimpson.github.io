@@ -22,11 +22,14 @@
 6. `npm run verify:export` (`scripts/verify-export.mjs`) - post-build gates:
    - every local URL in every generated HTML file resolves to a real file
      (traversal-protected, query/fragment-stripped, directory-index aware);
-   - required routes (including `/publications/`, `/projects/ripplegate/`,
-     `/projects/nourishrelay/`), `404.html`, `sitemap.xml`, `.nojekyll`,
+   - required routes (including `/publications/`, `/projects/atlanai-ai/`,
+     `/projects/ripplegate/`, `/projects/nourishrelay/`), `404.html`,
+     `sitemap.xml`, `.nojekyll`,
      non-empty previews, and both portraits exist;
    - every project case study references its authentic banner and overview,
-     and all ten authentic project visuals are present and non-empty;
+     and all thirteen authentic project visuals are present and non-empty
+     (the Atlanai AI entry contributes three live-website screenshots; its
+     banner and cover are composed, labelled artwork);
    - no asset URL is prefixed with the repository name;
    - initial-HTML metadata (title, description, canonical, og:*, twitter:*)
      matches the expected per-route values; project routes use project-specific
@@ -53,7 +56,7 @@
      and every `.pdf` anchor equals the approved publication release URL);
    - first-person voice with truthful contribution language (PolicyGuard AI
      is described as directed AI-assisted development, never "I built"),
-     six-role experience record, publication page copy;
+     seven-role experience record, publication page copy;
    - theme contract (`tests/theme.spec.ts`): midnight-navy dark default on
      every route, pre-paint bootstrap, warm linen light mode, persistence,
      keyboard-operable toggle, WCAG AA body contrast in both themes;
@@ -61,7 +64,7 @@
      the display serif, uppercase, one colour and the largest text on the
      page; the title is gold sans and the competency lines smaller; every hero
      line stays on one line and inside its column at 320-1440 px; page titles
-     use the display serif on all 16 routes; the removed disclosure sections
+     use the display serif on all 17 routes; the removed disclosure sections
      stay absent while methodology and status text remain; the five focus
      areas render in order; token contrast is at least 4.5:1 in both themes;
    - research contract (`tests/publications-research.spec.ts`): both works

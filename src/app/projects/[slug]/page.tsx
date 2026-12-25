@@ -5,7 +5,14 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/layout/page-hero";
 import { Container } from "@/components/layout/container";
 import { buildRouteMetadata } from "@/lib/metadata";
-import { projects, getProject, getRelatedProjects } from "@/content/projects";
+import {
+  projects,
+  getProject,
+  getRelatedProjects,
+  projectHasPublicRepository,
+  projectRepositoryUrl,
+  projectWebsiteUrl,
+} from "@/content/projects";
 import { CopyLinkButton } from "@/components/projects/copy-link";
 import { GitHubIcon } from "@/components/layout/es-mark";
 import { StatusPill } from "@/components/ui/chip";
@@ -13,6 +20,14 @@ import { TechnologyBadge } from "@/components/ui/technology-badge";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { projectUrl } from "@/lib/urls";
 import { cn } from "@/lib/utils";
+
+/**
+ * Outbound label for an evidence link: GitHub for repository links, Web for
+ * any other public destination (such as a live company website).
+ */
+function evidenceSourceLabel(href: string): string {
+  return /(^|\.)github\.com\//i.test(href) ? "GitHub" : "Web";
+}
 
 /** Real static deep links: pages are generated at build time from the registry. */
 export const dynamicParams = false;
@@ -51,6 +66,13 @@ export default async function ProjectPage({
   const related = getRelatedProjects(project.slug);
   const canonical = projectUrl(project.slug);
   const isTallOverview = project.overview.height / project.overview.width > 1.1;
+  // The outbound action is decided from the registry kind: a public repository
+  // for public-repository projects, the live public website for a private
+  // codebase. A private-codebase project never renders a repository control.
+  const repositoryUrl = projectRepositoryUrl(project);
+  const websiteUrl = projectWebsiteUrl(project);
+  const hasPublicRepository = projectHasPublicRepository(project);
+  const plannedCapabilities = project.plannedCapabilities ?? [];
 
   return (
     <>
@@ -80,21 +102,52 @@ export default async function ProjectPage({
             {project.oneLineProblem}
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <a
-              href={project.repositoryUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="metallic inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary transition-[background-color,color,filter] hover:bg-primary-strong"
-              aria-label={`View the ${project.title} GitHub repository (opens in new tab)`}
-            >
-              <GitHubIcon />
-              View repository
-            </a>
+            {repositoryUrl ? (
+              <a
+                href={repositoryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="metallic inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary transition-[background-color,color,filter] hover:bg-primary-strong"
+                aria-label={`View the ${project.title} GitHub repository (opens in new tab)`}
+              >
+                <GitHubIcon />
+                View repository
+              </a>
+            ) : websiteUrl ? (
+              <a
+                href={websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="metallic inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary transition-[background-color,color,filter] hover:bg-primary-strong"
+                aria-label={`Visit the ${project.title} website (opens in new tab)`}
+              >
+                <svg
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M6 3h7v7M13 3L7 9" />
+                  <path d="M11 9v4H3V5h4" />
+                </svg>
+                Visit website
+              </a>
+            ) : null}
             <CopyLinkButton
               url={canonical}
               label={`Copy the link to the ${project.title} case study`}
             />
           </div>
+          {!hasPublicRepository ? (
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink-muted">
+              The source code for this project is proprietary and is not published. This case
+              study links only its public website.
+            </p>
+          ) : null}
         </Container>
       </div>
 
@@ -117,11 +170,11 @@ export default async function ProjectPage({
             </div>
           </div>
           <figcaption className="mt-3 text-center text-[0.8125rem] text-ink-muted">
-            {project.title} branded banner supplied with the project.
+            {project.bannerCaption ?? `${project.title} branded banner supplied with the project.`}
           </figcaption>
         </figure>
 
-        {/* Approved project branding artwork: illustrative, never an application screenshot */}
+        {/* Presentation cover artwork: illustrative, never an application screenshot */}
         {project.thumbnail ? (
           <figure className="mt-6">
             <div className="overflow-hidden rounded-[1.35rem] border border-line bg-surface-soft p-3 shadow-card">
@@ -140,8 +193,8 @@ export default async function ProjectPage({
               </div>
             </div>
             <figcaption className="mt-3 text-center text-[0.8125rem] text-ink-muted">
-              {project.title} project branding artwork: an approved illustrative presentation asset,
-              not an application screenshot or certification.
+              {project.thumbnailCaption ??
+                `${project.title} project branding artwork: an approved illustrative presentation asset, not an application screenshot or certification.`}
             </figcaption>
           </figure>
         ) : null}
@@ -151,7 +204,10 @@ export default async function ProjectPage({
           <SectionHeading
             eyebrow="Application interface"
             title="Product overview"
-            description={`A genuine screenshot of the running ${project.title} application, captured from the source repository.`}
+            description={
+              project.overviewSourceNote ??
+              `A genuine screenshot of the running ${project.title} application, captured from the source repository.`
+            }
             id="overview-heading"
           />
           <figure
@@ -235,7 +291,10 @@ export default async function ProjectPage({
           <SectionHeading
             eyebrow="Implemented features"
             title="What is actually built"
-            description="Verified against the repository implementation. Nothing on this list is aspirational."
+            description={
+              project.featuresNote ??
+              "Verified against the repository implementation. Nothing on this list is aspirational."
+            }
             id="features-heading"
           />
           <ul className="mt-8 grid gap-4 md:grid-cols-2">
@@ -258,13 +317,42 @@ export default async function ProjectPage({
           </ul>
         </section>
 
+        {/* Planned capabilities: never described as operational */}
+        {plannedCapabilities.length > 0 ? (
+          <section aria-labelledby="planned-heading" className="mt-10">
+            <div className="rounded-[1.35rem] border border-dashed border-primary/35 bg-surface-muted/40 p-6 sm:p-8">
+              <div className="flex flex-wrap items-center gap-3">
+                <h2 id="planned-heading" className="eyebrow">
+                  Planned capabilities, not yet live
+                </h2>
+                <StatusPill label="Planned" tone="planned" />
+              </div>
+              <p className="mt-3 max-w-4xl text-[0.9375rem] leading-relaxed text-ink-muted">
+                These capabilities are planned for the platform. They are not operational in the
+                current public release and are listed separately from the implemented features
+                above.
+              </p>
+              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Planned capabilities">
+                {plannedCapabilities.map((capability) => (
+                  <li key={capability}>
+                    <StatusPill label={capability} tone="planned" />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ) : null}
+
         {/* Additional genuine screenshots from the repository */}
         {project.screenshots.length > 0 ? (
           <section aria-labelledby="screenshots-heading" className="mt-14">
             <SectionHeading
               eyebrow="More product views"
               title="Further screenshots from the running application"
-              description="Captured from the real, running product in the source repository."
+              description={
+                project.screenshotsNote ??
+                "Captured from the real, running product in the source repository."
+              }
               id="screenshots-heading"
             />
             <div className="mt-8 grid gap-8">
@@ -324,7 +412,10 @@ export default async function ProjectPage({
           <SectionHeading
             eyebrow="Stack"
             title="Technologies in the implementation"
-            description="Each badge was verified present in the repository source before publishing."
+            description={
+              project.stackNote ??
+              "Each badge was verified present in the repository source before publishing."
+            }
             id="stack-heading"
           />
           <ul className="mt-7 flex flex-wrap gap-2" aria-label={`${project.title} technology stack`}>
@@ -353,7 +444,7 @@ export default async function ProjectPage({
                   >
                     {item.label}
                     <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-ink-muted">
-                      GitHub
+                      {evidenceSourceLabel(item.href)}
                       <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M6 3h7v7M13 3L7 9" />
                         <path d="M11 9v4H3V5h4" />

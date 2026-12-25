@@ -18,7 +18,7 @@ const DARK_PAGE_BG = "rgb(8, 15, 30)"; // #080F1E midnight navy
 const LIGHT_PAGE_BG = "rgb(231, 224, 209)"; // #E7E0D1 warm linen
 
 test("first visit defaults to dark on home and deep project routes", async ({ page }) => {
-  for (const route of ["/", "/projects/policyguard-ai/", "/contact/"]) {
+  for (const route of ["/", "/projects/atlanai-ai/", "/projects/policyguard-ai/", "/contact/"]) {
     await page.goto(route, { waitUntil: "domcontentloaded" });
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -153,7 +153,7 @@ test("body text meets WCAG AA contrast on the page background in both themes", a
 });
 
 test("technology badges render an icon and an accessible label on every route that shows them", async ({ page }) => {
-  for (const route of ["/", "/skills/", "/projects/policyguard-ai/"]) {
+  for (const route of ["/", "/skills/", "/projects/atlanai-ai/", "/projects/policyguard-ai/"]) {
     await page.goto(route, { waitUntil: "networkidle" });
     const badges = page.locator(".technology-badge");
     const count = await badges.count();

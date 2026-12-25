@@ -14,7 +14,7 @@ import { buildRouteMetadata } from "@/lib/metadata";
 export const metadata: Metadata = buildRouteMetadata({
   title: `${pub.title}: ${pub.subtitle}`,
   description:
-    "My independent engineering research work Breaking the BEC Fraud Chain (Version 1.0, working paper / review candidate): a 97-page technical report on Business Email Compromise defense and supplier-payment safeguarding, readable here with its evidence, methodology, citation, and research repository.",
+    "My independent engineering research work Breaking the BEC Fraud Chain (Independent Engineering Technical Report, Version 1.0, December 22, 2026): a 97-page technical report on Business Email Compromise defense and supplier-payment safeguarding, readable here with its evidence, methodology, citation, and research repository.",
   path: "/publications/becbarrier/",
   image: "/previews/becbarrier-publication.png",
   type: "article",
@@ -303,9 +303,10 @@ export default function BecbarrierPublicationPage() {
             {pub.citation}
           </p>
           <p className="mt-3 text-sm text-ink-muted">
-            The manuscript is a v1.0 review candidate (working paper). Cite the technical report
-            after its public release; the final publication version, DOI, and ORCID work
-            registration remain pending explicit release approval.
+            The report is complete and published as Version 1.0, an independent engineering
+            technical report. It is not externally peer reviewed and carries no DOI; cite it with
+            the record above. ORCID work registration is planned, and the author prefers CC BY 4.0
+            for the final PDF as a preference, not a grant.
           </p>
 
           <h3 className="eyebrow mt-10">Research resources</h3>

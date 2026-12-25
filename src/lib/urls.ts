@@ -1,5 +1,4 @@
 import { SITE } from "@/content/site";
-import type { PortfolioProject } from "@/content/projects";
 
 /** Build an absolute https URL for a site path (path starts with "/"). */
 export function absoluteUrl(path: string): string {
@@ -12,10 +11,10 @@ export function projectUrl(slug: string): string {
   return absoluteUrl(`/projects/${slug}/`);
 }
 
-/** Repository URL for a project, typed against the registry. */
-export function projectRepositoryUrl(project: PortfolioProject): string {
-  return project.repositoryUrl;
-}
+// NOTE: repository URL access is centralized in the content registry
+// (`projectRepositoryUrl` in src/content/projects.ts) because the URL is
+// optional for proprietary-codebase projects; that typed helper is the single
+// decision point for every rendered surface.
 
 /** Mailto link, the standards-based fallback for users unable to use Gmail. */
 export function emailLink(email: string): string {

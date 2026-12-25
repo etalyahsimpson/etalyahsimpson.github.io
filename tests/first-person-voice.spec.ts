@@ -27,6 +27,7 @@ const ALL_ROUTES = [
   "/skills/",
   "/experience/",
   "/projects/",
+  "/projects/atlanai-ai/",
   "/projects/policyguard-ai/",
   "/projects/vendorlens-ai/",
   "/projects/becbarrier/",
@@ -159,6 +160,7 @@ test("homepage and about section speak in first person", async ({ page }) => {
 
 test("project case studies read as my case studies with truthful contribution language", async ({ page }) => {
   const expectedBySlug: Record<string, string[]> = {
+    "atlanai-ai": ["I founded the company and direct its engineering", "The live website at atlanai.net was inspected directly"],
     "policyguard-ai": ["I directed the AI-assisted development", "I inspected the public repository"],
     "vendorlens-ai": ["I developed a complete local-first pipeline", "I inspected the public repository"],
     becbarrier: ["I engineered the workflow", "I inspected the public repository"],
@@ -185,16 +187,18 @@ test("experience page keeps exact employers and dates in first person", async ({
   // role the way a visitor would before reading the text.
   const roles = page.locator("details.role-details > summary");
   const roleCount = await roles.count();
-  expect(roleCount).toBe(6);
+  expect(roleCount).toBe(7);
   for (let i = 0; i < roleCount; i += 1) {
     await roles.nth(i).click();
   }
   const body = await page.locator("body").innerText();
+  expect(body).toContain("I founded Atlanai AI");
   expect(body).toContain("I work on repository-level AI coding benchmarks");
   expect(body).toContain("I evaluated AI-generated code");
   expect(body).toContain("I work on full-stack AI applications");
   expect(body).toContain("I developed and evaluated machine learning models");
   expect(body).toContain("Handshake AI");
+  expect(body).toContain("Atlanai AI");
   expect(body).toContain("9series Inc");
   expect(body).toContain("Altana AI");
   expect(body).toContain("InductEV");

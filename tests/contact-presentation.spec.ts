@@ -30,6 +30,7 @@ const ALL_ROUTES = [
   "/skills/",
   "/experience/",
   "/projects/",
+  "/projects/atlanai-ai/",
   "/projects/policyguard-ai/",
   "/projects/vendorlens-ai/",
   "/projects/becbarrier/",
@@ -163,6 +164,7 @@ test("no visible raw email address or raw LinkedIn URL in rendered content on an
     await page.goto(route, { waitUntil: "networkidle" });
     const body = await page.locator("body").innerText();
     expect(body, `visible raw email address on ${route}`).not.toContain("etalyahsimpson.tech@gmail.com");
+    expect(body, `visible company email address on ${route}`).not.toContain("@atlanai.net");
     expect(body, `visible raw LinkedIn URL on ${route}`).not.toContain("linkedin.com/in/");
   }
 });
@@ -181,6 +183,41 @@ test("structured data references the current LinkedIn profile", async ({ request
   const data = JSON.parse(jsonLd ?? "{}");
   expect(data.sameAs).toContain(CURRENT_LINKEDIN);
   expect(data.email).toBe("mailto:etalyahsimpson.tech@gmail.com");
+});
+
+test("structured data carries the founder role and the Atlanai AI organization", async ({ request }) => {
+  const html = await (await request.get("/")).text();
+  const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  expect(jsonLd).toBeTruthy();
+  const data = JSON.parse(jsonLd ?? "{}");
+  const jobTitles = Array.isArray(data.jobTitle) ? data.jobTitle : [data.jobTitle];
+  expect(jobTitles).toContain("Founder");
+  expect(jobTitles).toContain("Software & AI Engineer");
+  expect(data.worksFor?.name).toBe("Atlanai AI");
+  expect(data.worksFor?.url).toBe("https://atlanai.net");
+  expect(data.worksFor?.founder?.["@id"]).toBe(data["@id"]);
+});
+
+test("Atlanai AI enquiries block offers Gmail, a mailto fallback, and the website", async ({ page }) => {
+  await page.goto("/contact/", { waitUntil: "networkidle" });
+  const contact = page.locator("#main-content");
+  const gmail = contact.getByRole("link", { name: "Email Atlanai AI enquiries in Gmail (opens in new tab)" });
+  await expect(gmail).toBeVisible();
+  expect(await gmail.getAttribute("href")).toBe(
+    "https://mail.google.com/mail/?view=cm&fs=1&to=etalyahsimpson%40atlanai.net",
+  );
+  // The pill-sized action meets the touch-target minimum.
+  const box = await gmail.boundingBox();
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  const fallback = contact.getByRole("link", { name: "Email Atlanai AI enquiries in another app" });
+  await expect(fallback).toBeVisible();
+  expect(await fallback.getAttribute("href")).toBe("mailto:etalyahsimpson@atlanai.net");
+  const website = contact.getByRole("link", { name: "Visit the Atlanai AI website (opens in new tab)" });
+  await expect(website).toBeVisible();
+  expect(await website.getAttribute("href")).toBe("https://atlanai.net");
+  // Gmail remains the primary channel: the personal block comes first.
+  const personal = contact.getByRole("link", { name: GMAIL_LABEL });
+  expect((await personal.boundingBox())!.y).toBeLessThan(box!.y);
 });
 
 test("Gmail icon is never labelled with the raw address", async ({ page }) => {

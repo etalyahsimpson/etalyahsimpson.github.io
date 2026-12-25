@@ -16,6 +16,7 @@ const ALL_ROUTES = [
   "/skills/",
   "/experience/",
   "/projects/",
+  "/projects/atlanai-ai/",
   "/projects/policyguard-ai/",
   "/projects/ripplegate/",
   "/projects/nourishrelay/",
@@ -34,6 +35,7 @@ test("authored reading regions suppress computed text selection", async ({ page 
     'section#expertise p', // skills copy
     'section#experience p', // experience copy
     'section#projects p', // project card copy
+    'section#atlanai p', // founder company copy
     'section#roadmap p', // roadmap copy
     'section#education p', // education/certification copy
   ];
@@ -62,7 +64,7 @@ test("pointer text selection on protected content yields no copied text", async 
 });
 
 test("project case-study descriptions are protected on project routes", async ({ page }) => {
-  for (const slug of ["policyguard-ai", "vendorlens-ai", "becbarrier", "ripplegate", "nourishrelay"]) {
+  for (const slug of ["atlanai-ai", "policyguard-ai", "vendorlens-ai", "becbarrier", "ripplegate", "nourishrelay"]) {
     await page.goto(`/projects/${slug}/`, { waitUntil: "networkidle" });
     const paragraph = page.locator("#problem-heading ~ div p, section p").first();
     const computed = await paragraph.evaluate((node) => getComputedStyle(node).userSelect);

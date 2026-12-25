@@ -27,7 +27,13 @@ All page content flows from one typed content registry under `src/content/`:
 `src/app/projects/[slug]/page.tsx` uses `generateStaticParams()` from `projects.ts`
 and `generateMetadata()` from the same record, with `dynamicParams = false`, so
 project pages, canonical URLs, Open Graph images, Copy Project Link targets, and the
-release URL audit can never drift apart.
+release URL audit can never drift apart. The registry distinguishes two project
+kinds: public-repository projects (which carry `repositoryUrl` and render a
+Repository action) and the proprietary-codebase Atlanai AI entry (which carries
+`websiteUrl`, links only `https://atlanai.net`, and renders a Visit website
+action). Kind helpers (`projectHasPublicRepository`, `projectRepositoryUrl`,
+`projectWebsiteUrl`, `publicRepositoryProjects`, `privateCodebaseProjects`) are
+the single decision point so no rendered surface can link a private repository.
 
 ## Rendering
 

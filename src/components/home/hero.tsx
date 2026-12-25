@@ -7,14 +7,18 @@ import { EXTERNAL_LINKS } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { GitHubIcon, GmailIcon } from "@/components/layout/es-mark";
 import { TechnologyBadge } from "@/components/ui/technology-badge";
+import { FounderLine } from "@/components/home/founder-line";
 
 /**
  * Homepage hero: the LinkedIn-banner identity in code. The name is set in
  * the display serif as a single ivory block (largest element on the page),
  * the professional title follows in champagne-gold sans flanked by gold
  * hairlines, then the competency lines, the introduction and the primary
- * actions. The owner-approved official portrait sits on the right inside a
- * gold-keylined frame. The portrait is a static editorial placement.
+ * actions. The Founder role complements that identity as a quiet line under
+ * the competency block ("Founder, Atlanai AI" plus a "Visit Atlanai AI" link)
+ * and never outranks the engineering title. The owner-approved official
+ * portrait sits on the right inside a gold-keylined frame. The portrait is a
+ * static editorial placement.
  */
 export function Hero() {
   return (
@@ -66,6 +70,10 @@ export function Hero() {
               </span>
             ))}
           </p>
+
+          {/* Founder role: complements the engineering identity without
+              replacing it. The company link opens the official website. */}
+          <FounderLine className="mt-4" />
 
           <p className="mt-6 max-w-[36rem] text-[1.0625rem] leading-[1.7] text-ink-muted">
             {profile.heroValue}

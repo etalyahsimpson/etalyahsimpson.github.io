@@ -148,6 +148,7 @@ async function homeCard() {
 
 async function experienceCard() {
   const roles = [
+    { company: "Atlanai AI", title: "Founder", period: "Oct 2026 - Present" },
     { company: "Handshake AI", title: "Software Engineer: Repository-Level AI Evaluation", period: "Dec 2026 - Present" },
     { company: "Handshake AI", title: "AI Trainer & Software Engineering Evaluation", period: "Oct 2026 - Nov 2026" },
     { company: "9series Inc", title: "Full-Stack / AI Engineer", period: "Mar 2026 - Present" },
@@ -157,12 +158,12 @@ async function experienceCard() {
   ];
   const rows = roles
     .map((role, i) => {
-      const y = 176 + i * 62;
+      const y = 168 + i * 56;
       return `
   <circle cx="46" cy="${y - 8}" r="5" fill="${C.primary}"/>
-  <text x="70" y="${y}" font-family="${SANS}" font-size="22" font-weight="bold" fill="${C.text}">${escapeXml(role.company)}</text>
-  <text x="70" y="${y + 26}" font-family="${SANS}" font-size="18" fill="${C.muted}">${escapeXml(role.title)}</text>
-  <text x="${W - 36}" y="${y}" font-family="${SANS}" font-size="18" fill="${C.primaryStrong}" text-anchor="end">${escapeXml(role.period)}</text>`;
+  <text x="70" y="${y}" font-family="${SANS}" font-size="21" font-weight="bold" fill="${C.text}">${escapeXml(role.company)}</text>
+  <text x="70" y="${y + 24}" font-family="${SANS}" font-size="16" fill="${C.muted}">${escapeXml(role.title)}</text>
+  <text x="${W - 36}" y="${y}" font-family="${SANS}" font-size="16" fill="${C.primaryStrong}" text-anchor="end">${escapeXml(role.period)}</text>`;
     })
     .join("");
 
@@ -252,6 +253,11 @@ async function publicationCard({ input, out }) {
 
 const P = (p) => path.join(ROOT, "public", p);
 
+await projectCard({
+  name: "Atlanai AI",
+  thumbnail: P("projects/atlanai-ai/portfolio-thumbnail.png"),
+  out: "atlanai-ai.png",
+});
 await projectCard({
   name: "PolicyGuard AI",
   thumbnail: P("projects/policyguard-ai/portfolio-thumbnail.png"),

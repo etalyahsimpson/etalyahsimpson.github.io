@@ -4,17 +4,28 @@
  * Every card, badge, route parameter, case-study page, canonical link, Open
  * Graph image, Copy Project Link target, and release URL audit is generated
  * from this file. Technology badges list ONLY tools verified present in the
- * actual public repositories (inspected directly before publishing).
+ * actual public repositories (inspected directly before publishing), or, for
+ * a private-codebase project, tools named in the owner's CV and confirmed
+ * against its live public application where they are externally observable.
  *
- * Facts and metrics below are taken from each repository's committed case
- * study, README, and CI-verified test runs. No business outcomes, customers,
- * or deployment claims are invented: all five projects run locally from their
- * repositories and have no public deployment. `published` means a public
- * software repository, not a peer-reviewed publication or a commercially
- * deployed product; NourishRelay is explicitly in progress.
+ * The registry supports two project kinds:
+ * - PUBLIC REPOSITORY projects carry `repositoryUrl`; their facts and metrics
+ *   are taken from the repository's committed case study, README, and
+ *   CI-verified test runs. Four of them run locally from their repositories
+ *   with no public deployment; NourishRelay is explicitly in progress.
+ * - PRIVATE CODEBASE projects (Atlanai AI) omit `repositoryUrl` and carry
+ *   `websiteUrl` instead. Their proprietary source code is never linked or
+ *   identified here; facts come from the owner's CV and from direct inspection
+ *   of the live public website.
  *
- * `thumbnail` entries are owner-approved illustrative branding artwork for
- * presentation and social sharing: they are never application screenshots.
+ * `published` means a completed, publicly documented project (a public
+ * software repository, or a live public website with a private codebase), not
+ * a peer-reviewed publication or a commercially adopted product.
+ *
+ * `thumbnail` entries are presentation covers for cards and social sharing:
+ * they are never application screenshots. For the public-repository projects
+ * they are owner-approved illustrative branding artwork; the Atlanai AI cover
+ * is composed in this portfolio from the official company symbol.
  */
 
 export type ProjectStatus = "published" | "in-progress" | "planned" | "unverified";
@@ -72,23 +83,40 @@ export interface PortfolioProject {
   solution: string[];
   architectureSummary: string;
   features: string[];
+  /** Planned capabilities, not yet live. Rendered separately and never described as operational. */
+  plannedCapabilities?: string[];
   metrics: ProjectMetric[];
   implementedTechnologies: string[];
-  repositoryUrl: string;
-  repositoryVerified: boolean;
+  /** Public source repository. Present only for public-repository projects; never set for a private codebase. */
+  repositoryUrl?: string;
+  repositoryVerified?: boolean;
+  /** Live public website. The only public link for a private-codebase project. */
+  websiteUrl?: string;
   verificationNote: string;
   evidence: ProjectEvidence[];
-  /** Authentic branded banner supplied by the owner (matches the repository asset byte-for-byte). */
+  /** Project banner: an authentic branded banner, or labelled portfolio-composed artwork. */
   banner: ProjectBanner;
-  /** Authentic software overview screenshot supplied by the owner. */
+  /** Overrides the default banner caption (required for composed artwork). */
+  bannerCaption?: string;
+  /** Genuine screenshot of the running application (repository capture or live public website). */
   overview: ProjectScreenshot;
-  /** True when banner and overview were verified against the source repositories. */
+  /** Overrides the default overview provenance sentence. */
+  overviewSourceNote?: string;
+  /** True when banner and overview were verified against their stated sources. */
   visualVerified: boolean;
-  /** Owner-approved illustrative branding artwork (not an application screenshot). */
+  /** Presentation cover for cards and social sharing (never an application screenshot). */
   thumbnail?: ProjectBanner;
+  /** Overrides the default thumbnail caption (required for composed artwork). */
+  thumbnailCaption?: string;
   /** Optional research-publication companion for projects with related research. */
   researchPublication?: ProjectResearchPublication;
   screenshots: ProjectScreenshot[];
+  /** Overrides the default screenshot provenance sentence. */
+  screenshotsNote?: string;
+  /** Overrides the default implemented-features verification sentence. */
+  featuresNote?: string;
+  /** Overrides the default technology-stack verification sentence. */
+  stackNote?: string;
   socialImage: string;
   seoDescription: string;
   featured: boolean;
@@ -96,6 +124,127 @@ export interface PortfolioProject {
 }
 
 export const projects: PortfolioProject[] = [
+  {
+    slug: "atlanai-ai",
+    title: "Atlanai AI",
+    subtitle: "Idea-to-Product Collaboration Platform",
+    industry: "Early-Stage Startup · Collaboration Platform · Product Engineering",
+    status: "published",
+    statusLabel: "Live Website",
+    oneLineProblem:
+      "People with domain ideas often lack a structured way to define the problem, plan the product and find the right professional collaborators.",
+    cardSummary:
+      "I founded Atlanai AI and direct its technical development: a collaboration platform with an eight-step idea-planning wizard, structured briefs, roadmap tools, an illustrative equity calculator and role-based interest registration. The live application is public; the source code is proprietary.",
+    problem: [
+      "A domain expert may understand an industry problem deeply without knowing how to turn it into a product brief, a roadmap, or a collaboration arrangement that developers, investors and legal professionals can evaluate. Informal notes and scattered conversations make early-stage ideas hard to compare and hard to trust.",
+      "Atlanai AI addresses that gap with structured, browser-local planning tools that help idea owners describe their ideas clearly and express interest in professional collaboration, while developers, investors and legal professionals register interest in their own role.",
+    ],
+    solution: [
+      "I founded Atlanai AI and directed the technical development of an early-stage collaboration platform supporting structured idea development, project planning and professional interest registration. The implemented application is a responsive Next.js 16, React 19 and TypeScript website with server-side workflows for contact enquiries and role-based interest registration.",
+      "The idea-planning wizard runs entirely in the browser: eight guided steps (Industry, Problem, Context, Solution, Team, Plan, Collaboration and Review) assemble the user's own answers into a structured brief and a rule-based roadmap that can be edited, printed and downloaded. Nothing typed into the wizard is sent to a server unless the user explicitly opts into local storage or exports it.",
+      "Partnership models and an illustrative equity calculator help explore potential ownership arrangements, and an illustrative opportunity showcase demonstrates the shape of future listings. Registration and contact submissions are validated, bot-protected with Cloudflare Turnstile and stored durably.",
+    ],
+    architectureSummary:
+      "A Next.js 16 App Router application with React 19, TypeScript and Tailwind CSS 4, published on Netlify with serverless functions handling the contact and registration workflows against a Neon PostgreSQL database. Input validation, deduplication and rate limiting guard the write paths, Cloudflare Turnstile protects the public forms, and the custom domain is served over HTTPS with HSTS. The wizard and calculator are client-side and rule-based; generation uses templates rather than machine inference.",
+    features: [
+      "Eight-step guided idea-planning wizard that runs entirely in the browser",
+      "Structured idea briefs assembled from the user's own answers, editable, printable and downloadable",
+      "Rule-based development roadmap with phases, milestones and acceptance criteria",
+      "Illustrative equity calculator and partnership comparison tool for exploring potential ownership arrangements",
+      "Role-based professional interest registration for idea owners, developers, investors and legal professionals",
+      "Contact and general enquiry workflows with validated, bot-protected storage",
+      "Responsive interface supporting desktop and mobile devices",
+      "Presentation across light and dark themes",
+    ],
+    plannedCapabilities: [
+      "User accounts",
+      "Professional matching",
+      "Direct messaging",
+      "Payment workflows",
+      "AI-powered functionality",
+    ],
+    metrics: [
+      { label: "Guided planning steps", value: "8", note: "Industry, Problem, Context, Solution, Team, Plan, Collaboration and Review" },
+      { label: "Professional roles", value: "4", note: "idea owners, developers, investors and legal professionals, each with a dedicated role page" },
+      { label: "Public pages", value: "14", note: "home, how-it-works, four role pages, partnerships, explore, idea planning, registration, about, contact, FAQ and privacy" },
+      { label: "Release status", value: "Live", note: "public website at atlanai.net; accounts, matching, messaging, payments and AI features are not live" },
+    ],
+    implementedTechnologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Netlify",
+      "Netlify Functions",
+      "Neon PostgreSQL",
+      "Cloudflare Turnstile",
+      "Input Validation",
+      "Rate Limiting",
+      "HTTPS/TLS",
+    ],
+    websiteUrl: "https://atlanai.net",
+    verificationNote:
+      "I founded the company and direct its engineering. The live website at atlanai.net was inspected directly before publishing, and every capability listed above was confirmed on it. The application's source code is proprietary: no repository is linked, and no adoption, revenue, funding or incorporation is claimed.",
+    evidence: [
+      { label: "Official website", href: "https://atlanai.net", verified: true },
+      { label: "Company symbol", href: "https://atlanai.net/brand/atlanai-symbol.svg", verified: true },
+      { label: "Idea-planning wizard", href: "https://atlanai.net/plan", verified: true },
+      { label: "Interest registration", href: "https://atlanai.net/register-interest", verified: true },
+    ],
+    banner: {
+      src: "/projects/atlanai-ai/atlanai-banner.png",
+      alt: "Atlanai AI presentation banner: the official Atlanai symbol beside the Atlanai AI name and the subtitle Idea-to-Product Collaboration Platform",
+      width: 1280,
+      height: 360,
+    },
+    bannerCaption:
+      "Presentation banner composed in this portfolio from the official Atlanai AI symbol. It is labelled artwork, not an application screenshot.",
+    overview: {
+      src: "/projects/atlanai-ai/atlanai-overview.png",
+      alt: "Live Atlanai AI homepage at atlanai.net showing the headline, the planning-wizard preview with a structured brief and roadmap, and the plan and registration actions",
+      width: 1440,
+      height: 900,
+      caption:
+        "Live homepage at atlanai.net: the planning-wizard preview with a structured brief and roadmap, plan and registration actions, and the release status list",
+    },
+    overviewSourceNote:
+      "A genuine screenshot of the live public application at atlanai.net, captured directly before publishing.",
+    visualVerified: true,
+    thumbnail: {
+      src: "/projects/atlanai-ai/portfolio-thumbnail.png",
+      alt: "Atlanai AI cover artwork: the official Atlanai symbol with the Atlanai AI name, subtitle and feature labels on a deep navy field. Presentation artwork, not an application screenshot.",
+      width: 1672,
+      height: 941,
+    },
+    thumbnailCaption:
+      "Atlanai AI cover artwork composed in this portfolio from the official company symbol: an illustrative presentation asset, not an application screenshot or certification.",
+    screenshots: [
+      {
+        src: "/projects/atlanai-ai/idea-planning-wizard.png",
+        alt: "Atlanai AI idea-planning wizard showing all eight steps from Industry to Review, with the step one Industry question and navigation controls",
+        width: 1440,
+        height: 900,
+        caption: "Idea-planning wizard: all eight guided steps, with step one (Industry) open in the live application",
+      },
+      {
+        src: "/projects/atlanai-ai/register-interest.png",
+        alt: "Atlanai AI Register Interest page listing four professional roles beside the registration form with role, name and email fields",
+        width: 1440,
+        height: 900,
+        caption: "Register Interest: the four professional roles and the validated, bot-protected registration form in the live application",
+      },
+    ],
+    screenshotsNote: "Captured directly from the live public application at atlanai.net.",
+    featuresNote:
+      "Verified against the live application at atlanai.net. Nothing on this list is aspirational; planned capabilities are listed separately below.",
+    stackNote:
+      "Technologies are named from the owner's CV and, where externally observable, confirmed against the live application and its hosting. The private source repository is not linked from this site.",
+    socialImage: "/previews/atlanai-ai.png",
+    seoDescription:
+      "My Atlanai AI case study: I founded and direct the technical development of an idea-to-product collaboration platform with an eight-step idea-planning wizard, structured briefs, roadmap tools, an illustrative equity calculator and role-based interest registration. The live application is public; the source code is proprietary.",
+    featured: true,
+    relatedSlugs: ["policyguard-ai", "becbarrier", "ripplegate"],
+  },
   {
     slug: "policyguard-ai",
     title: "PolicyGuard AI",
@@ -377,7 +526,7 @@ export const projects: PortfolioProject[] = [
     repositoryUrl: "https://github.com/etalyahsimpson/becbarrier",
     repositoryVerified: true,
     verificationNote:
-      "I inspected the public repository directly before publishing. BECBarrier does not initiate bank transfers and does not guarantee fraud prevention; it implements governed verification workflows as engineered controls, not a security certification. No live mailbox, ERP, or identity-provider integrations exist in this release. These statements are reconciled against the documented evidence boundaries in the companion research publication (Breaking the BEC Fraud Chain, v1.0 review candidate), which records six historical CI runs (four failed, two succeeded), 36 jobs, 478 step records and 99 selected result extracts as evidence inventory statistics, not security or fraud-prevention performance measurements.",
+      "I inspected the public repository directly before publishing. BECBarrier does not initiate bank transfers and does not guarantee fraud prevention; it implements governed verification workflows as engineered controls, not a security certification. No live mailbox, ERP, or identity-provider integrations exist in this release. These statements are reconciled against the documented evidence boundaries in the companion research publication (Breaking the BEC Fraud Chain, Version 1.0 independent engineering technical report), which records six historical CI runs (four failed, two succeeded), 36 jobs, 478 step records and 99 selected result extracts as evidence inventory statistics, not security or fraud-prevention performance measurements.",
     evidence: [
       { label: "GitHub repository", href: "https://github.com/etalyahsimpson/becbarrier", verified: true },
       { label: "Project README", href: "https://github.com/etalyahsimpson/becbarrier/blob/main/README.md", verified: true },
@@ -403,7 +552,7 @@ export const projects: PortfolioProject[] = [
     researchPublication: {
       title: "Breaking the BEC Fraud Chain",
       version: "1.0",
-      statusLabel: "Working Paper · Review Candidate",
+      statusLabel: "Independent Engineering Technical Report",
       readingPage: "/publications/becbarrier/",
       repositoryUrl: "https://github.com/etalyahsimpson/BECBarrier-Research-Publication",
       workspaceUrl: "https://github.com/users/etalyahsimpson/projects/2",
@@ -661,6 +810,38 @@ export const projects: PortfolioProject[] = [
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
+
+/**
+ * Project-kind helpers. A project is a PUBLIC REPOSITORY project when, and only
+ * when, it carries a public `repositoryUrl`; a PRIVATE CODEBASE project links
+ * only its live public website. Every card, case study, footer, contact list,
+ * and metadata decision must go through these helpers so the proprietary
+ * Atlanai AI source code can never be linked by a component that assumed all
+ * projects have public repositories.
+ */
+export function projectHasPublicRepository(project: PortfolioProject): boolean {
+  return typeof project.repositoryUrl === "string" && project.repositoryUrl.length > 0;
+}
+
+/** Public repository URL, or undefined for a private-codebase project. */
+export function projectRepositoryUrl(project: PortfolioProject): string | undefined {
+  return projectHasPublicRepository(project) ? project.repositoryUrl : undefined;
+}
+
+/** Live public website of a project, or undefined when it has none. */
+export function projectWebsiteUrl(project: PortfolioProject): string | undefined {
+  return project.websiteUrl;
+}
+
+/** Public-repository projects only (safe for repository link lists). */
+export function publicRepositoryProjects(): PortfolioProject[] {
+  return projects.filter(projectHasPublicRepository);
+}
+
+/** Private-codebase projects only (website link, never a repository). */
+export function privateCodebaseProjects(): PortfolioProject[] {
+  return projects.filter((project) => !projectHasPublicRepository(project));
+}
 
 export function getProject(slug: string): PortfolioProject | undefined {
   return projects.find((p) => p.slug === slug);

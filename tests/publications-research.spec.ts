@@ -30,8 +30,9 @@ test("homepage research section presents both works, BECBarrier first", async ({
   expect(titles[0]).toContain("Breaking the BEC Fraud Chain");
   expect(titles[1]).toContain("Specification-Based Verification and Assurance of AI-Enabled Software Systems");
 
-  // The working paper status is explicit on the BECBarrier entry.
-  await expect(section.locator("article").first()).toContainText("Working Paper");
+  // The completed technical-report status is explicit on the BECBarrier entry.
+  await expect(section.locator("article").first()).toContainText("Independent Engineering Technical Report");
+  await expect(section.locator("article").first()).toContainText("Version 1.0");
 });
 
 test("homepage BECBarrier publication thumbnail renders undistorted (2:1)", async ({ page }) => {
@@ -58,8 +59,9 @@ test("publications index lists both research works with accurate statuses", asyn
 
   const first = articles.first();
   await expect(first.locator("h2")).toContainText("Breaking the BEC Fraud Chain");
-  await expect(first).toContainText("Working Paper");
+  await expect(first).toContainText("Independent Engineering Technical Report");
   await expect(first).toContainText("Version 1.0");
+  await expect(first).toContainText("December 2026");
   await expect(first).toContainText("97 pages");
 
   const second = articles.nth(1);
@@ -90,11 +92,15 @@ test("becbarrier reading page loads directly with banner and record", async ({ p
   const loaded = await banner.evaluate((img) => { const image = img as HTMLImageElement; return image.complete && image.naturalWidth > 0; });
   expect(loaded).toBe(true);
 
-  // Document record and working-paper disclosure are present.
+  // Document record and publication classification are present.
   await expect(page.locator("body")).toContainText("Independent Researcher");
   await expect(page.locator("body")).toContainText("97 pages");
-  await expect(page.locator("body")).toContainText("review candidate");
+  await expect(page.locator("body")).toContainText("Independent Engineering Technical Report");
   await expect(page.locator("body")).toContainText("SHA-256");
+  // The retired working-paper wording must be gone everywhere.
+  const body = await page.locator("body").innerText();
+  expect(body.toLowerCase()).not.toContain("working paper");
+  expect(body.toLowerCase()).not.toContain("review candidate");
 });
 
 test("becbarrier reading page carries the required research destinations", async ({ page }) => {
